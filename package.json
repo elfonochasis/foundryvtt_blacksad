@@ -12,6 +12,7 @@
   "devDependencies": {
     "@foundryvtt/foundryvtt-cli": "^1.0.3",
     "@iconify-json/game-icons": "^1.2.0",
-    "handlebars": "^4.7.8"
+    "handlebars": "^4.7.8",
+    "jsdom": "^31.3.0"
   }
 }

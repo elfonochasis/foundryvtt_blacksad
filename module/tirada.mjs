@@ -7,6 +7,12 @@ import { leerEscena } from "./director.mjs";
 const { DialogV2 } = foundry.applications.api;
 const CLASES = ["blacksad", "bs-dialogo"];
 const esGMActivo = () => game.user === game.users.activeGM;
+/** Lo que afecta a un personaje ajeno lo aplica el director: sin él conectado, mejor avisar. */
+const hayDirector = () => {
+  if (game.users.activeGM) return true;
+  ui.notifications.warn("Hace falta que el director de juego esté conectado.");
+  return false;
+};
 
 /** Actor a partir de un uuid de actor o de token. */
 export function actorDe(uuid) {
@@ -33,7 +39,10 @@ function medirAlcance(actor, objetivo) {
   if (!origen || !objetivo) return "inmediato";
   const m = canvas.grid.measurePath([origen.center, objetivo.center]).distance;
   // Dos fichas en casillas contiguas se tocan, mida lo que mida la casilla.
-  return m <= canvas.grid.distance * 1.5 ? "inmediato" : R.alcanceDeDistancia(m) ?? "largo";
+  if (m <= canvas.grid.distance * 1.5) return "inmediato";
+  const alcance = R.alcanceDeDistancia(m);
+  if (!alcance) ui.notifications.warn("El blanco está a más de 200 m, fuera del alcance de cualquier arma del manual.");
+  return alcance ?? "largo";
 }
 
 /* ============================================ */
@@ -382,6 +391,7 @@ const ACCIONES = {
 
   /** Activar un aspecto contra la tirada de otro. Se pide con un mensaje: su autor lo verifica el servidor. */
   async contra(mensaje, ds, elegidos) {
+    if (!hayDirector()) return;
     const t = tiradaDe(mensaje);
     const victima = actorDe(t.actor.uuid);
     const mio = game.user.isGM ? null : miPersonaje();
@@ -401,6 +411,7 @@ const ACCIONES = {
   },
 
   async encajar(mensaje) {
+    if (!hayDirector()) return;
     const { peticion } = mensaje.getFlag(ID, "pregunta");
     if (yaRespondida(mensaje)) return;
     return nota(actorDe(mensaje.getFlag(ID, "pregunta").uuid), "Encaja el golpe", `<p>«${peticion.aspecto}» puede con él esta vez.</p>`, { flags: { peticion: { ...peticion, pregunta: mensaje.id } } });
@@ -457,6 +468,7 @@ const ACCIONES = {
 
   async oponerse(mensaje) {
     const t = tiradaDe(mensaje);
+    if (!hayDirector()) return;
     if (respuestaA(mensaje)) return ui.notifications.warn("Ya hay una respuesta a esta tirada.");
     const actor = actorDe(t.objetivo?.uuid) ?? miPersonaje();
     if (!actor) return ui.notifications.warn("Selecciona el token que se opone.");

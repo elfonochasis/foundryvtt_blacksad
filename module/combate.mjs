@@ -11,17 +11,18 @@ export class BSCombat extends Combat {
     return this;
   }
 
-  /** Iniciativa de esta página: la fija, salvo que alguien se haya adelantado o retrasado. */
-  static orden(c) {
+  /**
+   * Clave de orden: Iniciativa, principales antes que secundarios (41), id y posición.
+   * Quien se adelanta o retrasa toma en esta página la clave de otro, con una posición justo delante o detrás.
+   */
+  static #clave(c) {
     const p = c.getFlag(ID, "orden");
-    return p && p.pagina === c.parent?.round ? p.valor : c.initiative ?? -Infinity;
+    return p?.pagina === c.parent?.round ? p.clave : [c.initiative ?? -1000, c.actor?.type === "personaje" ? 1 : 0, c.id, 0];
   }
 
-  /** A igual Iniciativa, antes los personajes principales (41). */
   _sortCombatants(a, b) {
-    return BSCombat.orden(b) - BSCombat.orden(a)
-      || (b.actor?.type === "personaje") - (a.actor?.type === "personaje")
-      || (a.id > b.id ? 1 : -1);
+    const [x, y] = [BSCombat.#clave(a), BSCombat.#clave(b)];
+    return y[0] - x[0] || y[1] - x[1] || (x[2] === y[2] ? x[3] - y[3] : x[2] > y[2] ? 1 : -1);
   }
 
   // El orden se restablece en cada página.
@@ -47,8 +48,12 @@ export class BSCombat extends Combat {
     return this;
   }
 
-  #mover(combatiente, referencia, delta) {
-    return combatiente.setFlag(ID, "orden", { pagina: this.round, valor: BSCombat.orden(referencia) + delta });
+  /** Coloca a alguien entre `referencia` y `vecino`; `lado` es −1 delante de la referencia y 1 detrás. */
+  #colocar(combatiente, referencia, vecino, lado) {
+    const clave = [...BSCombat.#clave(referencia)];
+    const v = vecino ? BSCombat.#clave(vecino) : null;
+    clave[3] = v?.[2] === clave[2] ? (clave[3] + v[3]) / 2 : clave[3] + lado;
+    return combatiente.setFlag(ID, "orden", { pagina: this.round, clave });
   }
 
   /** Adelantarse: 1 punto de Superación para actuar ahora mismo (34, 41). */
@@ -56,8 +61,7 @@ export class BSCombat extends Combat {
     const i = this.turns.findIndex(t => t.id === combatiente.id);
     if (!this.started || i <= this.turn) return ui.notifications.warn("Solo puede adelantarse quien aún no ha actuado en esta página.");
     if (!(await combatiente.actor?.gastarSuperacion())) return;
-    // shortcut: 1e-4 por adelantamiento, de sobra para una página.
-    await this.#mover(combatiente, this.combatant, 1e-4);
+    await this.#colocar(combatiente, this.combatant, this.turns[this.turn - 1], -1);
     return nota(combatiente.actor, "Se adelanta", `<p>${combatiente.name} gasta 1 punto de Superación para actuar antes de su viñeta.</p>`);
   }
 
@@ -66,7 +70,7 @@ export class BSCombat extends Combat {
     if (this.combatant?.id !== combatiente.id) return ui.notifications.warn("Solo puedes retrasarte durante tu viñeta.");
     const siguiente = this.turns[this.turn + 1];
     if (!siguiente) return ui.notifications.warn("Ya es la última viñeta de la página.");
-    return this.#mover(combatiente, siguiente, -1e-4);
+    return this.#colocar(combatiente, siguiente, this.turns[this.turn + 2], 1);
   }
 }
 

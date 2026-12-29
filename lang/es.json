@@ -21,6 +21,10 @@
     "RoundNext": "Página siguiente",
     "RoundPrev": "Página anterior",
     "TurnNext": "Viñeta siguiente",
-    "TurnPrev": "Viñeta anterior"
+    "TurnPrev": "Viñeta anterior",
+    "Rounds": "Páginas",
+    "Turn": "Viñeta",
+    "Turns": "Viñetas",
+    "TurnEnd": "Terminar viñeta"
   }
 }
