@@ -1,0 +1,16 @@
+{
+ "name": "Problema de reputación",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "TNYtKpfzqfRh4Sqz",
+ "_key": "!items!TNYtKpfzqfRh4Sqz",
+ "sort": 1200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "New Orleans Jazz ’n Fun",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-new-orleans-jazz-n-fun.svg",
+ "system": {
+  "concepto": "Cabaré con espectáculos de striptease",
+  "volumen": "El infierno, el silencio",
+  "descriptores": [
+   "Durante los espectáculos siempre está lleno",
+   "Lo frecuentan sobre todo hombres",
+   "Está lleno de humo de tabaco"
+  ],
+  "descripcion": "<p><em>Manual, pág. 115.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "New Orleans Jazz ’n Fun",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-new-orleans-jazz-n-fun.svg"
+  }
+ },
+ "_id": "JsHMDcP9q04jhEFh",
+ "_key": "!actors!JsHMDcP9q04jhEFh",
+ "sort": 3600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

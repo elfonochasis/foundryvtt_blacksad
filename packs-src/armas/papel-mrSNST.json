@@ -1,0 +1,17 @@
+{
+ "name": "Papel",
+ "type": "posesion",
+ "img": "systems/blacksad/assets/iconos/posesion.svg",
+ "system": {
+  "cantidad": 1,
+  "descripcion": "<p><em>Manual, pág. 19.</em></p>"
+ },
+ "_id": "mrSNSTmNqmIEi26W",
+ "_key": "!items!mrSNSTmNqmIEi26W",
+ "sort": 1700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

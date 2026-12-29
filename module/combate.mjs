@@ -1,0 +1,99 @@
+import { ID } from "./config.mjs";
+import { nota } from "./tarjetas.mjs";
+
+/** Combate por páginas y viñetas (40-41): Iniciativa fija, adelantarse, retrasarse y sorpresa. */
+export class BSCombat extends Combat {
+  async rollInitiative(ids) {
+    ids = typeof ids === "string" ? [ids] : Array.from(ids);
+    const cambios = ids.map(id => this.combatants.get(id)).filter(c => c?.isOwner && c.actor?.system.iniciativa !== undefined)
+      .map(c => ({ _id: c.id, initiative: c.actor.system.iniciativa }));
+    if (cambios.length) await this.updateEmbeddedDocuments("Combatant", cambios);
+    return this;
+  }
+
+  /** Iniciativa de esta página: la fija, salvo que alguien se haya adelantado o retrasado. */
+  static orden(c) {
+    const p = c.getFlag(ID, "orden");
+    return p && p.pagina === c.parent?.round ? p.valor : c.initiative ?? -Infinity;
+  }
+
+  /** A igual Iniciativa, antes los personajes principales (41). */
+  _sortCombatants(a, b) {
+    return BSCombat.orden(b) - BSCombat.orden(a)
+      || (b.actor?.type === "personaje") - (a.actor?.type === "personaje")
+      || (a.id > b.id ? 1 : -1);
+  }
+
+  // El orden se restablece en cada página.
+  _onUpdate(cambios, opciones, usuarioId) {
+    if ("round" in cambios) this.setupTurns();
+    super._onUpdate(cambios, opciones, usuarioId);
+  }
+
+  async startCombat() {
+    await this.rollInitiative(this.combatants.filter(c => c.initiative === null).map(c => c.id));
+    await super.startCombat();
+    return this.#saltarSorprendidos();
+  }
+
+  async nextTurn() {
+    await super.nextTurn();
+    return this.#saltarSorprendidos();
+  }
+
+  /** En la página de sorpresa, los sorprendidos no tienen viñeta. */
+  async #saltarSorprendidos() {
+    if (this.round === 1 && this.combatant?.getFlag(ID, "sorprendido") && this.turns.some(t => !t.getFlag(ID, "sorprendido"))) return this.nextTurn();
+    return this;
+  }
+
+  #mover(combatiente, referencia, delta) {
+    return combatiente.setFlag(ID, "orden", { pagina: this.round, valor: BSCombat.orden(referencia) + delta });
+  }
+
+  /** Adelantarse: 1 punto de Superación para actuar ahora mismo (34, 41). */
+  async adelantar(combatiente) {
+    const i = this.turns.findIndex(t => t.id === combatiente.id);
+    if (!this.started || i <= this.turn) return ui.notifications.warn("Solo puede adelantarse quien aún no ha actuado en esta página.");
+    if (!(await combatiente.actor?.gastarSuperacion())) return;
+    // shortcut: 1e-4 por adelantamiento, de sobra para una página.
+    await this.#mover(combatiente, this.combatant, 1e-4);
+    return nota(combatiente.actor, "Se adelanta", `<p>${combatiente.name} gasta 1 punto de Superación para actuar antes de su viñeta.</p>`);
+  }
+
+  /** Retrasarse no cuesta nada: actúa después de la viñeta siguiente. */
+  async retrasar(combatiente) {
+    if (this.combatant?.id !== combatiente.id) return ui.notifications.warn("Solo puedes retrasarte durante tu viñeta.");
+    const siguiente = this.turns[this.turn + 1];
+    if (!siguiente) return ui.notifications.warn("Ya es la última viñeta de la página.");
+    return this.#mover(combatiente, siguiente, -1e-4);
+  }
+}
+
+/** Botones de página y viñeta en el rastreador de combate. */
+export function vestirRastreador(app, html) {
+  const combate = app.viewed;
+  if (!combate) return;
+  for (const li of html.querySelectorAll("[data-combatant-id]")) {
+    const c = combate.combatants.get(li.dataset.combatantId);
+    const controles = li.querySelector(".combatant-controls");
+    if (!c || !controles) continue;
+    const boton = (icono, texto, activo, accion) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = `inline-control combatant-control icon fa-solid ${icono}${activo ? " active" : ""}`;
+      b.dataset.tooltip = texto;
+      b.setAttribute("aria-label", texto);
+      b.addEventListener("click", ev => { ev.preventDefault(); ev.stopPropagation(); accion(); });
+      controles.prepend(b);
+    };
+    if (c.isOwner && combate.started) {
+      if (combate.combatant?.id === c.id) boton("fa-hourglass-half", "Retrasarse", false, () => combate.retrasar(c));
+      else if (combate.turns.findIndex(t => t.id === c.id) > combate.turn) boton("fa-forward-step", "Adelantarse (1 Superación)", false, () => combate.adelantar(c));
+    }
+    if (game.user.isGM && combate.round <= 1) {
+      const s = !!c.getFlag(ID, "sorprendido");
+      boton("fa-eye-slash", s ? "Sorprendido: sin viñeta en la primera página" : "Marcar como sorprendido", s, () => c.setFlag(ID, "sorprendido", !s));
+    }
+  }
+}

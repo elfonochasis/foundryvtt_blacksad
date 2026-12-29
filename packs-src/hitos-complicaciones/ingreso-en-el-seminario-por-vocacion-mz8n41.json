@@ -1,0 +1,16 @@
+{
+ "name": "Ingresó en el seminario por vocación",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "mz8n41LoY2fybuTT",
+ "_key": "!items!mz8n41LoY2fybuTT",
+ "sort": 500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

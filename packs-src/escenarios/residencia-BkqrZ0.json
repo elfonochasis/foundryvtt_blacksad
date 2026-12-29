@@ -1,0 +1,31 @@
+{
+ "name": "Residencia",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-residencia.svg",
+ "system": {
+  "concepto": "Residencia",
+  "volumen": "",
+  "descriptores": [
+   "Los internados están ansiosos de tener visita",
+   "Por la noche todo queda en absoluto silencio",
+   "Los espacios comunes ocupan las primeras plantas"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.K974S5TKIaRSVY0Y]{Anciano}</li></ul><p><em>Manual, pág. 106.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Residencia",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-residencia.svg"
+  }
+ },
+ "_id": "BkqrZ0mBuAEIYpMf",
+ "_key": "!actors!BkqrZ0mBuAEIYpMf",
+ "sort": 2000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

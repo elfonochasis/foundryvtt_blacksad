@@ -1,0 +1,19 @@
+{
+ "name": "Cuchillo",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-cuchillo.svg",
+ "system": {
+  "base": "fortaleza",
+  "valor": 1,
+  "alcance": "inmediato",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "yVUS1u2JmcsbZgY8",
+ "_key": "!items!yVUS1u2JmcsbZgY8",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

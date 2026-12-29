@@ -1,0 +1,16 @@
+{
+ "name": "Perdió a su familia en un trágico accidente cuando era niña",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "0TOrXDSnGPsq7dPu",
+ "_key": "!items!0TOrXDSnGPsq7dPu",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

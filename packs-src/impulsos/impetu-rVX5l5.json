@@ -1,0 +1,17 @@
+{
+ "name": "Ímpetu",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-impetu.svg",
+ "system": {
+  "clave": "impetu",
+  "descripcion": "<p>Puedes realizar una segunda acción en tu viñeta de esta página.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "rVX5l5e42jE9L6Q2",
+ "_key": "!items!rVX5l5e42jE9L6Q2",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

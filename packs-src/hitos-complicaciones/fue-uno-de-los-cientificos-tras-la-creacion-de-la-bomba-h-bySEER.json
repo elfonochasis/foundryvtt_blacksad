@@ -1,0 +1,16 @@
+{
+ "name": "Fue uno de los científicos tras la creación de la bomba H",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "bySEERHt0DYLA0pY",
+ "_key": "!items!bySEERHt0DYLA0pY",
+ "sort": 900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Puerto de Nueva York",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-puerto-de-nueva-york.svg",
+ "system": {
+  "concepto": "Puerto de mercancías",
+  "volumen": "Alma roja",
+  "descriptores": [
+   "Lleno de grúas y cargamento",
+   "Salitre, acero y frío",
+   "Es fácil enviar o recibir mercancía de contrabando"
+  ],
+  "descripcion": "<p><em>Manual, pág. 116.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Puerto de Nueva York",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-puerto-de-nueva-york.svg"
+  }
+ },
+ "_id": "vDKrZJjftfv7WeL0",
+ "_key": "!actors!vDKrZJjftfv7WeL0",
+ "sort": 4000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Trastienda",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-trastienda.svg",
+ "system": {
+  "concepto": "Trastienda",
+  "volumen": "",
+  "descriptores": [
+   "Solo entra quien tiene confianza suficiente con el dueño",
+   "Oculta sucios trapicheos",
+   "Tiene una puerta trasera"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.pJ2r4gwPLJRKMX7M]{Criminal}</li></ul><p><em>Manual, pág. 110.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Trastienda",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-trastienda.svg"
+  }
+ },
+ "_id": "nN9zTOgvUBqTniqj",
+ "_key": "!actors!nN9zTOgvUBqTniqj",
+ "sort": 2500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

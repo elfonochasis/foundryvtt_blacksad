@@ -1,0 +1,18 @@
+{
+ "name": "Primeros auxilios",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+ "system": {
+  "caracteristica": "intelecto",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "mH5vKuxqJ3MG27zs",
+ "_key": "!items!mH5vKuxqJ3MG27zs",
+ "sort": 4000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

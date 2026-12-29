@@ -1,0 +1,213 @@
+import { BS, ID, icono } from "./config.mjs";
+import * as R from "./reglas.mjs";
+import { nota, tarjetaDano } from "./tarjetas.mjs";
+
+const ICONOS_ITEM = { arma: "arma-revolver", proteccion: "prot-chaqueta", posesion: "posesion", hito: "hito", complicacion: "complicacion", impulso: "impulso", aspecto: "aspecto-positivo", rasgo: "rasgo-fortaleza" };
+
+export class BSItem extends Item {
+  static getDefaultArtwork(datos) {
+    return { img: icono(ICONOS_ITEM[datos.type] ?? "posesion") };
+  }
+}
+
+export class BSActor extends Actor {
+  static getDefaultArtwork(datos) {
+    const img = icono(`act-${datos.type ?? "personaje"}`);
+    return { img, texture: { src: img } };
+  }
+
+  get esPrincipal() {
+    return this.type === "personaje";
+  }
+
+  /** Concepto en una frase, para el chat y los listados. */
+  get concepto() {
+    const { especie, ocupacion, condicion } = this.system;
+    return [especie, ocupacion, condicion].filter(Boolean).join(" · ");
+  }
+
+  async _preCreate(datos, opciones, usuario) {
+    if (await super._preCreate(datos, opciones, usuario) === false) return false;
+    if (datos.prototypeToken) return;
+    const principal = this.type === "personaje";
+    this.updateSource({
+      prototypeToken: {
+        actorLink: this.type !== "secundario",
+        disposition: principal ? 1 : 0,
+        sight: { enabled: principal },
+        displayName: 20, displayBars: principal ? 30 : 40,
+        bar1: { attribute: this.type === "escenario" ? null : "resistencia" },
+        bar2: { attribute: principal ? "superacion" : null }
+      }
+    });
+    if (this.type === "secundario" && datos.system?.creacion === undefined) this.updateSource({ "system.creacion": false });
+  }
+
+  _onUpdate(cambios, opciones, usuarioId) {
+    super._onUpdate(cambios, opciones, usuarioId);
+    if (game.userId !== usuarioId || this.type === "escenario") return;
+    if (!foundry.utils.hasProperty(cambios, "system.resistencia") && !foundry.utils.hasProperty(cambios, "system.salud")) return;
+    const caido = this.system.resistencia.value <= 0;
+    if (caido !== this.statuses.has("unconscious")) this.toggleStatusEffect("unconscious", { active: caido });
+  }
+
+  /* -------- Aspectos (37-39) -------- */
+
+  /** Aspectos propios que pueden activarse. */
+  get aspectos() {
+    const s = this.system;
+    const lista = [["Especie", s.especie], ["Ocupación", s.ocupacion], ["Condición", s.condicion]]
+      .filter(([, v]) => v).map(([tipo, nombre]) => ({ tipo, nombre }));
+    const tipos = { rasgo: "Rasgo", hito: "Hito", complicacion: "Complicación", aspecto: "Temporal" };
+    for (const i of this.items) if (tipos[i.type]) lista.push({ tipo: tipos[i.type], nombre: i.name, id: i.id, signo: i.system.signo });
+    return lista;
+  }
+
+  /** Paga Superación. Los secundarios no llevan la cuenta (35). */
+  async gastarSuperacion(cantidad = 1) {
+    if (!this.esPrincipal) return true;
+    if (this.system.superacion < cantidad) {
+      ui.notifications.warn(`${this.name} no tiene suficientes puntos de Superación.`);
+      return false;
+    }
+    await this.update({ "system.superacion": this.system.superacion - cantidad });
+    return true;
+  }
+
+  async ganarSuperacion(cantidad = 1) {
+    if (this.esPrincipal) await this.update({ "system.superacion": this.system.superacion + cantidad });
+  }
+
+  /** Un aspecto de «siguiente acción» se agota al activarlo (23). */
+  async consumirAspecto(id) {
+    const item = this.items.get(id);
+    if (item?.type === "aspecto" && item.system.duracion === "siguiente") await item.delete();
+  }
+
+  /** Perder Conciencia arrastra un punto de Superación (34). */
+  async perderConciencia() {
+    if (!this.esPrincipal) return;
+    const { conciencia, superacion } = this.system;
+    if (conciencia <= 0) return;
+    await this.update({ "system.conciencia": conciencia - 1, "system.superacion": Math.max(0, superacion - 1) });
+    if (conciencia === 1) await nota(this, "Toca fondo", `<p>La Conciencia de ${this.name} ha llegado a 0. Si no se redime antes de que termine el volumen, dejará de ser un personaje jugador.</p>`, { pag: 33 });
+  }
+
+  /* -------- Creación (11-18) -------- */
+
+  /** Pasos pendientes de la creación, o null si ya terminó. */
+  get estadoCreacion() {
+    if (this.type !== "personaje" || !this.system.creacion) return null;
+    const c = this.system.caracteristicas;
+    const total = Object.values(c).reduce((a, v) => a + v.value, 0);
+    const pasos = [
+      { texto: "Concepto", hecho: !!(this.system.especie && this.system.ocupacion && this.system.condicion), detalle: "especie, ocupación y condición" },
+      { texto: "Características", hecho: total === R.LIMITE_CARACTERISTICAS, detalle: `${total} de ${R.LIMITE_CARACTERISTICAS} puntos` }
+    ];
+    const pend = [];
+    for (const [k, v] of Object.entries(c)) {
+      const rasgos = this.items.filter(i => i.type === "rasgo" && i.system.caracteristica === k);
+      const gasto = rasgos.reduce((a, i) => a + i.system.valor, 0) + (k === "fortaleza" ? this.system.proteccionNatural : 0);
+      if (gasto !== v.value) pend.push(`${BS.caracteristicas[k].label} ${gasto}/${v.value}`);
+      else if (rasgos.length > R.LIMITE_RASGO) pend.push(`${BS.caracteristicas[k].label}: máximo ${R.LIMITE_RASGO} rasgos`);
+    }
+    pasos.push({ texto: "Rasgos", hecho: !pend.length, detalle: pend.join(", ") || "repartidos" });
+    const hitos = this.items.filter(i => i.type === "hito").length;
+    pasos.push({ texto: "Hitos", hecho: hitos === 4, detalle: `${hitos} de 4` });
+    pasos.push({ texto: "Complicación", hecho: this.items.some(i => i.type === "complicacion"), detalle: "una" });
+    return { pasos, completo: pasos.every(p => p.hecho) };
+  }
+
+  /** Puntuaciones iniciales; `cambio` pasa puntos de Conciencia a Instinto (−1 a 2) (17-18). */
+  async terminarCreacion(cambio = 0) {
+    const c = this.system.caracteristicas;
+    const conciencia = Math.max(0, c.voluntad.value + c.intelecto.value - cambio);
+    await this.update({ system: { creacion: false, conciencia, superacion: conciencia, instinto: 2 + cambio, resistencia: { value: null }, salud: 0, heridas: [] } });
+  }
+
+  /* -------- Salud (44-47) -------- */
+
+  /**
+   * Aplica daño: resta la Protección, baja la Resistencia y calcula la herida.
+   * @param {number} bruto  Daño antes de protecciones.
+   */
+  async recibirDano(bruto, { proteccion = this.system.proteccion, reduccion = 0, origen = "", atacante = null } = {}) {
+    const s = this.system;
+    const dano = Math.max(0, bruto - proteccion - reduccion);
+    const grado = R.gravedad(dano, s.aguante);
+    const antes = s.resistencia.value;
+    const restante = Math.max(0, antes - dano);
+    const cambios = { "system.resistencia.value": restante };
+    const herida = grado ? { id: foundry.utils.randomID(), grado, atendida: false } : null;
+    if (herida) {
+      const salud = Math.min(4, s.salud + grado);
+      cambios["system.salud"] = salud;
+      cambios["system.heridas"] = [...s.toObject().heridas, herida];
+      cambios["system.resistencia.value"] = Math.min(restante, R.maxResistencia(s.aguante, salud));
+    }
+    if (reduccion && s.impulso === "dureza") cambios["system.impulso"] = "";
+    await this.update(cambios);
+    return tarjetaDano(this, { bruto, proteccion, reduccion, dano, grado, herida: herida?.id ?? null, restante, origen, atacante });
+  }
+
+  /** «No es tan grave como parece»: un nivel menos de herida por punto de Superación (34, 46). */
+  async reducirHerida(id, restante) {
+    const heridas = this.system.toObject().heridas;
+    const h = heridas.find(x => x.id === id);
+    if (!h || !(await this.gastarSuperacion())) return null;
+    await this.#bajarHerida(heridas, h, restante);
+    return h.grado;
+  }
+
+  async #bajarHerida(heridas, h, restante = null) {
+    h.grado--;
+    const salud = Math.max(0, this.system.salud - 1);
+    const cambios = { "system.salud": salud, "system.heridas": heridas.filter(x => x.grado > 0) };
+    if (restante !== null) cambios["system.resistencia.value"] = Math.min(restante, R.maxResistencia(this.system.aguante, salud));
+    return this.update(cambios);
+  }
+
+  /** Primeros auxilios: una sola vez por herida (46). */
+  async atenderHerida(id, exito) {
+    const heridas = this.system.toObject().heridas;
+    const h = heridas.find(x => x.id === id);
+    if (!h || h.atendida) return;
+    const eraMoribundo = this.system.salud >= 4;
+    h.atendida = true;
+    if (exito) await this.#bajarHerida(heridas, h);
+    else await this.update({ "system.heridas": heridas });
+    if (exito && eraMoribundo) await nota(this, "Secuelas", `<p>${this.name} vuelve del filo de la muerte, pero no del todo: gana una nueva complicación relacionada con el daño que recibió.</p>`, { pag: 46 });
+  }
+
+  async mejorarSalud() {
+    const salud = Math.max(0, this.system.salud - 1);
+    await this.update({ "system.salud": salud, ...(salud ? {} : { "system.heridas": [] }) });
+  }
+
+  descansar() {
+    return this.update({ "system.resistencia.value": R.maxResistencia(this.system.aguante, this.system.salud) });
+  }
+
+  /** «Fuerzas de flaqueza»: recupera la mitad de lo perdido (34, 44). */
+  async sacarFuerzas() {
+    const { value, max } = this.system.resistencia;
+    if (value >= max) return ui.notifications.info("La Resistencia ya está al máximo.");
+    if (!(await this.gastarSuperacion())) return;
+    const gana = Math.ceil((max - value) / 2);
+    await this.update({ "system.resistencia.value": value + gana });
+    return nota(this, "Fuerzas de flaqueza", `<p>Gasta 1 punto de Superación y recupera <strong>${gana}</strong> de Resistencia (${value + gana}/${max}).</p>`);
+  }
+
+  /* -------- Instinto (35-37) -------- */
+
+  async activarImpulso(item) {
+    const s = this.system;
+    if (this.esPrincipal) {
+      if (s.instintoBloqueado) return ui.notifications.warn("Su lado racional se ha impuesto: no puede usar Instinto durante el resto de la escena.");
+      if (s.impulso) return ui.notifications.warn("Solo puede activarse un impulso por acción.");
+      if (s.instinto < 1) return ui.notifications.warn(`${this.name} no tiene puntos de Instinto.`);
+    }
+    await this.update({ "system.impulso": item.system.clave || item.name, ...(this.esPrincipal ? { "system.instinto": s.instinto - 1 } : {}) });
+    return nota(this, `Impulso: ${item.name}`, item.system.descripcion, { clase: "impulso" });
+  }
+}

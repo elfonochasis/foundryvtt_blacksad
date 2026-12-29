@@ -1,0 +1,17 @@
+{
+ "name": "Perdió un brazo",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "secuela": true,
+  "descripcion": "<p><em>Manual, pág. 46.</em></p>"
+ },
+ "_id": "Q9pA9K2FieC5aGrV",
+ "_key": "!items!Q9pA9K2FieC5aGrV",
+ "sort": 1600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

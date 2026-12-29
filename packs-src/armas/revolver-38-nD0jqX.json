@@ -1,0 +1,19 @@
+{
+ "name": "Revólver .38",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-revolver.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 7,
+  "alcance": "medio",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "nD0jqXRl2WxYfIyR",
+ "_key": "!items!nD0jqXRl2WxYfIyR",
+ "sort": 700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

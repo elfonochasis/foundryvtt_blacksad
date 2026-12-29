@@ -1,0 +1,17 @@
+{
+ "name": "Furia",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-furia.svg",
+ "system": {
+  "clave": "furia",
+  "descripcion": "<p>+3 a la Fortaleza al calcular el daño de tu siguiente ataque. Los éxitos de los dados complementarios hacen daño completo.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "7LSUSc8xTb0nhQSY",
+ "_key": "!items!7LSUSc8xTb0nhQSY",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Circo Sunflower",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-circo-sunflower.svg",
+ "system": {
+  "concepto": "Circo itinerante",
+  "volumen": "Amarillo",
+  "descriptores": [
+   "Es una gran familia",
+   "Entre bastidores no todo es alegría y humor",
+   "Las acciones de sus miembros están al borde de la ley"
+  ],
+  "descripcion": "<p><em>Manual, pág. 113.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Circo Sunflower",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-circo-sunflower.svg"
+  }
+ },
+ "_id": "wvYHNYUPDnHedZuC",
+ "_key": "!actors!wvYHNYUPDnHedZuC",
+ "sort": 2900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

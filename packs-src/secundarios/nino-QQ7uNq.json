@@ -1,0 +1,161 @@
+{
+ "name": "Niño",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-nino.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 2
+   },
+   "voluntad": {
+    "value": 1
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 6,
+   "max": 6
+  },
+  "creacion": false,
+  "especies": "Pollo, ardilla, gato (scottish fold)",
+  "ocupacion": "Niño",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: pollo, ardilla, gato (scottish fold).</p><p><em>Manual, pág. 102.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "VmJBO6Nn8IvVLddF",
+   "name": "Pelea de patio",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.VmJBO6Nn8IvVLddF"
+  },
+  {
+   "_id": "oQwZQ2I9ORpYg0Ad",
+   "name": "Carreras",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.oQwZQ2I9ORpYg0Ad"
+  },
+  {
+   "_id": "t5lrZQ9wFM4Vq09N",
+   "name": "Zafarse",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.t5lrZQ9wFM4Vq09N"
+  },
+  {
+   "_id": "5vqM4IAQQPy7gz4o",
+   "name": "Caprichoso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.5vqM4IAQQPy7gz4o"
+  },
+  {
+   "_id": "Uu56as3Afn8DYRNf",
+   "name": "Absorber como una esponja",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.Uu56as3Afn8DYRNf"
+  },
+  {
+   "_id": "mGwXufOx4DzKbGt8",
+   "name": "Cuentos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!QQ7uNqe498PIwOiE.mGwXufOx4DzKbGt8"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Niño",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-nino.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "QQ7uNqe498PIwOiE",
+ "_key": "!actors!QQ7uNqe498PIwOiE",
+ "sort": 2500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "name": "Agente Coyote",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-canido.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 4
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especie": "Coyote",
+  "ocupacion": "agente especial del FBI",
+  "condicion": "oportunista",
+  "conciencia": 5,
+  "superacion": 5,
+  "instinto": 3,
+  "historia": "<p>Más jovial que su compañero Cougar, e igual de implacable en los interrogatorios.</p><p><em>Manual, pág. 121.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "L7ajojOtuHyZUpli",
+   "name": "Carrera de fondo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.L7ajojOtuHyZUpli"
+  },
+  {
+   "_id": "zBCPNUdGAOBVbcH3",
+   "name": "Golpe contundente",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.zBCPNUdGAOBVbcH3"
+  },
+  {
+   "_id": "ypw0NsfaZtvRXR2W",
+   "name": "Esquivar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.ypw0NsfaZtvRXR2W"
+  },
+  {
+   "_id": "QHaBTqR9r1fPZyQQ",
+   "name": "Buena puntería",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.QHaBTqR9r1fPZyQQ"
+  },
+  {
+   "_id": "Zm6n0DIOhiGebxNo",
+   "name": "Dar el cambiazo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.Zm6n0DIOhiGebxNo"
+  },
+  {
+   "_id": "sOBvWzrrakcFyu1O",
+   "name": "Poli bueno, poli malo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.sOBvWzrrakcFyu1O"
+  },
+  {
+   "_id": "kdr6EO0gfypm1LP3",
+   "name": "Sonrisa cautivadora",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.kdr6EO0gfypm1LP3"
+  },
+  {
+   "_id": "HOKnzCQLM6y0g0hr",
+   "name": "Vacíos legales",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.HOKnzCQLM6y0g0hr"
+  },
+  {
+   "_id": "Wlh0RL7mIe1rDXn2",
+   "name": "Uso de drogas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.Wlh0RL7mIe1rDXn2"
+  },
+  {
+   "_id": "mMI7pRvFbWqUsRC4",
+   "name": "Papeleo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.mMI7pRvFbWqUsRC4"
+  },
+  {
+   "_id": "hfP1saPHIdnTLIgh",
+   "name": "Tuvo una infancia difícil",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.hfP1saPHIdnTLIgh"
+  },
+  {
+   "_id": "DF8dZuzDinUUuKXf",
+   "name": "Trabajó en la policía como agente de narcóticos",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.DF8dZuzDinUUuKXf"
+  },
+  {
+   "_id": "oNOZkaBqEQnFmldr",
+   "name": "Ha cometido actos ruines por su deseo de llegar a lo más alto de la agencia",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.oNOZkaBqEQnFmldr"
+  },
+  {
+   "_id": "8uriURDX0G6W11QO",
+   "name": "Ha colaborado poco con otros agentes aparte de Cougar",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.8uriURDX0G6W11QO"
+  },
+  {
+   "_id": "GGqmfMAeOXIR0Uhv",
+   "name": "Negligente con los procedimientos del FBI",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ztanKml0qU6JsYOx.GGqmfMAeOXIR0Uhv"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Agente Coyote",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-canido.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "ztanKml0qU6JsYOx",
+ "_key": "!actors!ztanKml0qU6JsYOx",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

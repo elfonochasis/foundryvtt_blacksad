@@ -1,0 +1,31 @@
+{
+ "name": "Estación de tren",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-estacion-de-tren.svg",
+ "system": {
+  "concepto": "Estación de tren",
+  "volumen": "",
+  "descriptores": [
+   "Tiene puestos de prensa",
+   "Los revisores solo reparan en ti cuando has subido al tren",
+   "Las paradas de los trenes son cortas"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.XQCaQwe9B7iVoqzU]{Revisor}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.Qt4KKs74saxpf5fX]{Taxista}</li></ul><p><em>Manual, pág. 96.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Estación de tren",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-estacion-de-tren.svg"
+  }
+ },
+ "_id": "9VecO2yeIFa0tiwd",
+ "_key": "!actors!9VecO2yeIFa0tiwd",
+ "sort": 900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

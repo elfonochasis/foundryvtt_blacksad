@@ -1,0 +1,286 @@
+{
+ "name": "Hans Karup",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-osopolar.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 4
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 1,
+  "resistencia": {
+   "value": 21,
+   "max": 21
+  },
+  "creacion": false,
+  "especie": "Oso polar",
+  "ocupacion": "jefe de policía",
+  "condicion": "racista",
+  "conciencia": 5,
+  "superacion": 5,
+  "instinto": 2,
+  "historia": "<p>Jefe de policía de The Line y cabeza de una organización racista.</p><p><em>Manual, pág. 125.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "fOiYGi6oKOGNOuiB",
+   "name": "Fuerza bruta",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.fOiYGi6oKOGNOuiB"
+  },
+  {
+   "_id": "TsYmYALjTlHgUWKM",
+   "name": "Pelaje espeso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.TsYmYALjTlHgUWKM"
+  },
+  {
+   "_id": "HJTHuz7Z4tVaJDdk",
+   "name": "Pistola",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.HJTHuz7Z4tVaJDdk"
+  },
+  {
+   "_id": "eK4WtH3t48JvzP2n",
+   "name": "Sable",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.eK4WtH3t48JvzP2n"
+  },
+  {
+   "_id": "au1HLozHzppXOI1T",
+   "name": "Orgulloso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.au1HLozHzppXOI1T"
+  },
+  {
+   "_id": "5USuv8SEoFXhRPxX",
+   "name": "Oratoria",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.5USuv8SEoFXhRPxX"
+  },
+  {
+   "_id": "vgBLZbpSnI9e8sCd",
+   "name": "Intimidante",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.vgBLZbpSnI9e8sCd"
+  },
+  {
+   "_id": "Hccc3mg9JGvxKStv",
+   "name": "Historia",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.Hccc3mg9JGvxKStv"
+  },
+  {
+   "_id": "TEecmVcQSWcP06ci",
+   "name": "Música",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.TEecmVcQSWcP06ci"
+  },
+  {
+   "_id": "OQTbFDynrmkbbahy",
+   "name": "Líder de una secta clandestina de racistas",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.OQTbFDynrmkbbahy"
+  },
+  {
+   "_id": "p5Gaz40RgvtFJAaf",
+   "name": "Siempre ha sido un entusiasta de la Guerra de Secesión",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.p5Gaz40RgvtFJAaf"
+  },
+  {
+   "_id": "5N1THK0s2wHPa4a4",
+   "name": "Se ha convertido en un modelo a seguir en su comunidad",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.5N1THK0s2wHPa4a4"
+  },
+  {
+   "_id": "vW3b7X3KZizEgs0V",
+   "name": "Formó un coro infantil en la iglesia de The Line",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.vW3b7X3KZizEgs0V"
+  },
+  {
+   "_id": "RvaEugRQMtwYOATm",
+   "name": "Lo acusan de pedófilo",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K5MEHSAEgX252oTe.RvaEugRQMtwYOATm"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Hans Karup",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-osopolar.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "K5MEHSAEgX252oTe",
+ "_key": "!actors!K5MEHSAEgX252oTe",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

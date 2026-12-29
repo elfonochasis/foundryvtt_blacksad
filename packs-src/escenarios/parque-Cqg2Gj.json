@@ -1,0 +1,31 @@
+{
+ "name": "Parque",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-parque.svg",
+ "system": {
+  "concepto": "Parque",
+  "volumen": "",
+  "descriptores": [
+   "Lugar concurrido por gentes de todas las edades",
+   "Grandes explanadas de hierba y árboles",
+   "Algunas familias acuden a hacer picnics los domingos"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.dJ7KAfNi1YSGL5LK]{Activista}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.QQ7uNqe498PIwOiE]{Niño}</li></ul><p><em>Manual, pág. 102.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Parque",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-parque.svg"
+  }
+ },
+ "_id": "Cqg2GjyjrQOtTdcd",
+ "_key": "!actors!Cqg2GjyjrQOtTdcd",
+ "sort": 1600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

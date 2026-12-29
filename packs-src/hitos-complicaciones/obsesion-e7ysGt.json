@@ -1,0 +1,16 @@
+{
+ "name": "Obsesión",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "e7ysGtyk9huE5c4o",
+ "_key": "!items!e7ysGtyk9huE5c4o",
+ "sort": 1400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

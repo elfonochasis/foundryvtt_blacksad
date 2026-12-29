@@ -1,0 +1,31 @@
+{
+ "name": "Estación de autobuses Greyhound",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-estacion-de-autobuses-greyhound.svg",
+ "system": {
+  "concepto": "Estación de autobuses de una gran ciudad",
+  "volumen": "Amarillo",
+  "descriptores": [
+   "Siempre hay autobuses entrando y saliendo de las dársenas",
+   "Bullicioso",
+   "Muchos de los viajeros no vuelven a pasar por la estación"
+  ],
+  "descripcion": "<p><em>Manual, pág. 113.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Estación de autobuses Greyhound",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-estacion-de-autobuses-greyhound.svg"
+  }
+ },
+ "_id": "LGnSkc2gQG1Cf946",
+ "_key": "!actors!LGnSkc2gQG1Cf946",
+ "sort": 3100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

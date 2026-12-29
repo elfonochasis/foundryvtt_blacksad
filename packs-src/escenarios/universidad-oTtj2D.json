@@ -1,0 +1,31 @@
+{
+ "name": "Universidad",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-universidad.svg",
+ "system": {
+  "concepto": "Universidad",
+  "volumen": "",
+  "descriptores": [
+   "Muchos estudiantes se saltan las clases",
+   "Por la noche también hay actividad",
+   "Es una microciudad"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.Hrw6v1qeO1EBygiM]{Estudiante}</li></ul><p><em>Manual, pág. 111.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Universidad",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-universidad.svg"
+  }
+ },
+ "_id": "oTtj2DVxwuQFFcAE",
+ "_key": "!actors!oTtj2DVxwuQFFcAE",
+ "sort": 2600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

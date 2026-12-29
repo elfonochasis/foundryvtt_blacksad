@@ -1,0 +1,31 @@
+{
+ "name": "Cementerio",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-cementerio.svg",
+ "system": {
+  "concepto": "Cementerio",
+  "volumen": "",
+  "descriptores": [
+   "Algunas estatuas son más grandes que una persona",
+   "Las familias más ricas entierran a sus muertos en mausoleos",
+   "Las tumbas más humildes solo son una lápida clavada en el suelo"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.BG4u151b7Cpmi3vv]{Sacerdote}</li></ul><p><em>Manual, pág. 93.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Cementerio",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-cementerio.svg"
+  }
+ },
+ "_id": "4nt1pX9NW2sNZaqm",
+ "_key": "!actors!4nt1pX9NW2sNZaqm",
+ "sort": 600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

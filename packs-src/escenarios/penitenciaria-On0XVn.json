@@ -1,0 +1,31 @@
+{
+ "name": "Penitenciaría",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-penitenciaria.svg",
+ "system": {
+  "concepto": "Penitenciaría",
+  "volumen": "",
+  "descriptores": [
+   "Los bandos no siempre son reclusos contra policías",
+   "Los presos se fabrican armas blancas",
+   "Los abogados saben cómo funcionan las cosas entre los presos"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.ciGa6PyBLZYdDJ9B]{Abogado}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.ebxmSzTzCvpQXrel]{Preso}</li></ul><p><em>Manual, pág. 103.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Penitenciaría",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-penitenciaria.svg"
+  }
+ },
+ "_id": "On0XVnfOlJZ4NbA9",
+ "_key": "!actors!On0XVnfOlJZ4NbA9",
+ "sort": 1700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

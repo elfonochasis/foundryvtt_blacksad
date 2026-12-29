@@ -1,0 +1,42 @@
+<div class="bs-tirar">
+  {{#if objetivo}}<p class="bs-objetivo">Contra <strong>{{objetivo.name}}</strong>{{#if arma}} con {{arma.name}}{{/if}}</p>{{else if arma}}<p class="bs-objetivo">Con <strong>{{arma.name}}</strong></p>{{/if}}
+  {{#if herida}}<p class="bs-objetivo">Herida <strong>{{herida}}</strong>. Solo puede atenderse una vez.</p>{{/if}}
+  {{#if recuperacion}}<p class="bs-objetivo">Tras <strong>{{recuperacion.tiempo}}</strong> de descanso.</p>{{/if}}
+  {{#if (eq modo "peligro")}}<label class="bs-campo"><span>¿A qué se enfrenta?</span><select name="peligro">{{#each peligros}}<optgroup label="{{label}}">{{#each grados}}<option value="{{v}}">{{g}} ({{dano}} de daño)</option>{{/each}}</optgroup>{{/each}}</select></label>{{/if}}
+  <div class="bs-fila">
+    {{#unless (eq modo "peligro")}}
+    {{#if fija}}<div class="bs-campo"><span>{{#if (eq caracteristica "conciencia")}}Puntuación{{else}}Característica{{/if}}</span><output>{{nombreCaracteristica}} {{puntuacion}}</output></div>
+    {{else}}<label class="bs-campo"><span>Característica</span><select name="caracteristica">{{#each caracteristicas}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{label}} {{valor}}</option>{{/each}}</select></label>{{/if}}
+    {{/unless}}
+    <label class="bs-campo"><span>Rasgo</span><select name="rasgo"><option value="">Ninguno</option>{{#each grupos}}<optgroup label="{{label}}">{{#each rasgos}}<option value="{{id}}" {{#if sel}}selected{{/if}}>{{nombre}} +{{valor}}</option>{{/each}}</optgroup>{{/each}}</select></label>
+  </div>
+
+  {{#if (eq modo "ataque")}}
+  <div class="bs-fila">
+    <label class="bs-campo"><span>Defensa del blanco</span><input type="number" name="defensa" value="{{defensa}}" min="0" max="9"></label>
+    <label class="bs-campo"><span>Alcance</span><select name="alcance">{{#each alcances}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{label}}, {{distancia}} (+{{defensa}})</option>{{/each}}</select></label>
+  </div>
+  <label class="bs-check"><input type="checkbox" name="indefenso"> El blanco no se defiende o no sabe que lo atacan</label>
+  {{/if}}
+  {{#if (eq modo "intimidacion")}}<fieldset class="bs-lista"><legend>Dificultad 1, más o menos:</legend>{{#each intimidar}}<label class="bs-check"><input type="checkbox" name="intimidar" value="{{clave}}" {{#if sel}}checked{{/if}}> {{label}} <b>{{numberFormat mod sign=true}}</b></label>{{/each}}</fieldset>{{/if}}
+  {{#if dificultadLibre}}<label class="bs-campo"><span>{{#if (eq modo "seduccion")}}¿Qué quiere conseguir?{{else}}Dificultad{{/if}}</span><select name="dificultad">{{#each dificultades}}<option value="{{i}}" {{#if (eq i ../dificultad)}}selected{{/if}}>{{i}} · {{label}}</option>{{/each}}</select></label>{{/if}}
+  {{#if (eq modo "seduccion")}}<label class="bs-check"><input type="checkbox" name="sinAtractivo"> No lo encuentra atractivo (2 fallos)</label>{{#if influjo}}<p class="bs-objetivo">Seducciones previas: <strong>{{influjo}}</strong> éxitos automáticos.</p>{{/if}}{{/if}}
+  {{#if amedrentado}}<label class="bs-check"><input type="checkbox" name="amedrentado" checked> {{amedrentado.nombre}}: +{{amedrentado.n}} a la dificultad de esta acción</label>{{/if}}
+  {{#if conTension}}
+  <fieldset class="bs-tension"><legend>Encrucijada moral</legend>{{#each encrucijadas}}<label><input type="radio" name="tension" value="{{i}}" {{#unless i}}checked{{/unless}}><span>{{label}}{{#if i}} <b>{{i}}</b>{{/if}}</span></label>{{/each}}</fieldset>
+  {{/if}}
+
+  <details class="bs-mas"><summary>Más opciones</summary>
+    <label class="bs-campo"><span>Qué intenta</span><input type="text" name="asunto" placeholder="{{def.titulo}}"></label>
+    <div class="bs-fila tres">
+      <label class="bs-campo"><span>Fallos extra</span><input type="number" name="extra" value="{{fallosHeridas}}" min="0" max="9"></label>
+      <label class="bs-campo"><span>Éxitos extra</span><input type="number" name="autos" value="0" min="0" max="9"></label>
+      <label class="bs-campo" data-tooltip="Acción conjunta: +1 al rasgo por cada compañero con al menos la mitad de la puntuación. Se cuentan los tokens seleccionados."><span>Compañeros</span><input type="number" name="equipo" value="{{equipo}}" min="0" max="9"></label>
+    </div>
+    {{#if apoyos.length}}<label class="bs-campo"><span>Apoyo recibido</span><select name="apoyoDe"><option value="">Ninguno</option>{{#each apoyos}}<option value="{{id}}">{{nombre}}: repetir {{n}}</option>{{/each}}</select></label>{{/if}}
+    {{#if conApoyo}}<label class="bs-check"><input type="checkbox" name="apoyo"> Es un apoyo a otro personaje</label>{{/if}}
+    {{#if prolongada.activa}}<label class="bs-check"><input type="checkbox" name="prolongada" checked> Suma a «{{prolongada.nombre}}»</label>{{/if}}
+    <label class="bs-campo"><span>Quién ve la tirada</span><select name="visibilidad">{{#each modos}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+  </details>
+  <div class="bs-reserva" data-reserva aria-live="polite"></div>
+</div>

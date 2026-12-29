@@ -1,0 +1,300 @@
+{
+ "name": "Evelyn Johnson, alias Evelyn Chifflet",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/act-comadreja.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 4
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especie": "Armiño",
+  "ocupacion": "agente de la CIA",
+  "condicion": "sofisticada",
+  "historia": "<p>Aparece en el caso «La Suerte del Indio».</p><p><em>Manual, pág. 143.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "ubLp75xR3XCvtIYa",
+   "name": "Atleta",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.ubLp75xR3XCvtIYa"
+  },
+  {
+   "_id": "kJUtIXNelypSPBdP",
+   "name": "Resistir tortura",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.kJUtIXNelypSPBdP"
+  },
+  {
+   "_id": "ww8zgUKPM1GhIZGz",
+   "name": "Revólver",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.ww8zgUKPM1GhIZGz"
+  },
+  {
+   "_id": "nnRe5G6CjFOGtz2N",
+   "name": "Cuerpo a tierra",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.nnRe5G6CjFOGtz2N"
+  },
+  {
+   "_id": "s6MMAT6Rp3yvsmHA",
+   "name": "Esprintar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.s6MMAT6Rp3yvsmHA"
+  },
+  {
+   "_id": "YPUIqX76J5lPMHc5",
+   "name": "Seducción",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.YPUIqX76J5lPMHc5"
+  },
+  {
+   "_id": "iLmqF2BMFfSImDhK",
+   "name": "Buenas maneras",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.iLmqF2BMFfSImDhK"
+  },
+  {
+   "_id": "BgxZPg2SQYpVzMbI",
+   "name": "Leyes",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.BgxZPg2SQYpVzMbI"
+  },
+  {
+   "_id": "MjCsJbetXP0EptkB",
+   "name": "Política",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.MjCsJbetXP0EptkB"
+  },
+  {
+   "_id": "nTkUkoT5ZlKkFsU6",
+   "name": "Criptografía",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.nTkUkoT5ZlKkFsU6"
+  },
+  {
+   "_id": "FzKMTucOWpzFFOh6",
+   "name": "De pequeña jugaba a poner acento francés",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.FzKMTucOWpzFFOh6"
+  },
+  {
+   "_id": "xMEIFYXLaWP8p6Gr",
+   "name": "Sacó resultados sobresalientes en las pruebas de acceso de la CIA",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.xMEIFYXLaWP8p6Gr"
+  },
+  {
+   "_id": "chpfiwzy3l4ugMe1",
+   "name": "Perdió el contacto con toda su familia",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.chpfiwzy3l4ugMe1"
+  },
+  {
+   "_id": "DTWI1xWliALYOZYo",
+   "name": "Ha rechazado ascensos que la separarían del trabajo de campo",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.DTWI1xWliALYOZYo"
+  },
+  {
+   "_id": "Zl8WwURrMNxbK5Dv",
+   "name": "Es muy brusca con sus compañeros",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!0n9eAJ97aRCT73Ha.Zl8WwURrMNxbK5Dv"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Evelyn Johnson, alias Evelyn Chifflet",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-comadreja.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "0n9eAJ97aRCT73Ha",
+ "_key": "!actors!0n9eAJ97aRCT73Ha",
+ "sort": 4200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "name": "Amenazador",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-amenazador.svg",
+ "system": {
+  "clave": "amenazador",
+  "descripcion": "<p>Intimidas a un secundario sin tirar, o sumas dos éxitos automáticos al intimidar a un personaje principal.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "M0cEslZfaxpBw7Cr",
+ "_key": "!items!M0cEslZfaxpBw7Cr",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "The Line",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-the-line.svg",
+ "system": {
+  "concepto": "Barrio deprimido a las afueras de una gran ciudad",
+  "volumen": "Arctic-Nation",
+  "descriptores": [
+   "Está sumido en una crisis",
+   "La dicotomía entre los blancos ricos y los negros pobres es evidente",
+   "Hace años fue un barrio próspero"
+  ],
+  "descripcion": "<p><em>Manual, pág. 117.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "The Line",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-the-line.svg"
+  }
+ },
+ "_id": "MYYT4Y3Q3RkKvGMC",
+ "_key": "!actors!MYYT4Y3Q3RkKvGMC",
+ "sort": 4200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

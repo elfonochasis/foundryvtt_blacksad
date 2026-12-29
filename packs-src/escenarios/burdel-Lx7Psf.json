@@ -1,0 +1,31 @@
+{
+ "name": "Burdel",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-burdel.svg",
+ "system": {
+  "concepto": "Burdel",
+  "volumen": "",
+  "descriptores": [
+   "Las únicas mujeres que hay son las trabajadoras",
+   "Apenas hay luz, salvo en el escenario",
+   "La puerta está custodiada por un gorila"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.ND1TRSWMWxQkxIuP]{Matón}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.T7mCCxPrE1MvkWN6]{Prostituta}</li></ul><p><em>Manual, pág. 92.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Burdel",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-burdel.svg"
+  }
+ },
+ "_id": "Lx7PsfwvpZPcE05R",
+ "_key": "!actors!Lx7PsfwvpZPcE05R",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

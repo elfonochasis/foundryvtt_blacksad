@@ -1,0 +1,18 @@
+{
+ "name": "Fuerza bruta",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+ "system": {
+  "caracteristica": "fortaleza",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "jXFcIMNHKgAzsULw",
+ "_key": "!items!jXFcIMNHKgAzsULw",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

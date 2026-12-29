@@ -1,0 +1,18 @@
+{
+ "name": "Introvertido",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+ "system": {
+  "caracteristica": "voluntad",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "fyKL890lPbFo3nG5",
+ "_key": "!items!fyKL890lPbFo3nG5",
+ "sort": 2900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

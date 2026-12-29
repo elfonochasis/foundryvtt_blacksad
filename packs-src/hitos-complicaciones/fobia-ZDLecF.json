@@ -1,0 +1,16 @@
+{
+ "name": "Fobia",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "ZDLecFPnpAnogAx2",
+ "_key": "!items!ZDLecFPnpAnogAx2",
+ "sort": 1500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

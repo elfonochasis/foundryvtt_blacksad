@@ -1,0 +1,16 @@
+{
+ "name": "Recibió un premio Pulitzer",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "zjMgWYsbWIIgpcRu",
+ "_key": "!items!zjMgWYsbWIIgpcRu",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

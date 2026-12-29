@@ -1,0 +1,183 @@
+{
+ "_id": "tIwnQfREAHSgMh4U",
+ "_key": "!journal!tIwnQfREAHSgMh4U",
+ "name": "Pantalla del director",
+ "pages": [
+  {
+   "_id": "HaChKRTA1R56IDra",
+   "name": "Tirar los dados",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<ul><li><strong>Dados de acción</strong> (negros): tantos como la característica. Éxito con 4, 5 o 6.</li><li><strong>Dados de tensión</strong> (rojos): de 1 a 3 en una encrucijada moral. Éxito con 4 o 5, dos éxitos con 6, fallo con 1.</li><li><strong>Dados complementarios</strong> (blancos): hasta completar seis dados. Éxito con 6, fallo con 1.</li></ul><p>Cada fallo cancela un dado con éxito: primero los de acción, luego los de tensión y al final los complementarios, y siempre los resultados altos antes.</p><p>Los dados de acción y complementarios pueden repetirse una vez. Los de tensión, nunca. Después, un rasgo apropiado mueve un punto por cada +1, salvo los 1 de complementarios y tensión.</p><p><em>Manual, pág. 21-22.</em></p>"
+   },
+   "sort": 0,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.HaChKRTA1R56IDra"
+  },
+  {
+   "_id": "ujoy8rKC6kDEGE0c",
+   "name": "Resultados",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<h2>Desafíos</h2><table><thead><tr><th>Balance</th><th>Resultado</th><th>Consecuencia</th></tr></thead><tbody><tr><td>2 fallos o más</td><td>No, y además…</td><td>Aspecto negativo, resto de la escena</td></tr><tr><td>1 fallo</td><td>No</td><td>—</td></tr><tr><td>0</td><td>No, pero…</td><td>Aspecto positivo, siguiente acción relacionada</td></tr><tr><td>1 éxito</td><td>Sí, pero…</td><td>Aspecto negativo, siguiente acción relacionada</td></tr><tr><td>2 éxitos</td><td>Sí</td><td>—</td></tr><tr><td>3 éxitos o más</td><td>Sí, y además…</td><td>Aspecto positivo, resto de la escena</td></tr></tbody></table><h2>Enfrentamientos</h2><table><thead><tr><th>Diferencia</th><th>Resultado</th><th>Consecuencia</th></tr></thead><tbody><tr><td>0</td><td>Empate</td><td>Se repite si no es posible</td></tr><tr><td>1</td><td>Victoria, pero…</td><td>Ganador negativo o perdedor positivo</td></tr><tr><td>2</td><td>Victoria</td><td>—</td></tr><tr><td>3 o más</td><td>Victoria, y además…</td><td>Ganador positivo o perdedor negativo, resto de la escena</td></tr></tbody></table><h2>Dificultad</h2><table><thead><tr><th>Fallos</th><th>Dificultad</th></tr></thead><tbody><tr><td>0</td><td>Fácil</td></tr><tr><td>1</td><td>Media</td></tr><tr><td>2</td><td>Difícil</td></tr><tr><td>3</td><td>Muy difícil</td></tr><tr><td>4</td><td>Extremadamente difícil</td></tr></tbody></table><p><em>Manual, pág. 23-25.</em></p>"
+   },
+   "sort": 100,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.ujoy8rKC6kDEGE0c"
+  },
+  {
+   "_id": "SXOzQSV4ey4ThSEw",
+   "name": "Moralidad",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<table><thead><tr><th>Encrucijada</th><th>Dados de tensión</th></tr></thead><tbody><tr><td>Seria</td><td>1</td></tr><tr><td>Grave</td><td>2</td></tr><tr><td>Muy grave</td><td>3</td></tr></tbody></table><p>Un 1 o un 6 en los dados de tensión cuesta 1 punto de Conciencia (y 1 de Superación).</p><h2>Tentaciones</h2><p>Desafío de Voluntad, dificultad 0 a 4. Si la supera, gana 1 punto de Superación. Si cae y saca un 1 en los complementarios, pierde 1 de Conciencia. Puede superarla sin tirar por 1 de Superación.</p><h2>Redención</h2><p>Una vez por volumen: recupera 1 de Conciencia y tira Voluntad a dificultad 2; cada éxito devuelve otro. Gana otros tantos de Superación.</p><p><em>Manual, pág. 30-35.</em></p>"
+   },
+   "sort": 200,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.SXOzQSV4ey4ThSEw"
+  },
+  {
+   "_id": "qlZ39DJt6boeOfYH",
+   "name": "Superación",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<ul><li><strong>Adelantarse</strong> en combate: 1 punto.</li><li><strong>No es tan grave como parece</strong>: 1 punto por cada nivel que baja la herida.</li><li><strong>Fuerzas de flaqueza</strong>: 1 punto para recuperar la mitad de la Resistencia perdida.</li><li><strong>Activar un aspecto</strong>: 1 punto.</li><li><strong>Superar una tentación</strong> sin tirar: 1 punto.</li><li><strong>Volver a intentar</strong> una acción que no se podría repetir: 1 punto.</li></ul><p>Se gana cuando activan un aspecto contra el personaje, al superar una tentación tirando y al redimirse. Se reinicia al valor de la Conciencia al empezar cada volumen.</p><p><em>Manual, pág. 34-35.</em></p>"
+   },
+   "sort": 300,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.qlZ39DJt6boeOfYH"
+  },
+  {
+   "_id": "wInKi6yHLdPqhGAW",
+   "name": "Instinto e impulsos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Con Conciencia 6 o menos, desafío de Conciencia. Si falla, gana 1 punto de Instinto, y si además saca un 1 en los complementarios pierde 1 de Conciencia. Si tiene éxito, no puede usar Instinto en el resto de la escena.</p><table><thead><tr><th>Dificultad</th><th>Situación</th></tr></thead><tbody><tr><td>0</td><td>Consecuencias a largo plazo</td></tr><tr><td>1</td><td>Consecuencias a corto o medio plazo</td></tr><tr><td>2</td><td>Una paliza brutal o una humillación social grave</td></tr><tr><td>3</td><td>Peligro grave e inminente, propio o de seres queridos</td></tr></tbody></table><p><em>Manual, pág. 35-37.</em></p>"
+   },
+   "sort": 400,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.wInKi6yHLdPqhGAW"
+  },
+  {
+   "_id": "RYrBAYgnbuc6p1uM",
+   "name": "Combate",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Cada página, los personajes actúan por orden de Iniciativa. Los sorprendidos no tienen viñeta en la primera. El ataque es un desafío de Reflejos con la Defensa del blanco como dificultad, 0 si no sabe que lo atacan o no se defiende.</p><table><thead><tr><th>Alcance</th><th>Distancia</th><th>Defensa</th></tr></thead><tbody><tr><td>Inmediato</td><td>Menos de 3 m</td><td>+0</td></tr><tr><td>Corto</td><td>3 a 20 m</td><td>+1</td></tr><tr><td>Medio</td><td>21 a 50 m</td><td>+2</td></tr><tr><td>Largo</td><td>51 a 200 m</td><td>+3</td></tr></tbody></table><table><thead><tr><th>Arma</th><th>Daño por éxito</th><th>Alcance</th></tr></thead><tbody><tr><td>Sin armas</td><td>Fortaleza</td><td>Inmediato</td></tr><tr><td>Cuchillo</td><td>Fortaleza + 1</td><td>Inmediato</td></tr><tr><td>Sable, espada</td><td>Fortaleza + 2</td><td>Inmediato</td></tr><tr><td>Escopeta del 10</td><td>10</td><td>Corto</td></tr><tr><td>Escopeta del 12</td><td>9</td><td>Corto</td></tr><tr><td>Revólver .22</td><td>6</td><td>Medio</td></tr><tr><td>Revólver .38</td><td>7</td><td>Medio</td></tr><tr><td>Revólver .45</td><td>8</td><td>Medio</td></tr><tr><td>Rifle</td><td>8</td><td>Largo</td></tr><tr><td>Rifle de caza</td><td>10</td><td>Largo</td></tr></tbody></table><p><em>Manual, pág. 40-43.</em></p>"
+   },
+   "sort": 500,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.RYrBAYgnbuc6p1uM"
+  },
+  {
+   "_id": "szljElwDVjMMK5Th",
+   "name": "Daño y salud",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<table><thead><tr><th>Daño</th><th>Herida</th><th>Niveles</th><th>Primeros auxilios</th></tr></thead><tbody><tr><td>Menor que el Aguante</td><td>Ninguna</td><td>0</td><td>—</td></tr><tr><td>Aguante o más</td><td>Leve</td><td>1</td><td>Dificultad 0</td></tr><tr><td>Aguante × 2</td><td>Seria</td><td>2</td><td>Dificultad 1</td></tr><tr><td>Aguante × 3</td><td>Grave</td><td>3</td><td>Dificultad 2</td></tr><tr><td>Aguante × 4</td><td>Mortal</td><td>4</td><td>Dificultad 3</td></tr></tbody></table><table><thead><tr><th>Salud</th><th>Efecto</th><th>Recuperación</th></tr></thead><tbody><tr><td>Magullado</td><td>—</td><td>Un día, dificultad 0</td></tr><tr><td>Herido</td><td>1 fallo extra, Resistencia máxima Aguante × 2</td><td>Una semana, dificultad 1</td></tr><tr><td>Malherido</td><td>2 fallos extra, Resistencia máxima Aguante</td><td>Un mes, dificultad 2</td></tr><tr><td>Moribundo</td><td>No actúa</td><td>Solo primeros auxilios</td></tr></tbody></table><p><em>Manual, pág. 44-47.</em></p>"
+   },
+   "sort": 600,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.szljElwDVjMMK5Th"
+  },
+  {
+   "_id": "grjDu5TrTN4vjs7L",
+   "name": "Fuego, caídas y venenos",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<p>Desafío de Reflejos (fuego, explosiones, caídas) o Fortaleza (venenos), dificultad 1 a 4. Con éxito no hay daño; sin éxitos ni fallos, la mitad; si falla, el daño por cada fallo.</p><table><thead><tr><th>Fuego</th><th>Explosión</th><th>Caída</th><th>Veneno</th><th>Daño</th></tr></thead><tbody><tr><td>Menor</td><td>Bomba pequeña</td><td>3 m</td><td>Víbora</td><td>6</td></tr><tr><td>Media</td><td>Cartucho de dinamita</td><td>6 m</td><td>Cicuta</td><td>8</td></tr><tr><td>Grande</td><td>Coche bomba</td><td>9 m</td><td>Cianuro</td><td>10</td></tr><tr><td>Total</td><td>Gasolinera</td><td>12 m</td><td>Toxina botulínica</td><td>12</td></tr></tbody></table><p><em>Manual, pág. 43-44.</em></p>"
+   },
+   "sort": 700,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.grjDu5TrTN4vjs7L"
+  },
+  {
+   "_id": "8VwEi1IPd18arxbl",
+   "name": "Persecuciones, seducción e intimidación",
+   "type": "text",
+   "title": {
+    "show": true,
+    "level": 1
+   },
+   "text": {
+    "format": 1,
+    "content": "<h2>Persecución</h2><p>Corta, media, larga y muy larga. Enfrentamientos de Reflejos: gana el perseguidor, un nivel menos; gana el perseguido, uno más. A corta distancia, Fortaleza contra Reflejos (o Reflejos contra Reflejos en vehículo) para detenerlo.</p><h2>Seducción</h2><p>Enfrentamiento de Voluntad, dificultad 0 a 4 según lo que se pida y 2 fallos si no hay atracción. Cada victoria da un éxito automático en adelante. Tres victorias seguidas del seducido rompen el influjo.</p><h2>Intimidación</h2><p>Enfrentamiento de Voluntad, dificultad 1 modificada entre 0 y 4. El intimidado suma a la dificultad de su siguiente acción contra el personaje tantos fallos como éxitos se obtuvieron.</p><p><em>Manual, pág. 48-53.</em></p>"
+   },
+   "sort": 800,
+   "ownership": {
+    "default": -1
+   },
+   "flags": {},
+   "_key": "!journal.pages!tIwnQfREAHSgMh4U.8VwEi1IPd18arxbl"
+  }
+ ],
+ "sort": 0,
+ "flags": {},
+ "ownership": {
+  "default": 2
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Sin armas",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-punos.svg",
+ "system": {
+  "base": "fortaleza",
+  "valor": 0,
+  "alcance": "inmediato",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "38Es5GO5vEZ9dRc0",
+ "_key": "!items!38Es5GO5vEZ9dRc0",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

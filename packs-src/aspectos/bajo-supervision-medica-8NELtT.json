@@ -1,0 +1,18 @@
+{
+ "name": "Bajo supervisión médica",
+ "type": "aspecto",
+ "img": "systems/blacksad/assets/iconos/aspecto-positivo.svg",
+ "system": {
+  "signo": "positivo",
+  "duracion": "permanente",
+  "descripcion": "<p><em>Manual, pág. 46.</em></p>"
+ },
+ "_id": "8NELtTDHV99aGwpq",
+ "_key": "!items!8NELtTDHV99aGwpq",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Revólver .45",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-revolver.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 8,
+  "alcance": "medio",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "oTKr8rLZVcBKvT5b",
+ "_key": "!items!oTKr8rLZVcBKvT5b",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

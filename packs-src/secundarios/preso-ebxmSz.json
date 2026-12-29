@@ -1,0 +1,161 @@
+{
+ "name": "Preso",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-preso.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 3
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 1
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 12,
+   "max": 12
+  },
+  "creacion": false,
+  "especies": "Búfalo, chimpancé, perro (chucho)",
+  "ocupacion": "Preso",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: búfalo, chimpancé, perro (chucho).</p><p><em>Manual, pág. 103.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "qlEnzZaHZ2vKXAbQ",
+   "name": "Pesas en el patio",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.qlEnzZaHZ2vKXAbQ"
+  },
+  {
+   "_id": "mpdegnW8niNFfqpr",
+   "name": "Escalar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.mpdegnW8niNFfqpr"
+  },
+  {
+   "_id": "KADyTdKGXuAD85ZS",
+   "name": "Pincho oculto",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.KADyTdKGXuAD85ZS"
+  },
+  {
+   "_id": "OPnXjXJa0pc0Ktmp",
+   "name": "Huida alocada",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.OPnXjXJa0pc0Ktmp"
+  },
+  {
+   "_id": "vyrxMrFJj7T8E8YQ",
+   "name": "Intimidar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.vyrxMrFJj7T8E8YQ"
+  },
+  {
+   "_id": "9t4GNVc9z2dU1vS1",
+   "name": "Ojos en la nuca",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ebxmSzTzCvpQXrel.9t4GNVc9z2dU1vS1"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Preso",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-preso.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "ebxmSzTzCvpQXrel",
+ "_key": "!actors!ebxmSzTzCvpQXrel",
+ "sort": 2700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

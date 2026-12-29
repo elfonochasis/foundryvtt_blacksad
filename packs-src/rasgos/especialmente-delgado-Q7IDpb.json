@@ -1,0 +1,18 @@
+{
+ "name": "Especialmente delgado",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+ "system": {
+  "caracteristica": "fortaleza",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "Q7IDpbHh56Qj2Xze",
+ "_key": "!items!Q7IDpbHh56Qj2Xze",
+ "sort": 600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

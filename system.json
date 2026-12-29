@@ -1,0 +1,229 @@
+{
+  "id": "blacksad",
+  "title": "Blacksad",
+  "type": "system",
+  "description": "Sistema para Blacksad: Juego de Rol (Nosolorol). Dados de acción, tensión y complementarios, aspectos, Conciencia, Superación e Instinto, combate por páginas y viñetas, persecuciones y los personajes, escenarios y tablas del manual.",
+  "version": "1.0.0",
+  "authors": [
+    {
+      "name": "elfonochasis",
+      "url": "https://github.com/elfonochasis"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13",
+    "verified": "14"
+  },
+  "esmodules": [
+    "blacksad.mjs"
+  ],
+  "styles": [
+    "styles/blacksad.css"
+  ],
+  "languages": [
+    {
+      "lang": "es",
+      "name": "Español",
+      "path": "lang/es.json"
+    },
+    {
+      "lang": "en",
+      "name": "English (interfaz en español)",
+      "path": "lang/es.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "personaje": {
+        "htmlFields": [
+          "historia"
+        ]
+      },
+      "secundario": {
+        "htmlFields": [
+          "historia"
+        ]
+      },
+      "escenario": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    },
+    "Item": {
+      "rasgo": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "hito": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "complicacion": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "aspecto": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "arma": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "proteccion": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "posesion": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      },
+      "impulso": {
+        "htmlFields": [
+          "descripcion"
+        ]
+      }
+    }
+  },
+  "packs": [
+    {
+      "name": "iconicos",
+      "label": "Personajes icónicos",
+      "path": "packs/iconicos",
+      "type": "Actor",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "secundarios",
+      "label": "Personajes secundarios",
+      "path": "packs/secundarios",
+      "type": "Actor",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "escenarios",
+      "label": "Escenarios",
+      "path": "packs/escenarios",
+      "type": "Actor",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "NONE",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "rasgos",
+      "label": "Rasgos de ejemplo",
+      "path": "packs/rasgos",
+      "type": "Item",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "hitos-complicaciones",
+      "label": "Hitos y complicaciones de ejemplo",
+      "path": "packs/hitos-complicaciones",
+      "type": "Item",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "aspectos",
+      "label": "Aspectos temporales",
+      "path": "packs/aspectos",
+      "type": "Item",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "impulsos",
+      "label": "Impulsos",
+      "path": "packs/impulsos",
+      "type": "Item",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "armas",
+      "label": "Armas, protecciones y posesiones",
+      "path": "packs/armas",
+      "type": "Item",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    },
+    {
+      "name": "reglas",
+      "label": "Pantalla del director",
+      "path": "packs/reglas",
+      "type": "JournalEntry",
+      "system": "blacksad",
+      "ownership": {
+        "PLAYER": "OBSERVER",
+        "ASSISTANT": "OWNER"
+      }
+    }
+  ],
+  "packFolders": [
+    {
+      "name": "Blacksad",
+      "sorting": "m",
+      "color": "#1c1c1d",
+      "packs": [
+        "iconicos",
+        "secundarios",
+        "escenarios",
+        "rasgos",
+        "hitos-complicaciones",
+        "aspectos",
+        "impulsos",
+        "armas",
+        "reglas"
+      ]
+    }
+  ],
+  "grid": {
+    "type": 1,
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "resistencia",
+  "secondaryTokenAttribute": "superacion",
+  "initiative": "@iniciativa",
+  "url": "https://github.com/elfonochasis/foundryvtt_blacksad",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_blacksad/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_blacksad/releases/latest/download/blacksad.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_blacksad/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_blacksad#readme"
+}

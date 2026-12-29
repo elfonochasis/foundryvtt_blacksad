@@ -1,0 +1,17 @@
+{
+ "name": "Tuerto",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "secuela": true,
+  "descripcion": "<p><em>Manual, pág. 46.</em></p>"
+ },
+ "_id": "04G8pC0I65bEgufS",
+ "_key": "!items!04G8pC0I65bEgufS",
+ "sort": 1700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

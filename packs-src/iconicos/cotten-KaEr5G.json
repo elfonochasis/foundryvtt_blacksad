@@ -1,0 +1,252 @@
+{
+ "name": "Cotten",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-urraca.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 12,
+   "max": 12
+  },
+  "creacion": false,
+  "especie": "Urraca",
+  "ocupacion": "jubilada",
+  "condicion": "ciega",
+  "conciencia": 4,
+  "superacion": 4,
+  "instinto": 4,
+  "historia": "<p>Antiguo operario de la fábrica de aviones de The Line. Malvive en ella y sueña con ver Las Vegas.</p><p><em>Manual, pág. 119.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "et8a6E9tWlWPMXT9",
+   "name": "Soportar el hambre",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.et8a6E9tWlWPMXT9"
+  },
+  {
+   "_id": "FZCFE0hoDYTqPvsb",
+   "name": "Andar a ciegas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 3
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.FZCFE0hoDYTqPvsb"
+  },
+  {
+   "_id": "4RwqxwzXiSP5HzJc",
+   "name": "Ideas fijas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.4RwqxwzXiSP5HzJc"
+  },
+  {
+   "_id": "iUFE4KmVxhIHNMhD",
+   "name": "Aguantar humillaciones",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.iUFE4KmVxhIHNMhD"
+  },
+  {
+   "_id": "F7eVx2ZIiImJo2mj",
+   "name": "Aviones de guerra",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.F7eVx2ZIiImJo2mj"
+  },
+  {
+   "_id": "366RYbc79Onv3T97",
+   "name": "Las Vegas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.366RYbc79Onv3T97"
+  },
+  {
+   "_id": "A07e0UWLLmGctlOL",
+   "name": "Buen oído",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.A07e0UWLLmGctlOL"
+  },
+  {
+   "_id": "BKvBZrXBwUo8iK5y",
+   "name": "Quiso ser piloto, pero su deficiencia visual se lo impidió",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.BKvBZrXBwUo8iK5y"
+  },
+  {
+   "_id": "SHGnV3pmEO0gU26p",
+   "name": "Trabajó como operario en una fábrica de aviones durante la guerra",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.SHGnV3pmEO0gU26p"
+  },
+  {
+   "_id": "YALEUjOgKOm0Us6t",
+   "name": "Se vio obligado a jubilarse anticipadamente",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.YALEUjOgKOm0Us6t"
+  },
+  {
+   "_id": "GcARTGmGDcZSj7Ri",
+   "name": "No ha perdido la ilusión de visitar Las Vegas",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.GcARTGmGDcZSj7Ri"
+  },
+  {
+   "_id": "rZqPPc6dn0NN1dwS",
+   "name": "Ciego",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!KaEr5GihekJTpJON.rZqPPc6dn0NN1dwS"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Cotten",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-urraca.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "KaEr5GihekJTpJON",
+ "_key": "!actors!KaEr5GihekJTpJON",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

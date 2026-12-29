@@ -1,0 +1,31 @@
+{
+ "name": "Puerto",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-puerto.svg",
+ "system": {
+  "concepto": "Puerto",
+  "volumen": "",
+  "descriptores": [
+   "De noche, es lugar de compraventa de contrabando",
+   "El ambiente es frío y húmedo",
+   "Los marineros son discretos, pero generalmente malencarados"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.gPEWHGUtUuz8Dc6e]{Capitán de barco}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.cQI853KNAIBq57ci]{Estibador}</li></ul><p><em>Manual, pág. 105.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Puerto",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-puerto.svg"
+  }
+ },
+ "_id": "GjRB51yaRR2mckkt",
+ "_key": "!actors!GjRB51yaRR2mckkt",
+ "sort": 1900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,303 @@
+{
+ "name": "Natalia Wilford",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-gato.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 4
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 18,
+   "max": 18
+  },
+  "creacion": false,
+  "especie": "Gata",
+  "ocupacion": "actriz",
+  "condicion": "que siempre es el centro de atención",
+  "conciencia": 6,
+  "superacion": 6,
+  "instinto": 3,
+  "historia": "<p>Estrella de cine y antiguo amor de John Blacksad.</p><p><em>Manual, pág. 135.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "MMlf19Meb8dhwX09",
+   "name": "Jogging",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.MMlf19Meb8dhwX09"
+  },
+  {
+   "_id": "tvI3PqJE55zQgbA2",
+   "name": "Baile",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.tvI3PqJE55zQgbA2"
+  },
+  {
+   "_id": "NcLmPeZQAq3TkTRO",
+   "name": "Rápida",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.NcLmPeZQAq3TkTRO"
+  },
+  {
+   "_id": "KZ61BJCo1HcqnTnk",
+   "name": "Juegos de manos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.KZ61BJCo1HcqnTnk"
+  },
+  {
+   "_id": "sSsFHHlXD31yzerC",
+   "name": "Flexible",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.sSsFHHlXD31yzerC"
+  },
+  {
+   "_id": "lg5V05dlVnHq0Dkr",
+   "name": "Actuación",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.lg5V05dlVnHq0Dkr"
+  },
+  {
+   "_id": "lK9vJHSvFKB4866q",
+   "name": "Canto",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.lK9vJHSvFKB4866q"
+  },
+  {
+   "_id": "gpkyFFOnSnjtaBl5",
+   "name": "Encantadora",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.gpkyFFOnSnjtaBl5"
+  },
+  {
+   "_id": "4loFNzM7x4SfWgBi",
+   "name": "Música",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.4loFNzM7x4SfWgBi"
+  },
+  {
+   "_id": "19f1OxhNd66OnYAh",
+   "name": "Cinéfila",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.19f1OxhNd66OnYAh"
+  },
+  {
+   "_id": "WbbQ2yAexvbT73H0",
+   "name": "Tuvo talento para la actuación desde niña",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.WbbQ2yAexvbT73H0"
+  },
+  {
+   "_id": "yGAua1n5tIYXZynF",
+   "name": "Con dieciocho años ya era considerada una estrella",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.yGAua1n5tIYXZynF"
+  },
+  {
+   "_id": "RYXNL4FmAcCFKhjP",
+   "name": "Recibió amenazas de muerte por parte de un admirador fanático",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.RYXNL4FmAcCFKhjP"
+  },
+  {
+   "_id": "zamhvsqXyJDrzZTb",
+   "name": "Ha cosechado su éxito por méritos propios",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.zamhvsqXyJDrzZTb"
+  },
+  {
+   "_id": "r7Dcc5Jq34SPs1wg",
+   "name": "Infiel empedernida",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!s0uAum7tsfnK3jzI.r7Dcc5Jq34SPs1wg"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Natalia Wilford",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-gato.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "s0uAum7tsfnK3jzI",
+ "_key": "!actors!s0uAum7tsfnK3jzI",
+ "sort": 1800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

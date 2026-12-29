@@ -1,0 +1,17 @@
+{
+ "name": "Cojera permanente",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "secuela": true,
+  "descripcion": "<p><em>Manual, pág. 46.</em></p>"
+ },
+ "_id": "vZrix9MNTwMh4cmA",
+ "_key": "!items!vZrix9MNTwMh4cmA",
+ "sort": 1800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Motel",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-motel.svg",
+ "system": {
+  "concepto": "Motel",
+  "volumen": "",
+  "descriptores": [
+   "Es un lugar de paso",
+   "Los empleados se quedan con el modelo de los coches de los clientes con facilidad",
+   "El recepcionista no hace preguntas"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.bOhAJcCXxME6hAeM]{Empleado de motel}</li></ul><p><em>Manual, pág. 101.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Motel",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-motel.svg"
+  }
+ },
+ "_id": "pAfpouXUYQ3JMoFC",
+ "_key": "!actors!pAfpouXUYQ3JMoFC",
+ "sort": 1400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

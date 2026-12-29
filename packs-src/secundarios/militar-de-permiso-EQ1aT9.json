@@ -1,0 +1,178 @@
+{
+ "name": "Militar de permiso",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-militar-de-permiso.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 3
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 18,
+   "max": 18
+  },
+  "creacion": false,
+  "especies": "Perro, tigre, oso",
+  "ocupacion": "Militar de permiso",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: perro, tigre, oso.</p><p><em>Manual, pág. 89.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "whXXe5D7GjckXgYr",
+   "name": "Carrera",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.whXXe5D7GjckXgYr"
+  },
+  {
+   "_id": "Z5lFkeujtFnyKOTx",
+   "name": "Cargar peso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.Z5lFkeujtFnyKOTx"
+  },
+  {
+   "_id": "h5Z5N8ZOEyUi5PtC",
+   "name": "Cuerpo a tierra",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.h5Z5N8ZOEyUi5PtC"
+  },
+  {
+   "_id": "eNKSmRXdZzcB4gT0",
+   "name": "Rifle",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.eNKSmRXdZzcB4gT0"
+  },
+  {
+   "_id": "hGCJNPkfgzcaShX3",
+   "name": "Sobreponerse al miedo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 3
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.hGCJNPkfgzcaShX3"
+  },
+  {
+   "_id": "TIp8RVzBHiHClBVw",
+   "name": "Leer mapas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.TIp8RVzBHiHClBVw"
+  },
+  {
+   "_id": "vXBIG5tQKdWwuDfE",
+   "name": "Vigilar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EQ1aT9QbbokHx84U.vXBIG5tQKdWwuDfE"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Militar de permiso",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-militar-de-permiso.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "EQ1aT9QbbokHx84U",
+ "_key": "!actors!EQ1aT9QbbokHx84U",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

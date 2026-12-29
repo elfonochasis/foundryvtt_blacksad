@@ -1,0 +1,19 @@
+{
+ "name": "Escopeta del 12",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-escopeta.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 9,
+  "alcance": "corto",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "xnjl5K7nlUlFQTAL",
+ "_key": "!items!xnjl5K7nlUlFQTAL",
+ "sort": 500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

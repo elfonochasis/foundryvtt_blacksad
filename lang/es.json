@@ -1,0 +1,26 @@
+{
+  "TYPES": {
+    "Actor": {
+      "personaje": "Personaje",
+      "secundario": "Personaje secundario",
+      "escenario": "Escenario"
+    },
+    "Item": {
+      "rasgo": "Rasgo",
+      "hito": "Hito",
+      "complicacion": "Complicación",
+      "aspecto": "Aspecto temporal",
+      "arma": "Arma",
+      "proteccion": "Protección",
+      "posesion": "Posesión",
+      "impulso": "Impulso"
+    }
+  },
+  "COMBAT": {
+    "Round": "Página {round}",
+    "RoundNext": "Página siguiente",
+    "RoundPrev": "Página anterior",
+    "TurnNext": "Viñeta siguiente",
+    "TurnPrev": "Viñeta anterior"
+  }
+}

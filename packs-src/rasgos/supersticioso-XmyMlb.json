@@ -1,0 +1,18 @@
+{
+ "name": "Supersticioso",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+ "system": {
+  "caracteristica": "voluntad",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "XmyMlbhExdQdcmix",
+ "_key": "!items!XmyMlbhExdQdcmix",
+ "sort": 3000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "La Iguana",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-la-iguana.svg",
+ "system": {
+  "concepto": "Sala de billar frecuentada por reptiles",
+  "volumen": "Un lugar entre las sombras",
+  "descriptores": [
+   "Está iluminado por tubos fluorescentes",
+   "Tiene una puerta trasera que da a un callejón",
+   "Los parroquianos siempre están fumando"
+  ],
+  "descripcion": "<p><em>Manual, pág. 114.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "La Iguana",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-la-iguana.svg"
+  }
+ },
+ "_id": "22TNZXhZrHw0muLu",
+ "_key": "!actors!22TNZXhZrHw0muLu",
+ "sort": 3500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

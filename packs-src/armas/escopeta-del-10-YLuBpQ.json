@@ -1,0 +1,19 @@
+{
+ "name": "Escopeta del 10",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-escopeta.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 10,
+  "alcance": "corto",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "YLuBpQYH8qeUwfjt",
+ "_key": "!items!YLuBpQYH8qeUwfjt",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

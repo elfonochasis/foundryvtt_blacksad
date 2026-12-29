@@ -1,0 +1,19 @@
+{
+ "name": "Rifle",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-rifle.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 8,
+  "alcance": "largo",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "pPuQqCKMX6YdEXuK",
+ "_key": "!items!pPuQqCKMX6YdEXuK",
+ "sort": 900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

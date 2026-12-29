@@ -1,0 +1,31 @@
+{
+ "name": "Galería de arte",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-galeria-de-arte.svg",
+ "system": {
+  "concepto": "Galería de arte",
+  "volumen": "",
+  "descriptores": [
+   "De vez en cuando hay exposiciones sobre un artista concreto",
+   "La frecuentan esnobs",
+   "Está bien vigilada"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.HHCOdvZIghlZ5wm1]{Artista}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.peSOwPkuObqbNtQD]{Niño rico}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.EY2d0x6DPLbSYBCS]{Rica heredera}</li></ul><p><em>Manual, pág. 98.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Galería de arte",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-galeria-de-arte.svg"
+  }
+ },
+ "_id": "zbX5WMx1jsR3cm70",
+ "_key": "!actors!zbX5WMx1jsR3cm70",
+ "sort": 1100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

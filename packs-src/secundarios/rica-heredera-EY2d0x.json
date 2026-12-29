@@ -1,0 +1,195 @@
+{
+ "name": "Rica heredera",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-rica-heredera.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 2
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especies": "Armiño, gato (siamés), perro (caniche)",
+  "ocupacion": "Rica heredera",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: armiño, gato (siamés), perro (caniche).</p><p><em>Manual, pág. 98.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "fwyTp4iCI8QAEhGp",
+   "name": "Jugar al tenis",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.fwyTp4iCI8QAEhGp"
+  },
+  {
+   "_id": "ttStuh7gMOk6NmI9",
+   "name": "Trasnochar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.ttStuh7gMOk6NmI9"
+  },
+  {
+   "_id": "f06TEGWgoDDn3tyE",
+   "name": "Baile",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.f06TEGWgoDDn3tyE"
+  },
+  {
+   "_id": "cryhub6IPIpOTq7G",
+   "name": "Dedos de pianista",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.cryhub6IPIpOTq7G"
+  },
+  {
+   "_id": "ZRPPxsijN8nJQRZ1",
+   "name": "Autoritaria",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.ZRPPxsijN8nJQRZ1"
+  },
+  {
+   "_id": "qzeRsduAOMP0n20n",
+   "name": "Obstinada",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.qzeRsduAOMP0n20n"
+  },
+  {
+   "_id": "JHndFoq2V9CT48r2",
+   "name": "Música",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.JHndFoq2V9CT48r2"
+  },
+  {
+   "_id": "1xf6T2Slci8Akz6e",
+   "name": "Literatura",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!EY2d0x6DPLbSYBCS.1xf6T2Slci8Akz6e"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Rica heredera",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-rica-heredera.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "EY2d0x6DPLbSYBCS",
+ "_key": "!actors!EY2d0x6DPLbSYBCS",
+ "sort": 1700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

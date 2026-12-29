@@ -1,0 +1,17 @@
+{
+ "name": "Algo de dinero suelto",
+ "type": "posesion",
+ "img": "systems/blacksad/assets/iconos/posesion.svg",
+ "system": {
+  "cantidad": 1,
+  "descripcion": "<p><em>Manual, pág. 19.</em></p>"
+ },
+ "_id": "YFHN8Jn3hMCm1fiv",
+ "_key": "!items!YFHN8Jn3hMCm1fiv",
+ "sort": 1800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Grueso abrigo de pieles",
+ "type": "proteccion",
+ "img": "systems/blacksad/assets/iconos/prot-abrigo.svg",
+ "system": {
+  "valor": 2,
+  "cobertura": false,
+  "equipada": true,
+  "descripcion": "<p><em>Manual, pág. 43.</em></p>"
+ },
+ "_id": "F8lLAZe8KyP24jmp",
+ "_key": "!items!F8lLAZe8KyP24jmp",
+ "sort": 1200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

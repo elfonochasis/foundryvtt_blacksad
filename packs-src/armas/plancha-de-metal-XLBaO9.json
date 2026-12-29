@@ -1,0 +1,19 @@
+{
+ "name": "Plancha de metal",
+ "type": "proteccion",
+ "img": "systems/blacksad/assets/iconos/prot-plancha.svg",
+ "system": {
+  "valor": 5,
+  "cobertura": true,
+  "equipada": false,
+  "descripcion": "<p><em>Manual, pág. 43.</em></p>"
+ },
+ "_id": "XLBaO9sdDnpaP17V",
+ "_key": "!items!XLBaO9sdDnpaP17V",
+ "sort": 1400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

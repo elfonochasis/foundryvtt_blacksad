@@ -1,0 +1,17 @@
+{
+ "name": "Corazonada",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-corazonada.svg",
+ "system": {
+  "clave": "corazonada",
+  "descripcion": "<p>Recibes una pista sobre el culpable o sobre un aspecto relevante de la investigación, a discreción del director de juego.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "TXB0iN3MCASB72bc",
+ "_key": "!items!TXB0iN3MCASB72bc",
+ "sort": 700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

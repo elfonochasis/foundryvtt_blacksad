@@ -1,0 +1,31 @@
+{
+ "name": "Sala de baile",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-sala-de-baile.svg",
+ "system": {
+  "concepto": "Sala de baile",
+  "volumen": "",
+  "descriptores": [
+   "Hay música en directo",
+   "Es caldo de cultivo para jóvenes romances",
+   "El guardarropa lo vigila una señorita"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.w8diXb8QBSLm7aiv]{Músico}</li></ul><p><em>Manual, pág. 108.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Sala de baile",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-sala-de-baile.svg"
+  }
+ },
+ "_id": "TpbNnAwnJU4GY45h",
+ "_key": "!actors!TpbNnAwnJU4GY45h",
+ "sort": 2300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

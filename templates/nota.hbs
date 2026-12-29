@@ -1,0 +1,6 @@
+<article class="bs-tarjeta bs-apoyo-texto {{clase}}">
+  <h3>{{titulo}}</h3>
+  <div>{{{cuerpo}}}</div>
+  {{#if botones.length}}<div class="bs-botones">{{#each botones}}<button type="button" data-bs="{{bs}}" data-para="{{para}}">{{texto}}</button>{{/each}}</div>{{/if}}
+  {{#if pag}}<footer>Manual, pág. {{pag}}</footer>{{/if}}
+</article>

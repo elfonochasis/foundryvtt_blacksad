@@ -1,0 +1,31 @@
+{
+ "name": "Gimnasio",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-gimnasio.svg",
+ "system": {
+  "concepto": "Gimnasio",
+  "volumen": "",
+  "descriptores": [
+   "Está a las afueras de la ciudad",
+   "El encargado revisa las taquillas cuando cierra",
+   "Todos los clientes se conocen"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.mJn2YdnNNJ7cf6tn]{Boxeador}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.khjhe0tpPOFYmQhv]{Promotor}</li></ul><p><em>Manual, pág. 99.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Gimnasio",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-gimnasio.svg"
+  }
+ },
+ "_id": "6LCZjZXN91nXaYC2",
+ "_key": "!actors!6LCZjZXN91nXaYC2",
+ "sort": 1200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

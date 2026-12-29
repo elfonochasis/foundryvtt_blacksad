@@ -1,0 +1,24 @@
+<div class="bs-pagina">
+  <header class="bs-cabecera">
+    <input class="bs-nombre" type="text" name="name" value="{{actor.name}}" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
+    <div class="bs-concepto dos">
+      <label><span>Concepto</span><input type="text" name="system.concepto" value="{{s.concepto}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label><span>Volumen</span><input type="text" name="system.volumen" value="{{s.volumen}}" {{#unless editable}}disabled{{/unless}}></label>
+    </div>
+  </header>
+  <div class="bs-cuerpo">
+    <div class="bs-lugar">
+      <button type="button" class="bs-retrato" data-action="elegirImagen" aria-label="Cambiar la imagen" {{#unless editable}}disabled{{/unless}}><img src="{{actor.img}}" alt=""></button>
+      <section class="bs-bloque">
+        <h2>Descriptores</h2>
+        {{#if editable}}<textarea data-descriptores rows="6" placeholder="Uno por línea" aria-label="Descriptores, uno por línea">{{texto}}</textarea>
+        {{else}}<ul class="bs-lineas">{{#each s.descriptores}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
+      </section>
+    </div>
+    {{#if gm}}<button type="button" class="bs-principal" data-action="ponerEnEscena">Situar aquí la escena</button>{{/if}}
+    <section class="bs-bloque bs-historia">
+      <h2>Notas</h2>
+      {{#if editable}}<prose-mirror name="system.descripcion" value="{{s.descripcion}}" data-document-uuid="{{actor.uuid}}" toggled>{{{descripcionHTML}}}</prose-mirror>{{else}}{{{descripcionHTML}}}{{/if}}
+    </section>
+  </div>
+</div>

@@ -1,0 +1,235 @@
+{
+ "name": "Jezabel Karup",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-oso.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 2
+   },
+   "voluntad": {
+    "value": 4
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 18,
+   "max": 18
+  },
+  "creacion": false,
+  "especie": "Osa",
+  "ocupacion": "esposa",
+  "condicion": "joven y vengativa",
+  "conciencia": 6,
+  "superacion": 6,
+  "instinto": 2,
+  "historia": "<p>Esposa de Hans Karup, con cuentas pendientes con él.</p><p><em>Manual, pág. 126.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "X3pq3v7vfNnpA3ZK",
+   "name": "Tacones altos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.X3pq3v7vfNnpA3ZK"
+  },
+  {
+   "_id": "cI9mlDWKhDdG7u83",
+   "name": "Swing",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.cI9mlDWKhDdG7u83"
+  },
+  {
+   "_id": "wtpJS8t6Tt1UtPFp",
+   "name": "Venganza pendiente",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 3
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.wtpJS8t6Tt1UtPFp"
+  },
+  {
+   "_id": "1OXBVYU8NJqtd4mT",
+   "name": "Fingir",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.1OXBVYU8NJqtd4mT"
+  },
+  {
+   "_id": "U3y0cEcwz8TPnXvW",
+   "name": "Manipuladora",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.U3y0cEcwz8TPnXvW"
+  },
+  {
+   "_id": "CDUdGXgYw5n0mfiK",
+   "name": "Revistas femeninas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.CDUdGXgYw5n0mfiK"
+  },
+  {
+   "_id": "YiLURRctpBuQx4jW",
+   "name": "Creció sin padre",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.YiLURRctpBuQx4jW"
+  },
+  {
+   "_id": "MTqNatKUbJ8PJ9NI",
+   "name": "Entró en la alta sociedad de The Line fingiendo ser una señorita del sur",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.MTqNatKUbJ8PJ9NI"
+  },
+  {
+   "_id": "NB9RUeJTE8JFrpoZ",
+   "name": "Se casó por conveniencia, pero nunca ha tenido relaciones con su marido",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.NB9RUeJTE8JFrpoZ"
+  },
+  {
+   "_id": "AwPinexvLJ54gbkm",
+   "name": "Convenció a su marido de contratar a una sirvienta negra para el hogar",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.AwPinexvLJ54gbkm"
+  },
+  {
+   "_id": "yxCdJOjlT6Q1oXny",
+   "name": "Es infiel a su marido",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!TmOHzG9ASqxVKeS1.yxCdJOjlT6Q1oXny"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Jezabel Karup",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-oso.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "TmOHzG9ASqxVKeS1",
+ "_key": "!actors!TmOHzG9ASqxVKeS1",
+ "sort": 900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

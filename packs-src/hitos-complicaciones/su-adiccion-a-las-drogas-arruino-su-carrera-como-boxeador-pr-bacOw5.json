@@ -1,0 +1,16 @@
+{
+ "name": "Su adicción a las drogas arruinó su carrera como boxeador profesional",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "bacOw56YrkgO7BiD",
+ "_key": "!items!bacOw56YrkgO7BiD",
+ "sort": 700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

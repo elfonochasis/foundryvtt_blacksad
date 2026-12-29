@@ -1,0 +1,7 @@
+<div class="bs-tirar">
+  {{#if origen}}<p class="bs-objetivo">{{origen}}</p>{{/if}}
+  <div class="bs-fila"><label class="bs-campo"><span>Daño</span><input type="number" name="bruto" value="{{bruto}}" min="0"></label>
+  <label class="bs-campo" data-tooltip="Solo cuenta la más alta. Un muro de ladrillo da 4 y una plancha de metal, 5"><span>Protección o cobertura</span><input type="number" name="proteccion" value="{{proteccion}}" min="0"></label></div>
+  {{#if dureza}}<label class="bs-check"><input type="checkbox" name="dureza" checked> Impulso Dureza: 10 puntos menos</label>{{/if}}
+  <p>Con {{aguante}} o más puntos tras la Protección, sufre una herida.</p>
+</div>

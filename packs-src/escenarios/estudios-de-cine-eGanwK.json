@@ -1,0 +1,31 @@
+{
+ "name": "Estudios de cine",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-estudios-de-cine.svg",
+ "system": {
+  "concepto": "Estudios de cine",
+  "volumen": "",
+  "descriptores": [
+   "Los trabajadores tienen rencillas",
+   "La escenografía es muy variada",
+   "Durante el rodaje no se para de trabajar"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.oMbUXKfy2an1EfvY]{Actor}</li></ul><p><em>Manual, pág. 97.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Estudios de cine",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-estudios-de-cine.svg"
+  }
+ },
+ "_id": "eGanwK9FmZrqcoY4",
+ "_key": "!actors!eGanwK9FmZrqcoY4",
+ "sort": 1000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

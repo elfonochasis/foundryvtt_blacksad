@@ -1,0 +1,161 @@
+{
+ "name": "Promotor",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-promotor.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 1
+   },
+   "voluntad": {
+    "value": 2
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 12,
+   "max": 12
+  },
+  "creacion": false,
+  "especies": "Morsa, babuino, lobo",
+  "ocupacion": "Promotor",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: morsa, babuino, lobo.</p><p><em>Manual, pág. 99.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "jdgxNdC85VveSo03",
+   "name": "En forma",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.jdgxNdC85VveSo03"
+  },
+  {
+   "_id": "VePRYdiFB4kHtGxo",
+   "name": "Bebedor",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.VePRYdiFB4kHtGxo"
+  },
+  {
+   "_id": "R8hlYJgL1g3su3fl",
+   "name": "Trilero",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.R8hlYJgL1g3su3fl"
+  },
+  {
+   "_id": "e2VMyrmh9J5Cub6L",
+   "name": "Carismático",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.e2VMyrmh9J5Cub6L"
+  },
+  {
+   "_id": "J6MpAZEUP5FPtpI1",
+   "name": "Buen ojo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.J6MpAZEUP5FPtpI1"
+  },
+  {
+   "_id": "Z8CqdgSzElKtv0xH",
+   "name": "Contratos draconianos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!khjhe0tpPOFYmQhv.Z8CqdgSzElKtv0xH"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Promotor",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-promotor.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "khjhe0tpPOFYmQhv",
+ "_key": "!actors!khjhe0tpPOFYmQhv",
+ "sort": 1900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Fundación Gotfield",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-fundacion-gotfield.svg",
+ "system": {
+  "concepto": "Sociedad filantrópica procomunista",
+  "volumen": "Alma roja",
+  "descriptores": [
+   "Alberga conferencias a menudo",
+   "Los ventanales ofrecen unas vistas espectaculares de la ciudad",
+   "Tiene un aforo de casi cuatrocientas personas"
+  ],
+  "descripcion": "<p><em>Manual, pág. 114.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Fundación Gotfield",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-fundacion-gotfield.svg"
+  }
+ },
+ "_id": "6k9N8S75adfdz0lx",
+ "_key": "!actors!6k9N8S75adfdz0lx",
+ "sort": 3200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

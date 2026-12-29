@@ -1,0 +1,17 @@
+{
+ "name": "Dureza",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-dureza.svg",
+ "system": {
+  "clave": "dureza",
+  "descripcion": "<p>Reduce en 10 puntos el daño de un ataque.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "Z2pD2Vq5eAI0Eklp",
+ "_key": "!items!Z2pD2Vq5eAI0Eklp",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

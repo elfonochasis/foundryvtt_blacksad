@@ -1,0 +1,31 @@
+{
+ "name": "Club Cypher",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-club-cypher.svg",
+ "system": {
+  "concepto": "Antro de blues",
+  "volumen": "Un lugar entre las sombras",
+  "descriptores": [
+   "De clase baja",
+   "Hay frecuentes peleas entre los parroquianos",
+   "Da a una calle oscura"
+  ],
+  "descripcion": "<p><em>Manual, pág. 113.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Club Cypher",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-club-cypher.svg"
+  }
+ },
+ "_id": "1MrlERMQg2OVjGda",
+ "_key": "!actors!1MrlERMQg2OVjGda",
+ "sort": 3000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

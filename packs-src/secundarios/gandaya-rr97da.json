@@ -1,0 +1,161 @@
+{
+ "name": "Gandaya",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-gandaya.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 1
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 6,
+   "max": 6
+  },
+  "creacion": false,
+  "especies": "Lagarto, hurón, comadreja",
+  "ocupacion": "Gandaya",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: lagarto, hurón, comadreja.</p><p><em>Manual, pág. 109.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "8IkjSxgawKKvHvAJ",
+   "name": "Delgado",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.8IkjSxgawKKvHvAJ"
+  },
+  {
+   "_id": "VXqHp6eQzD24DX8c",
+   "name": "Dedos largos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.VXqHp6eQzD24DX8c"
+  },
+  {
+   "_id": "Nvx4pELYBNoi6ZfZ",
+   "name": "Correr",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.Nvx4pELYBNoi6ZfZ"
+  },
+  {
+   "_id": "inWOubZdbAApT5oI",
+   "name": "Inquisitivo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.inWOubZdbAApT5oI"
+  },
+  {
+   "_id": "u4r9oQn6UeudkPKp",
+   "name": "Callejeo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.u4r9oQn6UeudkPKp"
+  },
+  {
+   "_id": "Wqr7czkxci9B4JHI",
+   "name": "Rumores",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!rr97dazMPvDIW3Iz.Wqr7czkxci9B4JHI"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Gandaya",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-gandaya.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "rr97dazMPvDIW3Iz",
+ "_key": "!actors!rr97dazMPvDIW3Iz",
+ "sort": 3600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

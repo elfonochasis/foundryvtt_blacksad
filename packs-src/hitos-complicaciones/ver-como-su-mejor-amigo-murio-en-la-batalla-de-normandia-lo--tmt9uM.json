@@ -1,0 +1,16 @@
+{
+ "name": "Ver cómo su mejor amigo murió en la batalla de Normandía lo marcó",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "tmt9uMQUQss2ecXT",
+ "_key": "!items!tmt9uMQUQss2ecXT",
+ "sort": 300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

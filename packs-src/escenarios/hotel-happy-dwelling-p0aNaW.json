@@ -1,0 +1,31 @@
+{
+ "name": "Hotel Happy Dwelling",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-hotel-happy-dwelling.svg",
+ "system": {
+  "concepto": "Hotel y casa de prostitución",
+  "volumen": "El infierno, el silencio",
+  "descriptores": [
+   "Ha sufrido varias redadas de la policía contra la prostitución",
+   "Tiene cuatro plantas",
+   "Varias de sus habitaciones dan a una calle trasera donde se tira la basura"
+  ],
+  "descripcion": "<p><em>Manual, pág. 114.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Hotel Happy Dwelling",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-hotel-happy-dwelling.svg"
+  }
+ },
+ "_id": "p0aNaWkUIMPq8gNg",
+ "_key": "!actors!p0aNaWkUIMPq8gNg",
+ "sort": 3400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

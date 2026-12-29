@@ -1,0 +1,31 @@
+{
+ "name": "Comisaría",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-comisaria.svg",
+ "system": {
+  "concepto": "Comisaría",
+  "volumen": "",
+  "descriptores": [
+   "El ajetreo típico de una oficina",
+   "Los calabozos nunca están vacíos",
+   "Los despachos están vetados al ciudadano de a pie"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.Ur6BdETq0Bqh8Ymn]{Policía de uniforme}</li></ul><p><em>Manual, pág. 95.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Comisaría",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-comisaria.svg"
+  }
+ },
+ "_id": "KO4pmvbcMmXJgCdq",
+ "_key": "!actors!KO4pmvbcMmXJgCdq",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

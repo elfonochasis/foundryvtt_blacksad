@@ -1,0 +1,19 @@
+{
+ "name": "Rifle de caza",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-rifle-caza.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 10,
+  "alcance": "largo",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "DWDgwMgJPZhNUJp5",
+ "_key": "!items!DWDgwMgJPZhNUJp5",
+ "sort": 1000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

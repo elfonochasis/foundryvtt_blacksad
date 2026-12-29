@@ -1,0 +1,16 @@
+{
+ "name": "Un rival o enemigo",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "7N4bm3V1OhV8dMVN",
+ "_key": "!items!7N4bm3V1OhV8dMVN",
+ "sort": 1300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

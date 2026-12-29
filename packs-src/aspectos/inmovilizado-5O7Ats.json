@@ -1,0 +1,18 @@
+{
+ "name": "Inmovilizado",
+ "type": "aspecto",
+ "img": "systems/blacksad/assets/iconos/aspecto-negativo.svg",
+ "system": {
+  "signo": "negativo",
+  "duracion": "escena",
+  "descripcion": "<p><em>Manual, pág. 26.</em></p>"
+ },
+ "_id": "5O7AtsdTNoCnYUOu",
+ "_key": "!items!5O7AtsdTNoCnYUOu",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

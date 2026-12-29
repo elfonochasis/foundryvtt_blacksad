@@ -1,0 +1,16 @@
+{
+ "name": "Adicción",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "FaZ9opHN0Jtaqlh1",
+ "_key": "!items!FaZ9opHN0Jtaqlh1",
+ "sort": 1000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

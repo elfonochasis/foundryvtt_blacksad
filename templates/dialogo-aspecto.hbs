@@ -1,0 +1,6 @@
+<div class="bs-tirar">
+  <p>{{#if elegidos}}Se repiten {{elegidos}} dados.{{else}}No has elegido dados para repetir en la tarjeta.{{/if}} Tiene que haber una justificación narrativa.</p>
+  <div class="bs-aspectos">{{#each grupos}}<fieldset><legend>{{nombre}}</legend>{{#each aspectos}}<label class="bs-check {{#if signo}}bs-{{signo}}{{/if}}"><input type="radio" name="aspecto" value="{{i}}"> {{nombre}} <small>{{tipo}}</small></label>{{/each}}</fieldset>{{/each}}</div>
+  <label class="bs-campo"><span>O un aspecto implícito</span><input type="text" name="libre" placeholder="Está oscuro, el suelo resbala…"></label>
+  {{#if conSentido}}<fieldset class="bs-lista"><legend>Efecto en la tirada</legend><label class="bs-check"><input type="radio" name="sentido" value="negativo" checked> Quiere fallar: los 1 de acción cuentan como fallos</label><label class="bs-check"><input type="radio" name="sentido" value="positivo"> Quiere acertar: los 6 cuentan doble</label></fieldset>{{/if}}
+</div>

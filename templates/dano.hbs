@@ -1,0 +1,7 @@
+<article class="bs-tarjeta bs-dano {{#if herido}}herido{{/if}}">
+  <header><img src="{{actor.img}}" alt=""><div><strong>{{actor.nombre}}</strong><h3>{{#if dano}}{{dano}} de daño{{else}}Ni un rasguño{{/if}}</h3></div></header>
+  <p class="bs-ficha">{{#if origen}}{{origen}}. {{/if}}{{bruto}}{{#if proteccion}} menos {{proteccion}} de Protección{{/if}}{{#if reduccion}} menos {{reduccion}} por Dureza{{/if}}. Aguante {{aguante}}.</p>
+  {{#if herido}}<div class="bs-resultado"><strong>Herida {{nombreHerida}}</strong><span>{{actor.nombre}} está {{salud}}</span></div>{{/if}}
+  <p class="bs-suma"><span>Resistencia {{resistencia}} de {{max}}</span>{{#if inconsciente}}<span>Queda inconsciente</span>{{/if}}{{#if aliviada}}<span>No era tan grave: −{{aliviada}}</span>{{/if}}</p>
+  {{#if herido}}<div class="bs-botones"><button type="button" data-bs="aliviar" data-para="objetivo" data-tooltip="Baja un nivel la herida. La Resistencia perdida es la misma">No es tan grave (1 Superación)</button></div>{{/if}}
+</article>

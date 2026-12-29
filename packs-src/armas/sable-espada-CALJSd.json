@@ -1,0 +1,19 @@
+{
+ "name": "Sable, espada",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-sable.svg",
+ "system": {
+  "base": "fortaleza",
+  "valor": 2,
+  "alcance": "inmediato",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "CALJSdd1KLjKU4PR",
+ "_key": "!items!CALJSdd1KLjKU4PR",
+ "sort": 300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Wild Note",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-wild-note.svg",
+ "system": {
+  "concepto": "Sala de jazz sureña",
+  "volumen": "El infierno, el silencio",
+  "descriptores": [
+   "Tiene tres ambientes separados por muretes y columnas",
+   "El escenario es el centro de atención",
+   "Da a una calle concurrida"
+  ],
+  "descripcion": "<p><em>Manual, pág. 117.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Wild Note",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-wild-note.svg"
+  }
+ },
+ "_id": "BJ8G8TOu4RGTUJBq",
+ "_key": "!actors!BJ8G8TOu4RGTUJBq",
+ "sort": 4300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

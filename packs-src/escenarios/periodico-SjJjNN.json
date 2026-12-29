@@ -1,0 +1,31 @@
+{
+ "name": "Periódico",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-periodico.svg",
+ "system": {
+  "concepto": "Periódico",
+  "volumen": "",
+  "descriptores": [
+   "Suena el repiqueteo de las teclas de las máquinas de escribir",
+   "Tiene grandes ventanales",
+   "El ambiente es agitado y nervioso"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.EamYeEwU9MwCjxs7]{Periodista}</li></ul><p><em>Manual, pág. 104.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Periódico",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-periodico.svg"
+  }
+ },
+ "_id": "SjJjNNpnb2jN37AE",
+ "_key": "!actors!SjJjNNpnb2jN37AE",
+ "sort": 1800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

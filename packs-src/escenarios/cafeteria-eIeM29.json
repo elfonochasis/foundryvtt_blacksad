@@ -1,0 +1,31 @@
+{
+ "name": "Cafetería",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-cafeteria.svg",
+ "system": {
+  "concepto": "Cafetería",
+  "volumen": "",
+  "descriptores": [
+   "Las camareras no se resisten a un poco de conversación",
+   "Ubicada junto a calles concurridas",
+   "Los reservados proporcionan algo de intimidad"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.3qyooo8WkfztPh2O]{Camarera}</li></ul><p><em>Manual, pág. 92.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Cafetería",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-cafeteria.svg"
+  }
+ },
+ "_id": "eIeM29odYZVaiTHx",
+ "_key": "!actors!eIeM29odYZVaiTHx",
+ "sort": 500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

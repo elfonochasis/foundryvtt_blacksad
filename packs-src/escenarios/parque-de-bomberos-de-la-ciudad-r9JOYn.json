@@ -1,0 +1,31 @@
+{
+ "name": "Parque de bomberos de la ciudad",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-parque-de-bomberos-de-la-ciudad.svg",
+ "system": {
+  "concepto": "Vieja estación de bomberos en franco deterioro",
+  "volumen": "",
+  "descriptores": [
+   "Demasiado grande para la dotación que tiene",
+   "Siempre hay alguien jugando a las cartas",
+   "Será derruido dentro de poco"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.DbyLsxSpH5JVFJ5M]{Bombero}</li></ul><p><em>Manual, pág. 112.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Parque de bomberos de la ciudad",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-parque-de-bomberos-de-la-ciudad.svg"
+  }
+ },
+ "_id": "r9JOYnUfic43ubrv",
+ "_key": "!actors!r9JOYnUfic43ubrv",
+ "sort": 2700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

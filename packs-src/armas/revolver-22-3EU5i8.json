@@ -1,0 +1,19 @@
+{
+ "name": "Revólver .22",
+ "type": "arma",
+ "img": "systems/blacksad/assets/iconos/arma-revolver.svg",
+ "system": {
+  "base": "fijo",
+  "valor": 6,
+  "alcance": "medio",
+  "descripcion": "<p><em>Manual, pág. 42.</em></p>"
+ },
+ "_id": "3EU5i8lZLcWXhDj3",
+ "_key": "!items!3EU5i8lZLcWXhDj3",
+ "sort": 600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

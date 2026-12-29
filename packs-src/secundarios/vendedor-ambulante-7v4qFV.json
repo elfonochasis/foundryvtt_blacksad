@@ -1,0 +1,127 @@
+{
+ "name": "Vendedor ambulante",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-vendedor-ambulante.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 2
+   },
+   "reflejos": {
+    "value": 1
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especies": "Urraca, mangosta, chacal",
+  "ocupacion": "Vendedor ambulante",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: urraca, mangosta, chacal.</p><p><em>Manual, pág. 90.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "CqLDiCHZOjEB4Wct",
+   "name": "Cargar mercancía",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!7v4qFVLAaMOw5mCi.CqLDiCHZOjEB4Wct"
+  },
+  {
+   "_id": "8Un4TTpFCmHCaF7X",
+   "name": "Pie en la puerta",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!7v4qFVLAaMOw5mCi.8Un4TTpFCmHCaF7X"
+  },
+  {
+   "_id": "BwrFc4HzfxkZ2Md9",
+   "name": "Charlatán",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 3
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!7v4qFVLAaMOw5mCi.BwrFc4HzfxkZ2Md9"
+  },
+  {
+   "_id": "SkuHrPXMAQSTpKTr",
+   "name": "Memoria",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!7v4qFVLAaMOw5mCi.SkuHrPXMAQSTpKTr"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Vendedor ambulante",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-vendedor-ambulante.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "7v4qFVLAaMOw5mCi",
+ "_key": "!actors!7v4qFVLAaMOw5mCi",
+ "sort": 500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

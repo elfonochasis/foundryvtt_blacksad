@@ -1,0 +1,31 @@
+{
+ "name": "Teatro",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-teatro.svg",
+ "system": {
+  "concepto": "Teatro",
+  "volumen": "",
+  "descriptores": [
+   "Se accede a los camerinos por detrás del escenario",
+   "Durante la función, los acomodadores esperan a ambos lados del público",
+   "La gente se viste de gala cuando va al teatro"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.AigSulS3WQFNqiAS]{Tramoyista}</li></ul><p><em>Manual, pág. 108.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Teatro",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-teatro.svg"
+  }
+ },
+ "_id": "G2q5xWJrpc8bGqLc",
+ "_key": "!actors!G2q5xWJrpc8bGqLc",
+ "sort": 2200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

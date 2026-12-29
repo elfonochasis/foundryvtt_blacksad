@@ -1,0 +1,144 @@
+{
+ "name": "Anciano",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-anciano.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 1
+   },
+   "voluntad": {
+    "value": 2
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 9,
+   "max": 9
+  },
+  "creacion": false,
+  "especies": "Tortuga, grajo, burro",
+  "ocupacion": "Anciano",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: tortuga, grajo, burro.</p><p><em>Manual, pág. 105.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "37i07SWqOWQxu0Ho",
+   "name": "Paseos por el parque",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K974S5TKIaRSVY0Y.37i07SWqOWQxu0Ho"
+  },
+  {
+   "_id": "k5BlFpRwbJe2Xj7k",
+   "name": "Fustigar con el bastón",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K974S5TKIaRSVY0Y.k5BlFpRwbJe2Xj7k"
+  },
+  {
+   "_id": "p7rRSuPC3A2xGeYm",
+   "name": "Terco",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K974S5TKIaRSVY0Y.p7rRSuPC3A2xGeYm"
+  },
+  {
+   "_id": "8tcK3nubUVUKp7MD",
+   "name": "Historias antiguas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K974S5TKIaRSVY0Y.8tcK3nubUVUKp7MD"
+  },
+  {
+   "_id": "4AFdtfiTfUPHJZ1j",
+   "name": "Refranes",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!K974S5TKIaRSVY0Y.4AFdtfiTfUPHJZ1j"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Anciano",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-anciano.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "K974S5TKIaRSVY0Y",
+ "_key": "!actors!K974S5TKIaRSVY0Y",
+ "sort": 3100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

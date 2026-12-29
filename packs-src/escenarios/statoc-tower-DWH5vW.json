@@ -1,0 +1,31 @@
+{
+ "name": "Statoc Tower",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-statoc-tower.svg",
+ "system": {
+  "concepto": "El rascacielos comercial más importante de la ciudad",
+  "volumen": "Un lugar entre las sombras",
+  "descriptores": [
+   "Se ve desde cualquier punto de la ciudad",
+   "Su dueño es rico y poderoso",
+   "Tiene una alta seguridad"
+  ],
+  "descripcion": "<p><em>Manual, pág. 116.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Statoc Tower",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-statoc-tower.svg"
+  }
+ },
+ "_id": "DWH5vW5WpeUKcK9H",
+ "_key": "!actors!DWH5vW5WpeUKcK9H",
+ "sort": 4100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "name": "Muro de ladrillo",
+ "type": "proteccion",
+ "img": "systems/blacksad/assets/iconos/prot-muro.svg",
+ "system": {
+  "valor": 4,
+  "cobertura": true,
+  "equipada": false,
+  "descripcion": "<p><em>Manual, pág. 43.</em></p>"
+ },
+ "_id": "LBrjVDwBB3PlwCOk",
+ "_key": "!items!LBrjVDwBB3PlwCOk",
+ "sort": 1300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

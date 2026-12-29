@@ -1,0 +1,31 @@
+{
+ "name": "Penitenciaría Estatal de Luisiana",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-penitenciaria-estatal-de-luisiana.svg",
+ "system": {
+  "concepto": "Prisión para hombres",
+  "volumen": "El infierno, el silencio",
+  "descriptores": [
+   "Los presos caminan libremente por el patio",
+   "La mayoría de reclusos son negros",
+   "Los vigilantes van armados"
+  ],
+  "descripcion": "<p><em>Manual, pág. 116.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Penitenciaría Estatal de Luisiana",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-penitenciaria-estatal-de-luisiana.svg"
+  }
+ },
+ "_id": "xTsZkXk6DVkAdH5t",
+ "_key": "!actors!xTsZkXk6DVkAdH5t",
+ "sort": 3900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

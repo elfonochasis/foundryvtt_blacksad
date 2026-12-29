@@ -1,0 +1,178 @@
+{
+ "name": "Payaso",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-payaso.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 3
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 2
+   },
+   "intelecto": {
+    "value": 1
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especies": "Jirafa, pingüino, koala",
+  "ocupacion": "Payaso",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: jirafa, pingüino, koala.</p><p><em>Manual, pág. 94.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "4u2YYVmyj08kdyAk",
+   "name": "Resistencia",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.4u2YYVmyj08kdyAk"
+  },
+  {
+   "_id": "cNZFVDkugHUL4K9l",
+   "name": "Frugal",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.cNZFVDkugHUL4K9l"
+  },
+  {
+   "_id": "JPRIf4hyMfdIbubv",
+   "name": "Lanzar cuchillos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.JPRIf4hyMfdIbubv"
+  },
+  {
+   "_id": "ksKR321pnDYvRHkO",
+   "name": "Malabares",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.ksKR321pnDYvRHkO"
+  },
+  {
+   "_id": "FkdnrL5xzORM3zfh",
+   "name": "Acrobacias",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.FkdnrL5xzORM3zfh"
+  },
+  {
+   "_id": "5OHBxeSUcMfJTX2U",
+   "name": "Lealtad al circo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.5OHBxeSUcMfJTX2U"
+  },
+  {
+   "_id": "RtHLHsvvYcus6SlQ",
+   "name": "Contar historias",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ChhM7OAn3JpemegD.RtHLHsvvYcus6SlQ"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Payaso",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-payaso.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "ChhM7OAn3JpemegD",
+ "_key": "!actors!ChhM7OAn3JpemegD",
+ "sort": 1000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

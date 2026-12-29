@@ -1,0 +1,17 @@
+{
+ "name": "Escurridizo",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-escurridizo.svg",
+ "system": {
+  "clave": "escurridizo",
+  "descripcion": "<p>+2 a la Defensa hasta tu viñeta de la página siguiente.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "mmDbivRM7I5DEjHR",
+ "_key": "!items!mmDbivRM7I5DEjHR",
+ "sort": 300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Bar",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-bar.svg",
+ "system": {
+  "concepto": "Bar",
+  "volumen": "",
+  "descriptores": [
+   "El barman vigila desde la barra",
+   "Luces fluorescentes y humo",
+   "Abre hasta tarde"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.VbpxTM24xq5yE7Ag]{Barman}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.EQ1aT9QbbokHx84U]{Militar de permiso}</li></ul><p><em>Manual, pág. 90.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Bar",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-bar.svg"
+  }
+ },
+ "_id": "E6Do1lRjFxjtcDuv",
+ "_key": "!actors!E6Do1lRjFxjtcDuv",
+ "sort": 100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

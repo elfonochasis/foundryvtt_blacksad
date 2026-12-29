@@ -1,0 +1,178 @@
+{
+ "name": "Bombero",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-bombero.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 3
+   },
+   "reflejos": {
+    "value": 3
+   },
+   "voluntad": {
+    "value": 3
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 18,
+   "max": 18
+  },
+  "creacion": false,
+  "especies": "Elefante, morsa, llama",
+  "ocupacion": "Bombero",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: elefante, morsa, llama.</p><p><em>Manual, pág. 112.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "cnJQMLID483NPzgO",
+   "name": "Golpe de hacha",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.cnJQMLID483NPzgO"
+  },
+  {
+   "_id": "9UkVDO2hPDEadin5",
+   "name": "Derribar puertas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.9UkVDO2hPDEadin5"
+  },
+  {
+   "_id": "ZfB71FZSf2v0p13N",
+   "name": "Saltar",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.ZfB71FZSf2v0p13N"
+  },
+  {
+   "_id": "cRYKTuq4cV6Q4mrH",
+   "name": "Equilibrio",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.cRYKTuq4cV6Q4mrH"
+  },
+  {
+   "_id": "Jx7qMZVH1LjmWlTU",
+   "name": "Temerario",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 3
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.Jx7qMZVH1LjmWlTU"
+  },
+  {
+   "_id": "yA7f9CjfmYwMTCem",
+   "name": "Química",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.yA7f9CjfmYwMTCem"
+  },
+  {
+   "_id": "XdBpRmtGiL0ERoey",
+   "name": "Primeros auxilios",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!DbyLsxSpH5JVFJ5M.XdBpRmtGiL0ERoey"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Bombero",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-bombero.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "DbyLsxSpH5JVFJ5M",
+ "_key": "!actors!DbyLsxSpH5JVFJ5M",
+ "sort": 3900,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

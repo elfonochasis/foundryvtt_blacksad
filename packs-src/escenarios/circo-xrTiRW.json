@@ -1,0 +1,31 @@
+{
+ "name": "Circo",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-circo.svg",
+ "system": {
+  "concepto": "Circo",
+  "volumen": "",
+  "descriptores": [
+   "Los miembros del circo son de lo más variopinto",
+   "Nunca permanece en el mismo sitio durante mucho tiempo",
+   "Cuando no están actuando, están practicando"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.ChhM7OAn3JpemegD]{Payaso}</li></ul><p><em>Manual, pág. 94.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Circo",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-circo.svg"
+  }
+ },
+ "_id": "xrTiRWQAyOxdLOsF",
+ "_key": "!actors!xrTiRWQAyOxdLOsF",
+ "sort": 700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

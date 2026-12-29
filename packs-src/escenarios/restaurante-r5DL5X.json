@@ -1,0 +1,31 @@
+{
+ "name": "Restaurante",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-restaurante.svg",
+ "system": {
+  "concepto": "Restaurante",
+  "volumen": "",
+  "descriptores": [
+   "Desde el comedor no se ve lo que ocurre en las cocinas",
+   "Los camareros van y vienen de la cocina a las mesas",
+   "Los clientes solo quieren tener una velada agradable"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.VtgoyImMMcd8txIO]{Maître}</li></ul><p><em>Manual, pág. 107.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Restaurante",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-restaurante.svg"
+  }
+ },
+ "_id": "r5DL5XFAX8mQm7xp",
+ "_key": "!actors!r5DL5XFAX8mQm7xp",
+ "sort": 2100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

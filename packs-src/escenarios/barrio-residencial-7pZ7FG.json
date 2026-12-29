@@ -1,0 +1,31 @@
+{
+ "name": "Barrio residencial",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-barrio-residencial.svg",
+ "system": {
+  "concepto": "Barrio residencial",
+  "volumen": "",
+  "descriptores": [
+   "La gente trata de mantener una convivencia tranquila",
+   "Siempre hay niños jugando en la calle",
+   "Las amas de casa cotillean por la ventana"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.Lp0lSZBSWP1JSbMG]{Ama de casa}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.7v4qFVLAaMOw5mCi]{Vendedor ambulante}</li></ul><p><em>Manual, pág. 91.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Barrio residencial",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-barrio-residencial.svg"
+  }
+ },
+ "_id": "7pZ7FG3GwTtrEHfV",
+ "_key": "!actors!7pZ7FG3GwTtrEHfV",
+ "sort": 300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "name": "Oficina de detective",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-oficina-de-detective.svg",
+ "system": {
+  "concepto": "Oficina de detective",
+  "volumen": "",
+  "descriptores": [
+   "Está llena de anotaciones de detective",
+   "Las cortinas permiten otear el exterior sin ser visto",
+   "Los ceniceros están llenos de colillas"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.P4vwpFIaCvhUsO60]{Detective}</li></ul><p><em>Manual, pág. 101.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Oficina de detective",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-oficina-de-detective.svg"
+  }
+ },
+ "_id": "HcS0LgpqCu5A2m6D",
+ "_key": "!actors!HcS0LgpqCu5A2m6D",
+ "sort": 1500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

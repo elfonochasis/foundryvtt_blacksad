@@ -1,0 +1,16 @@
+{
+ "name": "Ha aprovechado todas las oportunidades que la vida le ha brindado",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "3hJkqingo2QAmmld",
+ "_key": "!items!3hJkqingo2QAmmld",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

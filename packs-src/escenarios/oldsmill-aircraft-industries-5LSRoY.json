@@ -1,0 +1,31 @@
+{
+ "name": "Oldsmill Aircraft Industries",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-oldsmill-aircraft-industries.svg",
+ "system": {
+  "concepto": "Fábrica de aviones abandonada",
+  "volumen": "Arctic-Nation",
+  "descriptores": [
+   "No le llega la electricidad",
+   "Cableado y equipamiento desperdigados",
+   "Es el cuartel de una banda racista"
+  ],
+  "descripcion": "<p><em>Manual, pág. 115.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Oldsmill Aircraft Industries",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-oldsmill-aircraft-industries.svg"
+  }
+ },
+ "_id": "5LSRoYsjGUSssgfw",
+ "_key": "!actors!5LSRoYsjGUSssgfw",
+ "sort": 3700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

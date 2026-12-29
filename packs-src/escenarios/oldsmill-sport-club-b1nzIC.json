@@ -1,0 +1,31 @@
+{
+ "name": "Oldsmill Sport Club",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-oldsmill-sport-club.svg",
+ "system": {
+  "concepto": "Club deportivo privado",
+  "volumen": "Arctic-Nation",
+  "descriptores": [
+   "Sus miembros son la élite de The Line",
+   "Tiene tanto pistas cubiertas como al aire libre",
+   "Sirve de punto de reunión social para sus miembros"
+  ],
+  "descripcion": "<p><em>Manual, pág. 115.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Oldsmill Sport Club",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-oldsmill-sport-club.svg"
+  }
+ },
+ "_id": "b1nzICBhRK9nzBzC",
+ "_key": "!actors!b1nzICBhRK9nzBzC",
+ "sort": 3800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

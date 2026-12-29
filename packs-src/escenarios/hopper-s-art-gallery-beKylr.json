@@ -1,0 +1,31 @@
+{
+ "name": "Hopper’s Art Gallery",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-hopper-s-art-gallery.svg",
+ "system": {
+  "concepto": "Galería de arte moderno",
+  "volumen": "Alma roja",
+  "descriptores": [
+   "Los cuadros expuestos están en venta",
+   "Los visitantes llevan ropa formal",
+   "La Fundación Gotfield es uno de los mecenas de los principales artistas que exponen aquí"
+  ],
+  "descripcion": "<p><em>Manual, pág. 114.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Hopper’s Art Gallery",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-hopper-s-art-gallery.svg"
+  }
+ },
+ "_id": "beKylrk2ZyrPEkhC",
+ "_key": "!actors!beKylrk2ZyrPEkhC",
+ "sort": 3300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

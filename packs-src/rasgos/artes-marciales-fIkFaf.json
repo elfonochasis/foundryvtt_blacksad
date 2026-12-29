@@ -1,0 +1,18 @@
+{
+ "name": "Artes marciales",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+ "system": {
+  "caracteristica": "reflejos",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "fIkFafxjCeV1HJRz",
+ "_key": "!items!fIkFafxjCeV1HJRz",
+ "sort": 1500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

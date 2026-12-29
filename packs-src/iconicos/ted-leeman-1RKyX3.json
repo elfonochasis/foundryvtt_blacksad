@@ -1,0 +1,235 @@
+{
+ "name": "Ted Leeman",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-hipopotamo.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 5
+   },
+   "reflejos": {
+    "value": 1
+   },
+   "voluntad": {
+    "value": 2
+   },
+   "intelecto": {
+    "value": 2
+   }
+  },
+  "proteccionNatural": 2,
+  "resistencia": {
+   "value": 21,
+   "max": 21
+  },
+  "creacion": false,
+  "especie": "Hipopótamo",
+  "ocupacion": "detective",
+  "condicion": "oportunista",
+  "conciencia": 3,
+  "superacion": 3,
+  "instinto": 3,
+  "historia": "<p>Detective privado con más clientes insatisfechos que satisfechos.</p><p><em>Manual, pág. 127.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "p7hkaNJQUNQtHjiS",
+   "name": "Fuerza bruta",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.p7hkaNJQUNQtHjiS"
+  },
+  {
+   "_id": "9PJWiTYziIi4jEvW",
+   "name": "Piel gruesa",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.9PJWiTYziIi4jEvW"
+  },
+  {
+   "_id": "mBNsMCcBgku5rjpU",
+   "name": "Carga sorpresa",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.mBNsMCcBgku5rjpU"
+  },
+  {
+   "_id": "Yu6fq7S7EsW8kh7d",
+   "name": "Charlatán",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.Yu6fq7S7EsW8kh7d"
+  },
+  {
+   "_id": "ehxRXqiC22bhh0DP",
+   "name": "Finanzas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.ehxRXqiC22bhh0DP"
+  },
+  {
+   "_id": "JAL0OMdCebLYoZsS",
+   "name": "Leyes",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.JAL0OMdCebLYoZsS"
+  },
+  {
+   "_id": "yt68nXhCSCmxRZDD",
+   "name": "Trabajaba como matón antes de convertirse en detective",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.yt68nXhCSCmxRZDD"
+  },
+  {
+   "_id": "56Nh4NeQWqVU0rxH",
+   "name": "Conocido en círculos de bebedores y fumadores",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.56Nh4NeQWqVU0rxH"
+  },
+  {
+   "_id": "CpdDsZcXtP1xWp73",
+   "name": "Tiene más clientes insatisfechos que satisfechos",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.CpdDsZcXtP1xWp73"
+  },
+  {
+   "_id": "hUX1fGT8ZGr2DdGW",
+   "name": "Gasta mucho dinero en anunciarse",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.hUX1fGT8ZGr2DdGW"
+  },
+  {
+   "_id": "FdZsqZ8juzc9XrLg",
+   "name": "Tiene una codicia desmedida",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1RKyX3OxQM7HoJY2.FdZsqZ8juzc9XrLg"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Ted Leeman",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-hipopotamo.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "1RKyX3OxQM7HoJY2",
+ "_key": "!actors!1RKyX3OxQM7HoJY2",
+ "sort": 1000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

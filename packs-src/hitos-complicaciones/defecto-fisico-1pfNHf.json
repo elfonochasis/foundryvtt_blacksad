@@ -1,0 +1,16 @@
+{
+ "name": "Defecto físico",
+ "type": "complicacion",
+ "img": "systems/blacksad/assets/iconos/complicacion.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 17.</em></p>"
+ },
+ "_id": "1pfNHfycD6Is6oOd",
+ "_key": "!items!1pfNHfycD6Is6oOd",
+ "sort": 1100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

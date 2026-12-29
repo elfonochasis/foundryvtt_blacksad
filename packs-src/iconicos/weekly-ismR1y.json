@@ -1,0 +1,269 @@
+{
+ "name": "Weekly",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-comadreja.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 4
+   },
+   "voluntad": {
+    "value": 4
+   },
+   "intelecto": {
+    "value": 3
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especie": "Comadreja",
+  "ocupacion": "periodista del What’s News",
+  "condicion": "con grandes aspiraciones",
+  "conciencia": 7,
+  "superacion": 7,
+  "instinto": 2,
+  "historia": "<p>Reportero de un periódico pequeño pero de público fiel.</p><p><em>Manual, pág. 134.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "xwatZKHw1eFbbTcR",
+   "name": "Pequeño",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.xwatZKHw1eFbbTcR"
+  },
+  {
+   "_id": "RCS3wlptQTCUUncV",
+   "name": "Escurridizo",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.RCS3wlptQTCUUncV"
+  },
+  {
+   "_id": "Rz2X06RC2qUkq4KQ",
+   "name": "Actuar en el momento preciso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.Rz2X06RC2qUkq4KQ"
+  },
+  {
+   "_id": "IObA4AxF0MPSNYMG",
+   "name": "Charlatán",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.IObA4AxF0MPSNYMG"
+  },
+  {
+   "_id": "N1wjdpliKYefI9th",
+   "name": "Curioso",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.N1wjdpliKYefI9th"
+  },
+  {
+   "_id": "dQuJLTynYDD69uGA",
+   "name": "Extrovertido",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.dQuJLTynYDD69uGA"
+  },
+  {
+   "_id": "QVHPLTeunpRv7nLo",
+   "name": "Fotografía",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.QVHPLTeunpRv7nLo"
+  },
+  {
+   "_id": "Ql9JLWyEwREHyKn9",
+   "name": "Redacción",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.Ql9JLWyEwREHyKn9"
+  },
+  {
+   "_id": "cdDOkugYdd5oDrQq",
+   "name": "En su profesión ha podido conocer a mucha gente del mundo del periodismo",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.cdDOkugYdd5oDrQq"
+  },
+  {
+   "_id": "i9Fq1KqY9IoZ1BZP",
+   "name": "Una buena historia lo satisface más que otras recompensas",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.i9Fq1KqY9IoZ1BZP"
+  },
+  {
+   "_id": "4Ygu3lehWh1p5J4k",
+   "name": "Su olor corporal le ha arruinado muchas oportunidades con las mujeres",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.4Ygu3lehWh1p5J4k"
+  },
+  {
+   "_id": "KOoT4OaepQ8uY9tF",
+   "name": "Muchos colegas de profesión lo respetan por sus artículos atrevidos",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.KOoT4OaepQ8uY9tF"
+  },
+  {
+   "_id": "v93C7PQ1QAEUmDr8",
+   "name": "Falta de higiene",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!ismR1ytjgC4ymaNQ.v93C7PQ1QAEUmDr8"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Weekly",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-comadreja.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "ismR1ytjgC4ymaNQ",
+ "_key": "!actors!ismR1ytjgC4ymaNQ",
+ "sort": 1700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

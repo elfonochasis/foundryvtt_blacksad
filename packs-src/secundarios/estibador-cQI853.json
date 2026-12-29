@@ -1,0 +1,178 @@
+{
+ "name": "Estibador",
+ "type": "secundario",
+ "img": "systems/blacksad/assets/iconos/sec-estibador.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 4
+   },
+   "reflejos": {
+    "value": 2
+   },
+   "voluntad": {
+    "value": 2
+   },
+   "intelecto": {
+    "value": 1
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 18,
+   "max": 18
+  },
+  "creacion": false,
+  "especies": "Caballo percherón, buey, avestruz",
+  "ocupacion": "Estibador",
+  "historia": "<p>Personaje típico de escenario. Especies sugeridas: caballo percherón, buey, avestruz.</p><p><em>Manual, pág. 105.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "YeNr6GMTbHXgnPWi",
+   "name": "Levantar cargas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.YeNr6GMTbHXgnPWi"
+  },
+  {
+   "_id": "u1AN6RpIBy8q2ena",
+   "name": "Resistencia",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.u1AN6RpIBy8q2ena"
+  },
+  {
+   "_id": "h5sbDipPDEqRhQ4q",
+   "name": "Pulsos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.h5sbDipPDEqRhQ4q"
+  },
+  {
+   "_id": "TzCLRYFq2Klip942",
+   "name": "Pelea de borrachos",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.TzCLRYFq2Klip942"
+  },
+  {
+   "_id": "rhqBGdqX62W2pdCE",
+   "name": "Manipular grúa",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.rhqBGdqX62W2pdCE"
+  },
+  {
+   "_id": "xY1tB5Uwm7MuZp4t",
+   "name": "Paciente",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.xY1tB5Uwm7MuZp4t"
+  },
+  {
+   "_id": "97keugKEnbkhyKBd",
+   "name": "Conocimiento local",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!cQI853KNAIBq57ci.97keugKEnbkhyKBd"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Estibador",
+  "actorLink": false,
+  "displayName": 20,
+  "displayBars": 40,
+  "disposition": 0,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": null
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/sec-estibador.svg"
+  },
+  "sight": {
+   "enabled": false
+  }
+ },
+ "_id": "cQI853KNAIBq57ci",
+ "_key": "!actors!cQI853KNAIBq57ci",
+ "sort": 3000,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

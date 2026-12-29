@@ -1,0 +1,17 @@
+{
+ "name": "Felino",
+ "type": "impulso",
+ "img": "systems/blacksad/assets/iconos/imp-felino.svg",
+ "system": {
+  "clave": "felino",
+  "descripcion": "<p>Superas sin tirar un desafío físico de saltar, trepar o caer.</p><p><em>Manual, pág. 36-37.</em></p>"
+ },
+ "_id": "RPsDbizyiUNyZRTi",
+ "_key": "!items!RPsDbizyiUNyZRTi",
+ "sort": 600,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

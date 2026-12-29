@@ -1,0 +1,18 @@
+{
+ "name": "Buen nadador",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+ "system": {
+  "caracteristica": "fortaleza",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "iUaHO2heQD6xEsPx",
+ "_key": "!items!iUaHO2heQD6xEsPx",
+ "sort": 400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

@@ -1,0 +1,18 @@
+{
+ "name": "Rueda pinchada",
+ "type": "aspecto",
+ "img": "systems/blacksad/assets/iconos/aspecto-negativo.svg",
+ "system": {
+  "signo": "negativo",
+  "duracion": "escena",
+  "descripcion": "<p><em>Manual, pág. 49.</em></p>"
+ },
+ "_id": "CRZjh24QrmcvMV1F",
+ "_key": "!items!CRZjh24QrmcvMV1F",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

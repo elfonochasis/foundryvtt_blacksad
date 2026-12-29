@@ -1,0 +1,31 @@
+{
+ "name": "Hospital",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-hospital.svg",
+ "system": {
+  "concepto": "Hospital",
+  "volumen": "",
+  "descriptores": [
+   "Se ha convertido en el hogar de los pacientes crónicos",
+   "No todas las enfermeras son amables",
+   "Los familiares de los hospitalizados llenan de flores las habitaciones"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.QtpLEXK0aWwRfMD8]{Médico}</li><li>@UUID[Compendium.blacksad.secundarios.Actor.DnPl0xlfEBdRdgAP]{Enfermera}</li></ul><p><em>Manual, pág. 100.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Hospital",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-hospital.svg"
+  }
+ },
+ "_id": "JFc6JVWToc2v0oLz",
+ "_key": "!actors!JFc6JVWToc2v0oLz",
+ "sort": 1300,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

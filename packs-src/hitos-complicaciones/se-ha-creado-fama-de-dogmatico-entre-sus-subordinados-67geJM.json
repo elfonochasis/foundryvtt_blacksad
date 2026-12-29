@@ -1,0 +1,16 @@
+{
+ "name": "Se ha creado fama de dogmático entre sus subordinados",
+ "type": "hito",
+ "img": "systems/blacksad/assets/iconos/hito.svg",
+ "system": {
+  "descripcion": "<p><em>Manual, pág. 15-16.</em></p>"
+ },
+ "_id": "67geJMSHjkZnR2x9",
+ "_key": "!items!67geJMSHjkZnR2x9",
+ "sort": 800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

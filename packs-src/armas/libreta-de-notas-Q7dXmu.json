@@ -1,0 +1,17 @@
+{
+ "name": "Libreta de notas",
+ "type": "posesion",
+ "img": "systems/blacksad/assets/iconos/posesion.svg",
+ "system": {
+  "cantidad": 1,
+  "descripcion": "<p><em>Manual, pág. 19.</em></p>"
+ },
+ "_id": "Q7dXmuJmhPScywtn",
+ "_key": "!items!Q7dXmuJmhPScywtn",
+ "sort": 1500,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

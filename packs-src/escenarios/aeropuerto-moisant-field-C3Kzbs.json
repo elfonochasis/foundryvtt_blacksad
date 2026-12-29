@@ -1,0 +1,31 @@
+{
+ "name": "Aeropuerto Moisant Field",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-aeropuerto-moisant-field.svg",
+ "system": {
+  "concepto": "Gran aeropuerto comercial",
+  "volumen": "Amarillo",
+  "descriptores": [
+   "Amplio",
+   "Concurrido",
+   "Tiene un gran aparcamiento"
+  ],
+  "descripcion": "<p><em>Manual, pág. 113.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Aeropuerto Moisant Field",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-aeropuerto-moisant-field.svg"
+  }
+ },
+ "_id": "C3KzbsVXMc4XPkmT",
+ "_key": "!actors!C3KzbsVXMc4XPkmT",
+ "sort": 2800,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

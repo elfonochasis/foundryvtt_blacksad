@@ -1,0 +1,19 @@
+{
+ "name": "Chaqueta de cuero",
+ "type": "proteccion",
+ "img": "systems/blacksad/assets/iconos/prot-chaqueta.svg",
+ "system": {
+  "valor": 1,
+  "cobertura": false,
+  "equipada": true,
+  "descripcion": "<p><em>Manual, pág. 43.</em></p>"
+ },
+ "_id": "RU6JT0OMemNXwytN",
+ "_key": "!items!RU6JT0OMemNXwytN",
+ "sort": 1100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

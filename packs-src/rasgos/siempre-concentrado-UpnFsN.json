@@ -1,0 +1,18 @@
+{
+ "name": "Siempre concentrado",
+ "type": "rasgo",
+ "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+ "system": {
+  "caracteristica": "intelecto",
+  "valor": 1,
+  "descripcion": "<p><em>Manual, pág. 15.</em></p>"
+ },
+ "_id": "UpnFsNKiQx22ufny",
+ "_key": "!items!UpnFsNKiQx22ufny",
+ "sort": 4100,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ },
+ "effects": []
+}

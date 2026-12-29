@@ -1,0 +1,31 @@
+{
+ "name": "Sala de billar",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-sala-de-billar.svg",
+ "system": {
+  "concepto": "Sala de billar",
+  "volumen": "",
+  "descriptores": [
+   "Llena de humo de puros y tabaco",
+   "El nivel socioeconómico de los clientes es medio-bajo",
+   "Iluminación tenue"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.rr97dazMPvDIW3Iz]{Gandaya}</li></ul><p><em>Manual, pág. 109.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Sala de billar",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-sala-de-billar.svg"
+  }
+ },
+ "_id": "wg0pWboAs9ET6K9I",
+ "_key": "!actors!wg0pWboAs9ET6K9I",
+ "sort": 2400,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

@@ -1,0 +1,286 @@
+{
+ "name": "Miss Grey",
+ "type": "personaje",
+ "img": "systems/blacksad/assets/iconos/act-cierva.svg",
+ "system": {
+  "caracteristicas": {
+   "fortaleza": {
+    "value": 1
+   },
+   "reflejos": {
+    "value": 2
+   },
+   "voluntad": {
+    "value": 4
+   },
+   "intelecto": {
+    "value": 4
+   }
+  },
+  "proteccionNatural": 0,
+  "resistencia": {
+   "value": 15,
+   "max": 15
+  },
+  "creacion": false,
+  "especie": "Cierva",
+  "ocupacion": "maestra de escuela",
+  "condicion": "comprometida",
+  "conciencia": 9,
+  "superacion": 9,
+  "instinto": 1,
+  "historia": "<p>Maestra en The Line.</p><p><em>Manual, pág. 124.</em></p>"
+ },
+ "items": [
+  {
+   "_id": "6qCbNLdrZ3nlgsS1",
+   "name": "Nervuda",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-fortaleza.svg",
+   "system": {
+    "caracteristica": "fortaleza",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 0,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.6qCbNLdrZ3nlgsS1"
+  },
+  {
+   "_id": "gIYMJ21RqS1GT9Im",
+   "name": "Manualidades",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.gIYMJ21RqS1GT9Im"
+  },
+  {
+   "_id": "ChKW0pZZYqPWAP0Z",
+   "name": "Atrapar niños",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-reflejos.svg",
+   "system": {
+    "caracteristica": "reflejos",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.ChKW0pZZYqPWAP0Z"
+  },
+  {
+   "_id": "onywp8JAN3aGrF1j",
+   "name": "Tenaz",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.onywp8JAN3aGrF1j"
+  },
+  {
+   "_id": "l9vFut1QOHHUOxaY",
+   "name": "Carismática",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 400,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.l9vFut1QOHHUOxaY"
+  },
+  {
+   "_id": "u0FMJMICEkXkBdB2",
+   "name": "Imponente",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-voluntad.svg",
+   "system": {
+    "caracteristica": "voluntad",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 500,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.u0FMJMICEkXkBdB2"
+  },
+  {
+   "_id": "i2HyOH4A76dOZ4YB",
+   "name": "Historia",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 2
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 600,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.i2HyOH4A76dOZ4YB"
+  },
+  {
+   "_id": "oB4H1VtdtfYHOUfx",
+   "name": "Matemáticas",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 700,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.oB4H1VtdtfYHOUfx"
+  },
+  {
+   "_id": "MXE5vydCFy5kqsqG",
+   "name": "Literatura",
+   "type": "rasgo",
+   "img": "systems/blacksad/assets/iconos/rasgo-intelecto.svg",
+   "system": {
+    "caracteristica": "intelecto",
+    "valor": 1
+   },
+   "effects": [],
+   "flags": {},
+   "sort": 800,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.MXE5vydCFy5kqsqG"
+  },
+  {
+   "_id": "BDoauOt5vO2mmckr",
+   "name": "Desde joven ha sido una entusiasta de la enseñanza",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 900,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.BDoauOt5vO2mmckr"
+  },
+  {
+   "_id": "kitpWgwqKR22MZYl",
+   "name": "Rechazó un puesto de maestra en la gran ciudad para abrir su centro",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1000,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.kitpWgwqKR22MZYl"
+  },
+  {
+   "_id": "6NHY9L1L1n0ewAFh",
+   "name": "Nunca se ha casado",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1100,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.6NHY9L1L1n0ewAFh"
+  },
+  {
+   "_id": "OHnhtCsPTQWQGLuK",
+   "name": "Se ha enfrentado a algunas figuras púbicas de The Line abiertamente",
+   "type": "hito",
+   "img": "systems/blacksad/assets/iconos/hito.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1200,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.OHnhtCsPTQWQGLuK"
+  },
+  {
+   "_id": "Mh4mJIic88Xwx8LZ",
+   "name": "Es rígida en sus opiniones",
+   "type": "complicacion",
+   "img": "systems/blacksad/assets/iconos/complicacion.svg",
+   "system": {},
+   "effects": [],
+   "flags": {},
+   "sort": 1300,
+   "ownership": {
+    "default": 0
+   },
+   "_key": "!actors.items!1bPvtumlYIXfIrpz.Mh4mJIic88Xwx8LZ"
+  }
+ ],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Miss Grey",
+  "actorLink": true,
+  "displayName": 20,
+  "displayBars": 30,
+  "disposition": 1,
+  "bar1": {
+   "attribute": "resistencia"
+  },
+  "bar2": {
+   "attribute": "superacion"
+  },
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/act-cierva.svg"
+  },
+  "sight": {
+   "enabled": true
+  }
+ },
+ "_id": "1bPvtumlYIXfIrpz",
+ "_key": "!actors!1bPvtumlYIXfIrpz",
+ "sort": 700,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}

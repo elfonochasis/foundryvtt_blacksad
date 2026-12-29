@@ -1,0 +1,31 @@
+{
+ "name": "Barrio humilde",
+ "type": "escenario",
+ "img": "systems/blacksad/assets/iconos/esc-barrio-humilde.svg",
+ "system": {
+  "concepto": "Barrio humilde",
+  "volumen": "",
+  "descriptores": [
+   "Todo el mundo sabe de dónde has salido",
+   "Hay numerosos edificios abandonados",
+   "Puedes encontrar cualquier información si sabes dónde preguntar"
+  ],
+  "descripcion": "<p>Personajes típicos:</p><ul><li>@UUID[Compendium.blacksad.secundarios.Actor.QvpZ9jB1Rx0ef2BP]{Camello}</li></ul><p><em>Manual, pág. 91.</em></p>"
+ },
+ "items": [],
+ "effects": [],
+ "prototypeToken": {
+  "name": "Barrio humilde",
+  "actorLink": true,
+  "texture": {
+   "src": "systems/blacksad/assets/iconos/esc-barrio-humilde.svg"
+  }
+ },
+ "_id": "MRGWi8Sxc940jijB",
+ "_key": "!actors!MRGWi8Sxc940jijB",
+ "sort": 200,
+ "flags": {},
+ "ownership": {
+  "default": 0
+ }
+}
