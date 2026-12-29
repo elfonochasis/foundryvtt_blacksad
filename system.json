@@ -2,7 +2,7 @@
   "id": "blacksad",
   "title": "Blacksad",
   "type": "system",
-  "description": "Sistema para Blacksad: Juego de Rol (Nosolorol). Dados de acción, tensión y complementarios, aspectos, Conciencia, Superación e Instinto, combate por páginas y viñetas, persecuciones y los personajes, escenarios y tablas del manual.",
+  "description": "Género negro con animales antropomorfos según Blacksad: Juego de Rol: dados de acción, tensión y complementarios, aspectos, Conciencia e Instinto, combate por páginas y viñetas, persecuciones, personajes icónicos y 43 escenarios. Requiere el manual.",
   "version": "1.0.0",
   "authors": [
     {
@@ -225,5 +225,40 @@
   "download": "https://github.com/elfonochasis/foundryvtt_blacksad/releases/latest/download/blacksad.zip",
   "license": "LICENSE.txt",
   "bugs": "https://github.com/elfonochasis/foundryvtt_blacksad/issues",
-  "readme": "https://github.com/elfonochasis/foundryvtt_blacksad#readme"
+  "readme": "https://github.com/elfonochasis/foundryvtt_blacksad#readme",
+  "media": [
+    {
+      "type": "setup",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/portada.jpg"
+    },
+    {
+      "type": "cover",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/portada.jpg"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/portada.jpg",
+      "caption": "Hoja de personaje y tarjetas de chat"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/hoja-conciencia-baja.jpg",
+      "caption": "Hoja de Ribs"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/creacion.jpg",
+      "caption": "Creación"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/chat.jpg",
+      "caption": "Tarjetas de chat"
+    },
+    {
+      "type": "screenshot",
+      "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_blacksad/main/docs/capturas/dialogos.jpg",
+      "caption": "Diálogos"
+    }
+  ]
 }
