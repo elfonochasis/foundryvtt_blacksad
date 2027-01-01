@@ -1,53 +1,53 @@
 <div class="bs-pagina tinta-{{tinta}}">
   <header class="bs-cabecera">
-    <input class="bs-nombre" type="text" name="name" value="{{actor.name}}" placeholder="Nombre" aria-label="Nombre" {{#unless editable}}disabled{{/unless}}>
-    {{#if editable}}<button type="button" class="bs-lapiz" data-action="editar" aria-pressed="{{edicion}}" data-tooltip="{{#if edicion}}Terminar de editar{{else}}Editar la ficha{{/if}}" aria-label="Editar la ficha"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pencil{{/if}}"></i></button>{{/if}}
+    <input class="bs-nombre" type="text" name="name" value="{{actor.name}}" placeholder="{{localize "blacksad.UI.Nombre"}}" aria-label="{{localize "blacksad.UI.Nombre"}}" {{#unless editable}}disabled{{/unless}}>
+    {{#if editable}}<button type="button" class="bs-lapiz" data-action="editar" aria-pressed="{{edicion}}" data-tooltip="{{#if edicion}}{{localize "blacksad.UI.TerminarDeEditar"}}{{else}}{{localize "blacksad.UI.EditarLaFicha"}}{{/if}}" aria-label="{{localize "blacksad.UI.EditarLaFicha"}}"><i class="fa-solid {{#if edicion}}fa-check{{else}}fa-pencil{{/if}}"></i></button>{{/if}}
     <div class="bs-concepto">
-      <label><span>Especie</span><input type="text" name="system.especie" value="{{fuente.especie}}" placeholder="{{#if fuente.especies}}{{fuente.especies}}{{else}}Gato, perro, loro…{{/if}}" {{#unless editable}}disabled{{/unless}}></label>
-      <label><span>Ocupación</span><input type="text" name="system.ocupacion" value="{{fuente.ocupacion}}" placeholder="Policía, periodista…" {{#unless editable}}disabled{{/unless}}></label>
-      <label><span>Condición</span><input type="text" name="system.condicion" value="{{fuente.condicion}}" placeholder="Honrado, corrupto…" {{#unless editable}}disabled{{/unless}}></label>
+      <label><span>{{localize "blacksad.UI.Especie"}}</span><input type="text" name="system.especie" value="{{fuente.especie}}" placeholder="{{#if fuente.especies}}{{fuente.especies}}{{else}}{{localize "blacksad.UI.GatoPerroLoro"}}{{/if}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label><span>{{localize "blacksad.UI.Ocupacion"}}</span><input type="text" name="system.ocupacion" value="{{fuente.ocupacion}}" placeholder="{{localize "blacksad.UI.PoliciaPeriodista"}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label><span>{{localize "blacksad.UI.Condicion"}}</span><input type="text" name="system.condicion" value="{{fuente.condicion}}" placeholder="{{localize "blacksad.UI.HonradoCorrupto"}}" {{#unless editable}}disabled{{/unless}}></label>
     </div>
   </header>
 
   {{#if creacion}}
-  <section class="bs-creacion" aria-label="Creación del personaje">
+  <section class="bs-creacion" aria-label="{{localize "blacksad.UI.CreacionDelPersonaje"}}">
     <ol>{{#each creacion.pasos}}<li class="{{#if hecho}}hecho{{/if}}"><i class="fa-solid {{#if hecho}}fa-check{{else}}fa-minus{{/if}}" aria-hidden="true"></i><strong>{{texto}}</strong><span>: {{detalle}}</span></li>{{/each}}</ol>
-    <button type="button" data-action="terminar">{{#if creacion.completo}}Empezar a jugar{{else}}Empezar así{{/if}}</button>
+    <button type="button" data-action="terminar">{{#if creacion.completo}}{{localize "blacksad.UI.EmpezarAJugar"}}{{else}}{{localize "blacksad.UI.EmpezarAsi"}}{{/if}}</button>
   </section>
   {{/if}}
 
   <div class="bs-plancha">
     <aside class="bs-lateral">
-      <button type="button" class="bs-retrato" data-action="elegirImagen" aria-label="Cambiar el retrato" {{#unless editable}}disabled{{/unless}}><img src="{{actor.img}}" alt="{{actor.name}}"></button>
+      <button type="button" class="bs-retrato" data-action="elegirImagen" aria-label="{{localize "blacksad.UI.CambiarElRetrato"}}" {{#unless editable}}disabled{{/unless}}><img src="{{actor.img}}" alt="{{actor.name}}"></button>
 
       <section class="bs-bloque">
-        <h2>Resistencia</h2>
+        <h2>{{localize "blacksad.UI.Resistencia"}}</h2>
         <div class="bs-resistencia">
-          <input type="text" data-resistencia value="{{resistencia.value}}" aria-label="Resistencia actual" data-tooltip="Escribe -5 para restar o +5 para sumar" inputmode="numeric" {{#unless editable}}disabled{{/unless}}><span>/ {{resistencia.max}}</span>
+          <input type="text" data-resistencia value="{{resistencia.value}}" aria-label="{{localize "blacksad.UI.ResistenciaActual"}}" data-tooltip="{{localize "blacksad.UI.Escribe5ParaRestarO5"}}" inputmode="numeric" {{#unless editable}}disabled{{/unless}}><span>/ {{resistencia.max}}</span>
           <div class="bs-medidor" role="presentation"><i style="width: {{resistencia.pct}}%"></i></div>
-          {{#if editable}}<div class="bs-mini"><button type="button" data-action="descansar" data-tooltip="Tras una escena de descanso, al máximo">Descansar</button><button type="button" data-action="flaqueza" data-tooltip="1 Superación: recupera la mitad de lo perdido">Sacar fuerzas</button></div>{{/if}}
+          {{#if editable}}<div class="bs-mini"><button type="button" data-action="descansar" data-tooltip="{{localize "blacksad.UI.TrasUnaEscenaDeDescansoAl"}}">{{localize "blacksad.UI.Descansar"}}</button><button type="button" data-action="flaqueza" data-tooltip="{{localize "blacksad.UI.N1SuperacionRecuperaLaMitadDe"}}">{{localize "blacksad.UI.SacarFuerzas"}}</button></div>{{/if}}
         </div>
       </section>
 
       <section class="bs-bloque">
-        <h2>Salud</h2>
+        <h2>{{localize "blacksad.UI.Salud"}}</h2>
         <ul class="bs-salud">
           {{#each niveles}}<li class="{{#if activo}}activo{{/if}} {{#if pasado}}pasado{{/if}}"><button type="button" data-action="salud" data-n="{{i}}" aria-pressed="{{activo}}" {{#unless ../editable}}disabled{{/unless}}><i class="bs-circulo" aria-hidden="true"></i><span>{{label}}</span><small>{{nota}}</small></button></li>{{/each}}
         </ul>
-        {{#if heridas.length}}<p class="bs-heridas">{{#each heridas}}<span>Herida {{label}}{{#if atendida}} (atendida){{/if}}</span>{{/each}}</p>{{/if}}
-        {{#if recuperacion}}<button type="button" class="bs-enlace" data-action="tirar" data-modo="recuperacion">Tirar recuperación tras {{recuperacion.tiempo}}</button>{{/if}}
+        {{#if heridas.length}}<p class="bs-heridas">{{#each heridas}}<span>{{localize "blacksad.UI.HeridaLabel" label=label}}{{#if atendida}} {{localize "blacksad.UI.Atendida"}}{{/if}}</span>{{/each}}</p>{{/if}}
+        {{#if recuperacion}}<button type="button" class="bs-enlace" data-action="tirar" data-modo="recuperacion">{{localize "blacksad.UI.TirarRecuperacionTrasTiempo" tiempo=recuperacion.tiempo}}</button>{{/if}}
       </section>
 
       {{#if principal}}
       <section class="bs-bloque">
-        <h2>Moral</h2>
+        <h2>{{localize "blacksad.UI.Moral"}}</h2>
         <div class="bs-moral">
-          <label class="bs-globo"><span>Conciencia</span><input type="number" name="system.conciencia" value="{{fuente.conciencia}}" min="0" max="10" {{#unless editable}}disabled{{/unless}}></label>
+          <label class="bs-globo"><span>{{localize "blacksad.UI.Conciencia"}}</span><input type="number" name="system.conciencia" value="{{fuente.conciencia}}" min="0" max="10" {{#unless editable}}disabled{{/unless}}></label>
           <div>
-            <h3>Superación <b>{{s.superacion}}</b></h3>
-            <div class="bs-circulos">{{#each superacion}}<button type="button" data-action="fijar" data-que="superacion" data-n="{{n}}" class="bs-circulo {{#if lleno}}lleno{{/if}}" aria-label="Superación {{n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
-            <h3>Instinto <b>{{s.instinto}}</b></h3>
-            <div class="bs-circulos">{{#each instinto}}<button type="button" data-action="fijar" data-que="instinto" data-n="{{n}}" class="bs-circulo {{#if lleno}}lleno{{/if}}" aria-label="Instinto {{n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+            <h3>{{localize "blacksad.UI.Superacion"}} <b>{{s.superacion}}</b></h3>
+            <div class="bs-circulos">{{#each superacion}}<button type="button" data-action="fijar" data-que="superacion" data-n="{{n}}" class="bs-circulo {{#if lleno}}lleno{{/if}}" aria-label="{{localize "blacksad.UI.SuperacionN" n=n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
+            <h3>{{localize "blacksad.UI.Instinto"}} <b>{{s.instinto}}</b></h3>
+            <div class="bs-circulos">{{#each instinto}}<button type="button" data-action="fijar" data-que="instinto" data-n="{{n}}" class="bs-circulo {{#if lleno}}lleno{{/if}}" aria-label="{{localize "blacksad.UI.InstintoN" n=n}}" {{#unless ../editable}}disabled{{/unless}}></button>{{/each}}</div>
           </div>
         </div>
         <p class="bs-codigo">{{moral}}.</p>
@@ -57,104 +57,104 @@
 
     <div class="bs-cuerpo">
       <div class="bs-puntuaciones">
-        <div class="bs-globo"><span>Iniciativa</span><b>{{s.iniciativa}}</b></div>
-        <div class="bs-globo"><span>Defensa</span><b>{{s.defensa}}</b></div>
-        <div class="bs-globo"><span>Protección</span><b>{{s.proteccion}}</b></div>
-        <div class="bs-globo"><span>Aguante</span><b>{{s.aguante}}</b></div>
-        {{#if edicion}}<label class="bs-natural"><span>Protección natural</span><input type="number" name="system.proteccionNatural" value="{{fuente.proteccionNatural}}" min="0" max="2" data-tooltip="Piel gruesa o escamas: cada punto sustituye a un +1 de rasgos de Fortaleza, si el director de juego lo ve bien"></label>{{/if}}
+        <div class="bs-globo"><span>{{localize "blacksad.UI.Iniciativa"}}</span><b>{{s.iniciativa}}</b></div>
+        <div class="bs-globo"><span>{{localize "blacksad.UI.Defensa"}}</span><b>{{s.defensa}}</b></div>
+        <div class="bs-globo"><span>{{localize "blacksad.UI.Proteccion"}}</span><b>{{s.proteccion}}</b></div>
+        <div class="bs-globo"><span>{{localize "blacksad.UI.Aguante"}}</span><b>{{s.aguante}}</b></div>
+        {{#if edicion}}<label class="bs-natural"><span>{{localize "blacksad.UI.ProteccionNatural"}}</span><input type="number" name="system.proteccionNatural" value="{{fuente.proteccionNatural}}" min="0" max="2" data-tooltip="{{localize "blacksad.UI.PielGruesaOEscamasCadaPunto"}}"></label>{{/if}}
       </div>
 
       <section class="bs-bloque">
-        <h2>Características</h2>
+        <h2>{{localize "blacksad.UI.Caracteristicas"}}</h2>
         {{#each caracteristicas}}
         <div class="bs-car">
-          <button type="button" class="bs-car-nombre" data-action="caracteristica" data-k="{{k}}" data-tooltip="{{pista}}. Mayús para tirar sin diálogo">{{label}}</button>
+          <button type="button" class="bs-car-nombre" data-action="caracteristica" data-k="{{k}}" data-tooltip="{{localize "blacksad.UI.PistaMayusParaTirarSinDialogo" pista=pista}}">{{label}}</button>
           <span class="bs-car-dados">{{#each dados}}<button type="button" class="bs-dado {{tipo}} v{{n}}" data-action="caracteristica" data-k="{{../k}}" data-n="{{n}}" aria-label="{{../label}} {{n}}" {{#unless ../../edicion}}tabindex="-1"{{/unless}}></button>{{/each}}</span>
           <div class="bs-rasgos">
             {{#each rasgos}}
             <span class="bs-rasgo" data-item-id="{{id}}" draggable="true">
               {{#if ../../edicion}}
-              <input type="text" value="{{name}}" data-campo="name" aria-label="Rasgo"><input type="number" value="{{system.valor}}" min="1" max="3" data-campo="system.valor" aria-label="Valor"><button type="button" class="bs-quitar" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-xmark"></i></button>
-              {{else}}<button type="button" data-action="rasgo">{{name}} <b>+{{system.valor}}</b></button><button type="button" class="bs-rayo" data-action="aspecto" data-nombre="{{name}}" data-tooltip="Activar para añadir un elemento narrativo" aria-label="Activar {{name}}"><i class="fa-solid fa-bolt"></i></button>{{/if}}
+              <input type="text" value="{{name}}" data-campo="name" aria-label="{{localize "blacksad.UI.Rasgo"}}"><input type="number" value="{{system.valor}}" min="1" max="3" data-campo="system.valor" aria-label="{{localize "blacksad.UI.Valor"}}"><button type="button" class="bs-quitar" data-action="borrar" aria-label="{{localize "blacksad.UI.EliminarName" name=name}}"><i class="fa-solid fa-xmark"></i></button>
+              {{else}}<button type="button" data-action="rasgo">{{name}} <b>+{{system.valor}}</b></button><button type="button" class="bs-rayo" data-action="aspecto" data-nombre="{{name}}" data-tooltip="{{localize "blacksad.UI.ActivarParaAnadirUnElementoNarrativo"}}" aria-label="{{localize "blacksad.UI.ActivarName" name=name}}"><i class="fa-solid fa-bolt"></i></button>{{/if}}
             </span>
             {{/each}}
-            {{#if ../edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="rasgo" data-caracteristica="{{k}}"><i class="fa-solid fa-plus"></i> Rasgo</button>{{/if}}
+            {{#if ../edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="rasgo" data-caracteristica="{{k}}"><i class="fa-solid fa-plus"></i> {{localize "blacksad.UI.Rasgo"}}</button>{{/if}}
           </div>
         </div>
         {{/each}}
       </section>
 
       <section class="bs-bloque">
-        <h2>Hitos</h2>
+        <h2>{{localize "blacksad.UI.Hitos"}}</h2>
         {{> "systems/blacksad/templates/lista-items.hbs" lista=hitos edicion=edicion editable=editable vacio="Vivencias que lo han marcado. Al crearlo se eligen cuatro."}}
-        {{#if edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="hito"><i class="fa-solid fa-plus"></i> Hito</button>{{/if}}
+        {{#if edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="hito"><i class="fa-solid fa-plus"></i> {{localize "blacksad.UI.Hito"}}</button>{{/if}}
       </section>
 
       <section class="bs-bloque">
-        <h2>Complicación</h2>
+        <h2>{{localize "blacksad.UI.Complicacion"}}</h2>
         {{> "systems/blacksad/templates/lista-items.hbs" lista=complicaciones edicion=edicion editable=editable vacio="El enemigo interior que lo limita."}}
-        {{#if edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="complicacion"><i class="fa-solid fa-plus"></i> Complicación</button>{{/if}}
+        {{#if edicion}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="complicacion"><i class="fa-solid fa-plus"></i> {{localize "blacksad.UI.Complicacion"}}</button>{{/if}}
       </section>
 
       <section class="bs-bloque">
-        <h2>Aspectos temporales</h2>
+        <h2>{{localize "blacksad.UI.AspectosTemporales"}}</h2>
         <ul class="bs-lineas">
-          {{#each temporales}}<li data-item-id="{{id}}" class="bs-{{signo}}"><i class="fa-solid {{#if (eq signo 'positivo')}}fa-plus{{else}}fa-minus{{/if}}" aria-label="{{signo}}"></i><button type="button" class="bs-texto" data-action="aspecto" data-nombre="{{name}}">{{name}}</button><small>{{duracion}}{{#if dificultad}}, +{{dificultad}} a la dificultad{{/if}}</small>{{#if ../editable}}<button type="button" class="bs-quitar" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>
-          {{else}}<li class="bs-vacio">Ninguno por ahora.</li>{{/each}}
+          {{#each temporales}}<li data-item-id="{{id}}" class="bs-{{signo}}"><i class="fa-solid {{#if (eq signo 'positivo')}}fa-plus{{else}}fa-minus{{/if}}" aria-label="{{signo}}"></i><button type="button" class="bs-texto" data-action="aspecto" data-nombre="{{name}}">{{name}}</button><small>{{duracion}}{{#if dificultad}}{{localize "blacksad.UI.DificultadALaDificultad" dificultad=dificultad}}{{/if}}</small>{{#if ../editable}}<button type="button" class="bs-quitar" data-action="borrar" aria-label="{{localize "blacksad.UI.EliminarName" name=name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>
+          {{else}}<li class="bs-vacio">{{localize "blacksad.UI.NingunoPorAhora"}}</li>{{/each}}
         </ul>
-        {{#if editable}}<div class="bs-mini"><button type="button" data-action="anotar" data-signo="positivo">Anotar positivo</button><button type="button" data-action="anotar" data-signo="negativo">Anotar negativo</button></div>{{/if}}
+        {{#if editable}}<div class="bs-mini"><button type="button" data-action="anotar" data-signo="positivo">{{localize "blacksad.UI.AnotarPositivo"}}</button><button type="button" data-action="anotar" data-signo="negativo">{{localize "blacksad.UI.AnotarNegativo"}}</button></div>{{/if}}
       </section>
 
       <section class="bs-bloque">
-        <h2>Armas y protecciones</h2>
+        <h2>{{localize "blacksad.UI.ArmasYProtecciones"}}</h2>
         <table class="bs-tabla">
-          <thead><tr><th>Arma o ataque</th><th>Daño por éxito</th><th>Alcance</th><td></td></tr></thead>
+          <thead><tr><th>{{localize "blacksad.UI.ArmaOAtaque"}}</th><th>{{localize "blacksad.UI.DanoPorExito"}}</th><th>{{localize "blacksad.UI.Alcance"}}</th><td></td></tr></thead>
           <tbody>
-            <tr><td><button type="button" class="bs-texto" data-action="atacar">Sin armas</button></td><td>{{punos}}</td><td>Inmediato</td><td></td></tr>
-            {{#each armas}}<tr data-item-id="{{id}}" draggable="true"><td><button type="button" class="bs-texto" data-action="atacar">{{name}}</button></td><td>{{dano}}</td><td>{{alcance}}</td><td class="bs-ops">{{#if ../editable}}<button type="button" data-action="abrir" aria-label="Abrir {{name}}"><i class="fa-solid fa-pencil"></i></button><button type="button" class="bs-quitar" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</td></tr>{{/each}}
+            <tr><td><button type="button" class="bs-texto" data-action="atacar">{{localize "blacksad.UI.SinArmas"}}</button></td><td>{{punos}}</td><td>{{localize "blacksad.UI.Inmediato"}}</td><td></td></tr>
+            {{#each armas}}<tr data-item-id="{{id}}" draggable="true"><td><button type="button" class="bs-texto" data-action="atacar">{{name}}</button></td><td>{{dano}}</td><td>{{alcance}}</td><td class="bs-ops">{{#if ../editable}}<button type="button" data-action="abrir" aria-label="{{localize "blacksad.UI.AbrirName" name=name}}"><i class="fa-solid fa-pencil"></i></button><button type="button" class="bs-quitar" data-action="borrar" aria-label="{{localize "blacksad.UI.EliminarName" name=name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</td></tr>{{/each}}
           </tbody>
         </table>
-        {{#if protecciones.length}}<ul class="bs-lineas">{{#each protecciones}}<li data-item-id="{{id}}"><button type="button" class="bs-circulo {{#if system.equipada}}lleno{{/if}}" data-action="equipar" aria-pressed="{{system.equipada}}" aria-label="{{name}} en uso" data-tooltip="{{#if system.equipada}}En uso{{else}}Sin usar{{/if}}"></button><button type="button" class="bs-texto" data-action="abrir">{{name}}</button><small>Protección {{system.valor}}{{#if system.cobertura}}, cobertura{{/if}}</small>{{#if ../editable}}<button type="button" class="bs-quitar" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul>{{/if}}
-        {{#if editable}}<div class="bs-mini"><button type="button" data-action="compendio" data-pack="armas">Abrir la armería</button><button type="button" data-action="crear" data-tipo="arma">Arma nueva</button><button type="button" data-action="crear" data-tipo="proteccion">Protección nueva</button></div>{{/if}}
+        {{#if protecciones.length}}<ul class="bs-lineas">{{#each protecciones}}<li data-item-id="{{id}}"><button type="button" class="bs-circulo {{#if system.equipada}}lleno{{/if}}" data-action="equipar" aria-pressed="{{system.equipada}}" aria-label="{{localize "blacksad.UI.NameEnUso" name=name}}" data-tooltip="{{#if system.equipada}}{{localize "blacksad.UI.EnUso"}}{{else}}{{localize "blacksad.UI.SinUsar"}}{{/if}}"></button><button type="button" class="bs-texto" data-action="abrir">{{name}}</button><small>{{localize "blacksad.UI.ProteccionValor" valor=system.valor}}{{#if system.cobertura}}{{localize "blacksad.UI.Cobertura"}}{{/if}}</small>{{#if ../editable}}<button type="button" class="bs-quitar" data-action="borrar" aria-label="{{localize "blacksad.UI.EliminarName" name=name}}"><i class="fa-solid fa-xmark"></i></button>{{/if}}</li>{{/each}}</ul>{{/if}}
+        {{#if editable}}<div class="bs-mini"><button type="button" data-action="compendio" data-pack="armas">{{localize "blacksad.UI.AbrirLaArmeria"}}</button><button type="button" data-action="crear" data-tipo="arma">{{localize "blacksad.UI.ArmaNueva"}}</button><button type="button" data-action="crear" data-tipo="proteccion">{{localize "blacksad.UI.ProteccionNueva"}}</button></div>{{/if}}
       </section>
 
       {{#if editable}}
       <section class="bs-bloque">
-        <h2>Acciones</h2>
+        <h2>{{localize "blacksad.UI.Acciones"}}</h2>
         <div class="bs-acciones">
-          <button type="button" data-action="tirar" data-modo="intimidacion">Intimidar</button>
-          <button type="button" data-action="tirar" data-modo="seduccion">Seducir</button>
-          <button type="button" data-action="tirar" data-modo="auxilios">Primeros auxilios</button>
-          <button type="button" data-action="tirar" data-modo="peligro">Fuego, caída o veneno</button>
+          <button type="button" data-action="tirar" data-modo="intimidacion">{{localize "blacksad.UI.Intimidar"}}</button>
+          <button type="button" data-action="tirar" data-modo="seduccion">{{localize "blacksad.UI.Seducir"}}</button>
+          <button type="button" data-action="tirar" data-modo="auxilios">{{localize "blacksad.UI.PrimerosAuxilios"}}</button>
+          <button type="button" data-action="tirar" data-modo="peligro">{{localize "blacksad.UI.FuegoCaidaOVeneno"}}</button>
           {{#if principal}}
-          <button type="button" data-action="tirar" data-modo="tentacion">Resistir una tentación</button>
-          <button type="button" data-action="encrucijada">Encrucijada moral</button>
-          <button type="button" data-action="tirar" data-modo="instinto" {{#if (gt s.conciencia 6)}}data-tooltip="Hace falta Conciencia 6 o menos"{{/if}}>Dejarse llevar por el instinto</button>
-          <button type="button" data-action="tirar" data-modo="redencion" {{#if s.redencionUsada}}disabled data-tooltip="Ya se ha redimido en este volumen"{{/if}}>Escena de redención</button>
+          <button type="button" data-action="tirar" data-modo="tentacion">{{localize "blacksad.UI.ResistirUnaTentacion"}}</button>
+          <button type="button" data-action="encrucijada">{{localize "blacksad.UI.EncrucijadaMoral"}}</button>
+          <button type="button" data-action="tirar" data-modo="instinto" {{#if (gt s.conciencia 6)}}data-tooltip="Hace falta Conciencia 6 o menos"{{/if}}>{{localize "blacksad.UI.DejarseLlevarPorElInstinto"}}</button>
+          <button type="button" data-action="tirar" data-modo="redencion" {{#if s.redencionUsada}}disabled data-tooltip="{{localize "blacksad.UI.YaSeHaRedimidoEnEste"}}"{{/if}}>{{localize "blacksad.UI.EscenaDeRedencion"}}</button>
           {{/if}}
         </div>
-        {{#if influjos.length}}<p class="bs-heridas">{{#each influjos}}<span>Seducción sobre {{nombre}}: +{{exitos}}</span>{{/each}}</p>{{/if}}
+        {{#if influjos.length}}<p class="bs-heridas">{{#each influjos}}<span>{{localize "blacksad.UI.SeduccionSobreNombreExitos" nombre=nombre exitos=exitos}}</span>{{/each}}</p>{{/if}}
       </section>
 
       <section class="bs-bloque">
-        <h2>Impulsos</h2>
-        {{#if s.impulso}}<p class="bs-impulso-activo">Impulso activo: <strong>{{impulsoActivo}}</strong> <button type="button" class="bs-enlace" data-action="quitarImpulso">Terminar</button></p>{{/if}}
-        {{#if s.instintoBloqueado}}<p class="bs-vacio">Su lado racional se ha impuesto en esta escena.</p>{{/if}}
+        <h2>{{localize "blacksad.UI.Impulsos"}}</h2>
+        {{#if s.impulso}}<p class="bs-impulso-activo">{{localize "blacksad.UI.ImpulsoActivo"}} <strong>{{impulsoActivo}}</strong> <button type="button" class="bs-enlace" data-action="quitarImpulso">{{localize "blacksad.UI.Terminar"}}</button></p>{{/if}}
+        {{#if s.instintoBloqueado}}<p class="bs-vacio">{{localize "blacksad.UI.SuLadoRacionalSeHaImpuesto"}}</p>{{/if}}
         <ul class="bs-impulsos">{{#each impulsos}}<li><button type="button" data-action="impulso" data-uuid="{{uuid}}" {{#unless ../puedeInstinto}}disabled{{/unless}}><strong>{{nombre}}</strong><span>{{texto}}</span></button></li>{{/each}}</ul>
       </section>
       {{/if}}
 
       <section class="bs-bloque">
-        <h2>Posesiones</h2>
+        <h2>{{localize "blacksad.UI.Posesiones"}}</h2>
         <ul class="bs-lineas">
-          {{#each posesiones}}<li data-item-id="{{id}}">{{#if ../editable}}<input type="number" class="bs-cantidad" value="{{system.cantidad}}" min="0" data-campo="system.cantidad" aria-label="Cantidad"><input type="text" value="{{name}}" data-campo="name" aria-label="Posesión"><button type="button" data-action="abrir" aria-label="Abrir {{name}}"><i class="fa-solid fa-pencil"></i></button><button type="button" class="bs-quitar" data-action="borrar" aria-label="Eliminar {{name}}"><i class="fa-solid fa-xmark"></i></button>{{else}}<span class="bs-texto">{{name}}</span>{{/if}}</li>
-          {{else}}<li class="bs-vacio">Bolsillos vacíos.</li>{{/each}}
+          {{#each posesiones}}<li data-item-id="{{id}}">{{#if ../editable}}<input type="number" class="bs-cantidad" value="{{system.cantidad}}" min="0" data-campo="system.cantidad" aria-label="{{localize "blacksad.UI.Cantidad"}}"><input type="text" value="{{name}}" data-campo="name" aria-label="{{localize "blacksad.UI.Posesion"}}"><button type="button" data-action="abrir" aria-label="{{localize "blacksad.UI.AbrirName" name=name}}"><i class="fa-solid fa-pencil"></i></button><button type="button" class="bs-quitar" data-action="borrar" aria-label="{{localize "blacksad.UI.EliminarName" name=name}}"><i class="fa-solid fa-xmark"></i></button>{{else}}<span class="bs-texto">{{name}}</span>{{/if}}</li>
+          {{else}}<li class="bs-vacio">{{localize "blacksad.UI.BolsillosVacios"}}</li>{{/each}}
         </ul>
-        {{#if editable}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="posesion"><i class="fa-solid fa-plus"></i> Posesión</button>{{/if}}
+        {{#if editable}}<button type="button" class="bs-anadir" data-action="crear" data-tipo="posesion"><i class="fa-solid fa-plus"></i> {{localize "blacksad.UI.Posesion"}}</button>{{/if}}
       </section>
 
       <section class="bs-bloque bs-historia">
-        <h2>Historia</h2>
+        <h2>{{localize "blacksad.UI.Historia"}}</h2>
         {{#if editable}}<prose-mirror name="system.historia" value="{{fuente.historia}}" data-document-uuid="{{actor.uuid}}" toggled>{{{historiaHTML}}}</prose-mirror>{{else}}{{{historiaHTML}}}{{/if}}
       </section>
     </div>

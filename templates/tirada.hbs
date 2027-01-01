@@ -1,12 +1,12 @@
 <article class="bs-tarjeta bs-{{t.modo}} {{#if t.cerrada}}cerrada{{/if}}">
   <header><img src="{{t.actor.img}}" alt=""><div><strong>{{t.actor.nombre}}</strong><h3>{{t.titulo}}</h3></div></header>
-  <p class="bs-ficha">{{t.nombreCaracteristica}} {{t.puntuacion}}{{#if t.rasgo}}, {{t.rasgo.nombre}} +{{t.rasgo.valor}}{{/if}}{{#if t.arma}}. {{t.arma.nombre}} ({{t.arma.dano}} por éxito){{/if}}{{#if t.peligro}}. {{t.peligro.nombre}}{{/if}}{{#if t.objetivo}}{{#unless (eq t.modo "respuesta")}}. Contra {{t.objetivo.nombre}}{{/unless}}{{/if}}</p>
+  <p class="bs-ficha">{{t.nombreCaracteristica}} {{t.puntuacion}}{{#if t.rasgo}}, {{t.rasgo.nombre}} +{{t.rasgo.valor}}{{/if}}{{#if t.arma}}{{localize "blacksad.UI.NombreDanoPorExito" nombre=t.arma.nombre dano=t.arma.dano}}{{/if}}{{#if t.peligro}}. {{t.peligro.nombre}}{{/if}}{{#if t.objetivo}}{{#unless (eq t.modo "respuesta")}}{{localize "blacksad.UI.ContraNombre" nombre=t.objetivo.nombre}}{{/unless}}{{/if}}</p>
 
   <div class="bs-dados">
     {{#each dados}}<span class="bs-dado-caja {{estado}} {{#if repetido}}repetido{{/if}}">
       <button type="button" class="bs-dado {{tipo}} v{{cara}}" {{#if repetible}}data-bs="elegir" data-i="{{i}}" aria-pressed="false"{{else}}disabled{{/if}} aria-label="{{leyenda}}" data-tooltip="{{leyenda}}"></button>
-      {{#if sube}}<button type="button" class="bs-subir" data-bs="mover" data-i="{{i}}" data-para="dueno" aria-label="Mover un punto en este dado"><i class="fa-solid fa-caret-{{flecha}}"></i></button>{{/if}}
-      {{#if movido}}<small>de {{desde}}</small>{{/if}}
+      {{#if sube}}<button type="button" class="bs-subir" data-bs="mover" data-i="{{i}}" data-para="dueno" aria-label="{{localize "blacksad.UI.MoverUnPuntoEnEsteDado"}}"><i class="fa-solid fa-caret-{{flecha}}"></i></button>{{/if}}
+      {{#if movido}}<small>{{localize "blacksad.UI.DeDesde" desde=desde}}</small>{{/if}}
     </span>{{/each}}
   </div>
   {{#if t.fallos.length}}<p class="bs-suma">{{#each t.fallos}}<span>−{{n}} {{label}}</span>{{/each}}</p>{{/if}}
@@ -14,31 +14,31 @@
   {{#if t.registro.length}}<ul class="bs-registro">{{#each t.registro}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
 
   <div class="bs-resultado r-{{clave}}">
-    {{#if resultado}}<strong>{{resultado}}</strong>{{/if}}{{#if t.resolucion.gana}}<span>Gana {{t.resolucion.gana.nombre}}</span>{{/if}}
-    <span>{{marcador}}{{#if esperando}}, a la espera de respuesta{{/if}}</span>
+    {{#if resultado}}<strong>{{resultado}}</strong>{{/if}}{{#if t.resolucion.gana}}<span>{{localize "blacksad.UI.GanaNombre" nombre=t.resolucion.gana.nombre}}</span>{{/if}}
+    <span>{{marcador}}{{#if esperando}}{{localize "blacksad.UI.ALaEsperaDeRespuesta"}}{{/if}}</span>
   </div>
   {{#if t.efectos.length}}<ul class="bs-efectos">{{#each t.efectos}}<li>{{this}}</li>{{/each}}</ul>{{/if}}
 
   {{#if abierta}}
   <div class="bs-botones" data-para="dueno">
-    {{#if quedan}}<button type="button" data-bs="mejor" data-tooltip="Reparte los puntos del rasgo de la mejor forma">Aplicar rasgo (quedan {{quedan}})</button>{{/if}}
-    {{#if movidos}}<button type="button" data-bs="deshacer">Quitar rasgo</button>{{/if}}
-    {{#if otroSentido}}<button type="button" data-bs="sentido">Mover hacia {{otroSentido}}</button>{{/if}}
-    {{#if t.repeticiones}}<button type="button" data-bs="apoyo">Repetir por apoyo ({{t.repeticiones}})</button>{{/if}}
-    <button type="button" data-bs="activar" data-tooltip="Repite los dados elegidos y cuenta dobles los 6">Activar aspecto{{#if t.actor.principal}} (−1){{/if}}</button>
-    <button type="button" class="bs-principal" data-bs="cerrar">Dar por buena</button>
+    {{#if quedan}}<button type="button" data-bs="mejor" data-tooltip="{{localize "blacksad.UI.ReparteLosPuntosDelRasgoDe"}}">{{localize "blacksad.UI.AplicarRasgoQuedanQuedan" quedan=quedan}}</button>{{/if}}
+    {{#if movidos}}<button type="button" data-bs="deshacer">{{localize "blacksad.UI.QuitarRasgo"}}</button>{{/if}}
+    {{#if otroSentido}}<button type="button" data-bs="sentido">{{localize "blacksad.UI.MoverHaciaOtrosentido" otroSentido=otroSentido}}</button>{{/if}}
+    {{#if t.repeticiones}}<button type="button" data-bs="apoyo">{{localize "blacksad.UI.RepetirPorApoyoRepeticiones" repeticiones=t.repeticiones}}</button>{{/if}}
+    <button type="button" data-bs="activar" data-tooltip="{{localize "blacksad.UI.RepiteLosDadosElegidosYCuenta"}}">{{localize "blacksad.UI.ActivarAspecto"}}{{#if t.actor.principal}} (−1){{/if}}</button>
+    <button type="button" class="bs-principal" data-bs="cerrar">{{localize "blacksad.UI.DarPorBuena"}}</button>
   </div>
-  <div class="bs-botones" data-para="rival"><button type="button" data-bs="contra" data-tooltip="Obliga a repetir los dados elegidos, y los 1 de acción pasan a ser fallos">Activar en contra</button></div>
+  <div class="bs-botones" data-para="rival"><button type="button" data-bs="contra" data-tooltip="{{localize "blacksad.UI.ObligaARepetirLosDadosElegidos"}}">{{localize "blacksad.UI.ActivarEnContra"}}</button></div>
   {{else}}
   <div class="bs-botones">
-    {{#if esperando}}<button type="button" class="bs-principal" data-bs="oponerse" data-para="oponente">Oponerse</button>
-    {{#if (eq t.modo "seduccion")}}<button type="button" data-bs="resistir" data-para="objetivo">Resistir (1 Superación)</button>{{/if}}{{/if}}
-    {{#if t.dano}}<button type="button" class="bs-peligro-boton" data-bs="danar" data-dano="{{t.dano}}" data-para="{{paraDano}}">Aplicar {{t.dano}} de daño</button>{{/if}}
-    {{#if rasguno}}<button type="button" data-bs="danar" data-dano="{{rasguno}}" data-para="gm">Rasguño: {{rasguno}} de daño</button>{{/if}}
-    {{#if aspecto}}<button type="button" data-bs="aspecto" data-uuid="{{aspecto.uuid}}" data-signo="{{aspecto.signo}}" data-duracion="{{aspecto.duracion}}" data-para="dueno">Anotar aspecto {{aspecto.texto}}</button>{{/if}}
+    {{#if esperando}}<button type="button" class="bs-principal" data-bs="oponerse" data-para="oponente">{{localize "blacksad.UI.Oponerse"}}</button>
+    {{#if (eq t.modo "seduccion")}}<button type="button" data-bs="resistir" data-para="objetivo">{{localize "blacksad.UI.Resistir1Superacion"}}</button>{{/if}}{{/if}}
+    {{#if t.dano}}<button type="button" class="bs-peligro-boton" data-bs="danar" data-dano="{{t.dano}}" data-para="{{paraDano}}">{{localize "blacksad.UI.AplicarDanoDeDano" dano=t.dano}}</button>{{/if}}
+    {{#if rasguno}}<button type="button" data-bs="danar" data-dano="{{rasguno}}" data-para="gm">{{localize "blacksad.UI.RasgunoRasgunoDeDano" rasguno=rasguno}}</button>{{/if}}
+    {{#if aspecto}}<button type="button" data-bs="aspecto" data-uuid="{{aspecto.uuid}}" data-signo="{{aspecto.signo}}" data-duracion="{{aspecto.duracion}}" data-para="dueno">{{localize "blacksad.UI.AnotarAspectoTexto" texto=aspecto.texto}}</button>{{/if}}
     {{#if (eq t.modo "respuesta")}}{{#if t.resolucion.ganador}}
-    <button type="button" data-bs="aspecto" data-uuid="{{t.resolucion.gana.uuid}}" data-signo="{{t.resolucion.ganador}}" data-duracion="{{t.resolucion.duracion}}">{{t.resolucion.gana.nombre}}: aspecto {{t.resolucion.ganador}}</button>
-    <button type="button" data-bs="aspecto" data-uuid="{{t.resolucion.pierde.uuid}}" data-signo="{{t.resolucion.perdedor}}" data-duracion="{{t.resolucion.duracion}}">{{t.resolucion.pierde.nombre}}: aspecto {{t.resolucion.perdedor}}</button>
+    <button type="button" data-bs="aspecto" data-uuid="{{t.resolucion.gana.uuid}}" data-signo="{{t.resolucion.ganador}}" data-duracion="{{t.resolucion.duracion}}">{{localize "blacksad.UI.NombreAspectoGanador" nombre=t.resolucion.gana.nombre ganador=t.resolucion.ganador}}</button>
+    <button type="button" data-bs="aspecto" data-uuid="{{t.resolucion.pierde.uuid}}" data-signo="{{t.resolucion.perdedor}}" data-duracion="{{t.resolucion.duracion}}">{{localize "blacksad.UI.NombreAspectoPerdedor" nombre=t.resolucion.pierde.nombre perdedor=t.resolucion.perdedor}}</button>
     {{/if}}{{/if}}
   </div>
   {{/if}}

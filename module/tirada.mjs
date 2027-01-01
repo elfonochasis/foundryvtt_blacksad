@@ -3,6 +3,7 @@ import * as R from "./reglas.mjs";
 import { aplicarModo, modoActual, normalizarModo, opcionesDeModo, visibilidadDados } from "./modos.mjs";
 import { nota, pintar, repintarDano } from "./tarjetas.mjs";
 import { leerEscena } from "./director.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 const { DialogV2 } = foundry.applications.api;
 const CLASES = ["blacksad", "bs-dialogo"];
@@ -10,7 +11,7 @@ const esGMActivo = () => game.user === game.users.activeGM;
 /** Lo que afecta a un personaje ajeno lo aplica el director: sin él conectado, mejor avisar. */
 const hayDirector = () => {
   if (game.users.activeGM) return true;
-  ui.notifications.warn("Hace falta que el director de juego esté conectado.");
+  ui.notifications.warn(tr("blacksad.UI.HaceFaltaQueElDirectorDe"));
   return false;
 };
 
@@ -41,7 +42,7 @@ function medirAlcance(actor, objetivo) {
   // Dos fichas en casillas contiguas se tocan, mida lo que mida la casilla.
   if (m <= canvas.grid.distance * 1.5) return "inmediato";
   const alcance = R.alcanceDeDistancia(m);
-  if (!alcance) ui.notifications.warn("El blanco está a más de 200 m, fuera del alcance de cualquier arma del manual.");
+  if (!alcance) ui.notifications.warn(tr("blacksad.UI.ElBlancoEstaAMasDe"));
   return alcance ?? "largo";
 }
 
@@ -62,15 +63,15 @@ function medirAlcance(actor, objetivo) {
  */
 export async function abrirTirada(actor, { modo = "desafio", caracteristica, rasgo = "", arma = null, contra = null, rapido = false, persecucion = null } = {}) {
   const s = actor.system;
-  if (s.incapacitado && modo !== "redencion") return ui.notifications.warn(`${actor.name} está ${s.incapacitado} y no puede actuar.`);
-  if (modo === "instinto" && s.conciencia > 6 && !game.user.isGM) return ui.notifications.warn("Con Conciencia 7 o más no puede escuchar a su instinto, salvo que el director de juego decida lo contrario.");
-  if (modo === "redencion" && s.redencionUsada) return ui.notifications.warn("Solo puede redimirse una vez por volumen.");
-  if (modo === "recuperacion" && !BS.recuperacion[s.salud]) return ui.notifications.info(s.salud ? "Solo los primeros auxilios sacan a alguien del estado moribundo." : `${actor.name} está sano.`);
+  if (s.incapacitado && modo !== "redencion") return ui.notifications.warn(tr("blacksad.UI.NameEstaIncapacitadoYNoPuede", { name: actor.name, incapacitado: s.incapacitado }));
+  if (modo === "instinto" && s.conciencia > 6 && !game.user.isGM) return ui.notifications.warn(tr("blacksad.UI.ConConciencia7OMasNo"));
+  if (modo === "redencion" && s.redencionUsada) return ui.notifications.warn(tr("blacksad.UI.SoloPuedeRedimirseUnaVezPor"));
+  if (modo === "recuperacion" && !BS.recuperacion[s.salud]) return ui.notifications.info(s.salud ? tr("blacksad.UI.SoloLosPrimerosAuxiliosSacanA") : tr("blacksad.UI.NameEstaSano", { name: actor.name }));
 
   const def = MODOS[modo];
   const ficha = Array.from(game.user.targets)[0] ?? null;
   const objetivo = contra ? actorDe(tiradaDe(contra).actor.uuid) : ficha?.actor ?? null;
-  if (modo === "auxilios" && !objetivo?.system.heridas?.some(h => !h.atendida)) return ui.notifications.warn("Marca como objetivo (tecla T) a alguien con una herida sin atender.");
+  if (modo === "auxilios" && !objetivo?.system.heridas?.some(h => !h.atendida)) return ui.notifications.warn(tr("blacksad.UI.MarcaComoObjetivoTeclaTA"));
 
   const car = def.fija ?? caracteristica ?? (contra ? tiradaDe(contra).caracteristica : "intelecto");
   const medido = modo === "ataque" ? medirAlcance(actor, ficha) : null;
@@ -80,7 +81,7 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
   const impulso = { intimidacion: "amenazador", seduccion: "embelesar" }[modo] === s.impulso && s.impulso;
   if (impulso && objetivo && !objetivo.esPrincipal) {
     await actor.update({ "system.impulso": "" });
-    return nota(actor, def.titulo, `<p>${actor.name} se deja llevar por su instinto y se impone a ${objetivo.name} sin tirar los dados.</p>`, { pag: 37 });
+    return nota(actor, def.titulo, `<p>${tr("blacksad.UI.NameSeDejaLlevarPorSu", { name: actor.name, name2: objetivo.name })}</p>`, { pag: 37 });
   }
 
   const recuperacion = modo === "recuperacion" ? BS.recuperacion[s.salud] : null;
@@ -123,8 +124,8 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
   if (rapido) {
     v = { rasgo, caracteristica: car, dificultad: datos.dificultad, tension: 0, extra: datos.fallosHeridas, autos: 0, equipo: 0, visibilidad: modoActual() };
   } else {
-    const botones = [{ action: "tirar", label: modo === "ataque" ? "Atacar" : "Tirar los dados", icon: "fa-solid fa-dice", default: true, callback: (ev, boton) => leerFormulario(boton.form) }];
-    if (datos.puedeSuperar) botones.push({ action: "superar", label: "Superarla (1 Superación)", icon: "fa-solid fa-hand", callback: () => ({ superar: true }) });
+    const botones = [{ action: "tirar", label: modo === "ataque" ? tr("blacksad.UI.Atacar") : tr("blacksad.UI.TirarLosDados"), icon: "fa-solid fa-dice", default: true, callback: (ev, boton) => leerFormulario(boton.form) }];
+    if (datos.puedeSuperar) botones.push({ action: "superar", label: tr("blacksad.UI.Superarla1Superacion"), icon: "fa-solid fa-hand", callback: () => ({ superar: true }) });
     v = await DialogV2.wait({
       window: { title: `${contra ? "Oponerse" : def.titulo}: ${actor.name}` },
       classes: CLASES, position: { width: 460 },
@@ -134,7 +135,7 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
   }
   if (!v || typeof v !== "object") return null;
   if (v.superar) {
-    if (await actor.gastarSuperacion()) await nota(actor, "Tentación superada", `<p>${actor.name} gasta 1 punto de Superación y no cae en la tentación.</p>`, { pag: 34 });
+    if (await actor.gastarSuperacion()) await nota(actor, tr("blacksad.UI.TentacionSuperada"), `<p>${tr("blacksad.UI.NameGasta1PuntoDeSuperacion2", { name: actor.name })}</p>`, { pag: 34 });
     return null;
   }
 
@@ -143,7 +144,7 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
 
 function listaDificultades(modo) {
   const pistas = { tentacion: BS.tentaciones, instinto: BS.instinto, seduccion: BS.seduccion }[modo]
-    ?? (modo === "peligro" ? BS.peligrosidad.map(p => p && `Peligrosidad ${p.toLowerCase()}`) : BS.dificultades);
+    ?? (modo === "peligro" ? BS.peligrosidad.map(p => p && tr("blacksad.UI.PeligrosidadP", { p: p.toLowerCase() })) : BS.dificultades);
   return pistas.map((label, i) => ({ i, label })).filter(d => d.label);
 }
 
@@ -173,8 +174,8 @@ function activarDialogo(raiz, actor, datos) {
     const grupos = Object.entries(r).map(([tipo, n]) => `<span class="bs-dado ${tipo}" aria-hidden="true"></span>`.repeat(n)).join("");
     const fallos = totalFallos(datos.modo, v, datos).reduce((a, x) => a + x.n, 0);
     const pocos = datos.modo === "ataque" && v.alcance && Object.keys(BS.alcances).indexOf(v.alcance) > Object.keys(BS.alcances).indexOf(datos.arma?.system.alcance ?? "inmediato");
-    ver.innerHTML = `<span class="bs-reserva-dados" role="img" aria-label="${r.accion} de acción, ${r.tension} de tensión y ${r.complementario} complementarios">${grupos}</span>
-      <span class="bs-reserva-fallos">${pocos ? "Fuera del alcance de esta arma" : fallos ? `${fallos} ${fallos === 1 ? "fallo" : "fallos"} en contra` : "Sin fallos en contra"}</span>`;
+    ver.innerHTML = `<span class="bs-reserva-dados" role="img" aria-label="${tr("blacksad.UI.AccionDeAccionTensionDeTension", { accion: r.accion, tension: r.tension, complementario: r.complementario })}">${grupos}</span>
+      <span class="bs-reserva-fallos">${pocos ? tr("blacksad.UI.FueraDelAlcanceDeEstaArma") : fallos ? tr("blacksad.UI.FallosPEnContra", { fallos, p: fallos === 1 ? tr("blacksad.UI.Fallo") : tr("blacksad.UI.Fallos") }) : tr("blacksad.UI.SinFallosEnContra")}</span>`;
     raiz.querySelector("[data-action='tirar']")?.toggleAttribute("disabled", pocos);
   };
   form.addEventListener("input", pintarReserva);
@@ -187,14 +188,14 @@ function totalFallos(modo, v, datos = {}) {
   const l = [];
   if (modo === "ataque") {
     const libre = v.indefenso === "on";
-    l.push({ label: libre ? "Defensa (no se defiende)" : "Defensa", n: libre ? 0 : Number(v.defensa) || 0 });
-    if (!libre && BS.alcances[v.alcance]?.defensa) l.push({ label: `Alcance ${BS.alcances[v.alcance].label.toLowerCase()}`, n: BS.alcances[v.alcance].defensa });
+    l.push({ label: libre ? tr("blacksad.UI.DefensaNoSeDefiende") : tr("blacksad.UI.Defensa"), n: libre ? 0 : Number(v.defensa) || 0 });
+    if (!libre && BS.alcances[v.alcance]?.defensa) l.push({ label: tr("blacksad.UI.AlcanceP", { p: BS.alcances[v.alcance].label.toLowerCase() }), n: BS.alcances[v.alcance].defensa });
   } else if (modo === "intimidacion") {
-    l.push({ label: "Dificultad", n: R.dificultadIntimidar(v.intimidar.map(k => BS.intimidar.find(m => m.clave === k).mod)) });
-  } else if (v.dificultad) l.push({ label: "Dificultad", n: v.dificultad });
-  if (v.sinAtractivo === "on") l.push({ label: "No lo encuentra atractivo", n: 2 });
-  if (v.extra) l.push({ label: datos.fallosHeridas === v.extra ? "Heridas" : "Otros fallos", n: v.extra });
-  if (v.amedrentado === "on") l.push({ label: datos.amedrentado?.nombre ?? "Intimidado", n: datos.amedrentado?.n ?? 0 });
+    l.push({ label: tr("blacksad.UI.Dificultad"), n: R.dificultadIntimidar(v.intimidar.map(k => BS.intimidar.find(m => m.clave === k).mod)) });
+  } else if (v.dificultad) l.push({ label: tr("blacksad.UI.Dificultad"), n: v.dificultad });
+  if (v.sinAtractivo === "on") l.push({ label: tr("blacksad.UI.NoLoEncuentraAtractivo"), n: 2 });
+  if (v.extra) l.push({ label: datos.fallosHeridas === v.extra ? tr("blacksad.UI.Heridas") : tr("blacksad.UI.OtrosFallos"), n: v.extra });
+  if (v.amedrentado === "on") l.push({ label: datos.amedrentado?.nombre ?? tr("blacksad.UI.Intimidado"), n: datos.amedrentado?.n ?? 0 });
   return l.filter(x => x.n);
 }
 
@@ -226,16 +227,16 @@ async function lanzar(actor, { modo, v, arma, objetivo, ficha, contra, amedrenta
   const item = actor.items.get(v.rasgo);
   const equipo = v.equipo;
   const autos = [];
-  if (influjo?.exitos) autos.push({ label: "Seducciones previas", n: influjo.exitos });
+  if (influjo?.exitos) autos.push({ label: tr("blacksad.UI.SeduccionesPrevias2"), n: influjo.exitos });
   if (impulso) autos.push({ label: BS_IMPULSO[impulso], n: 2 });
-  if (v.autos) autos.push({ label: "Éxitos automáticos", n: v.autos });
+  if (v.autos) autos.push({ label: tr("blacksad.UI.ExitosAutomaticos2"), n: v.autos });
 
   const t = {
     modo, titulo: v.asunto?.trim() || MODOS[modo].titulo, tipoTitulo: MODOS[modo].titulo,
     actor: { uuid: actor.uuid, nombre: actor.name, img: actor.img, principal: actor.esPrincipal },
     objetivo: objetivo ? { uuid: ficha?.document.uuid ?? objetivo.uuid, nombre: ficha?.name ?? objetivo.name } : null,
     caracteristica, nombreCaracteristica: nombreCaracteristica(caracteristica), puntuacion: puntuacionDe(actor, caracteristica),
-    rasgo: item || equipo ? { nombre: item ? item.name : "Trabajando en equipo", valor: (item?.system.valor ?? 0) + equipo, equipo } : null,
+    rasgo: item || equipo ? { nombre: item ? item.name : tr("blacksad.UI.TrabajandoEnEquipo"), valor: (item?.system.valor ?? 0) + equipo, equipo } : null,
     dados, fallos: totalFallos(modo, v, { fallosHeridas: actor.system.fallosHeridas, amedrentado: amedrentado ? { nombre: amedrentado.name, n: amedrentado.system.dificultad } : null }), autos,
     seisDoble: false, unoFalla: false,
     // En Instinto conviene fallar: los puntos de rasgo bajan los dados (22, 36).
@@ -243,7 +244,7 @@ async function lanzar(actor, { modo, v, arma, objetivo, ficha, contra, amedrenta
     repeticiones: 0, apoyo: v.apoyo === "on", prolongada: v.prolongada === "on",
     contra: contra?.id ?? null, persecucion,
     herida: herida?.id ?? null, recuperacion: modo === "recuperacion" ? BS.recuperacion[actor.system.salud].tiempo : null,
-    arma: modo === "ataque" ? { nombre: arma?.name ?? "Sin armas", dano: danoArma + (actor.system.impulso === "furia" && (!arma || arma.system.base === "fortaleza") ? 3 : 0), furia: actor.system.impulso === "furia" } : null,
+    arma: modo === "ataque" ? { nombre: arma?.name ?? tr("blacksad.UI.SinArmas"), dano: danoArma + (actor.system.impulso === "furia" && (!arma || arma.system.base === "fortaleza") ? 3 : 0), furia: actor.system.impulso === "furia" } : null,
     peligro: peligro ? { nombre: `${BS.peligros[peligro[0]].label}: ${BS.peligros[peligro[0]].grados[peligro[1]].toLowerCase()}`, dano: BS.danoPeligro[peligro[1]] } : null,
     registro: [], efectos: [], cerrada: false
   };
@@ -266,8 +267,8 @@ const BS_IMPULSO = { amenazador: "Impulso: Amenazador", embelesar: "Impulso: Emb
 /** Encrucijada resuelta sin tirada: solo ruedan los dados de tensión (31). */
 export async function abrirEncrucijada(actor) {
   const n = await DialogV2.wait({
-    window: { title: `Encrucijada moral: ${actor.name}` }, classes: CLASES, position: { width: 420 }, rejectClose: false,
-    content: `<p>Para cuando ${actor.name} hace lo incorrecto y no hace falta una prueba. Si sale un 1 o un 6, pierde un punto de Conciencia. ¿Cómo de grave es?</p>`,
+    window: { title: tr("blacksad.UI.EncrucijadaMoralName", { name: actor.name }) }, classes: CLASES, position: { width: 420 }, rejectClose: false,
+    content: `<p>${tr("blacksad.UI.ParaCuandoNameHaceLoIncorrecto", { name: actor.name })}</p>`,
     buttons: [1, 2, 3].map(i => ({ action: `g${i}`, label: `${BS.encrucijadas[i]} (${i})`, default: i === 1, callback: () => i }))
   });
   if (![1, 2, 3].includes(n)) return;
@@ -275,8 +276,8 @@ export async function abrirEncrucijada(actor) {
   const cae = R.tensionPasaFactura(dados);
   if (cae) await actor.perderConciencia();
   const cuerpo = `<div class="bs-dados">${dados.map(d => `<span class="bs-dado tension v${d.valor}" role="img" aria-label="${d.valor}"></span>`).join("")}</div>
-    <p>${!cae ? "Su conciencia no se resiente." : actor.esPrincipal ? "Pierde 1 punto de Conciencia y, con él, 1 de Superación." : "Ha cruzado la línea."}</p>`;
-  return nota(actor, `Encrucijada moral ${BS.encrucijadas[n].toLowerCase()}`, cuerpo, { pag: 31, rolls: [roll], sound: CONFIG.sounds.dice });
+    <p>${!cae ? tr("blacksad.UI.SuConcienciaNoSeResiente") : actor.esPrincipal ? tr("blacksad.UI.Pierde1PuntoDeConcienciaY") : tr("blacksad.UI.HaCruzadoLaLinea")}</p>`;
+  return nota(actor, tr("blacksad.UI.EncrucijadaMoralP", { p: BS.encrucijadas[n].toLowerCase() }), cuerpo, { pag: 31, rolls: [roll], sound: CONFIG.sounds.dice });
 }
 
 /* ============================================ */
@@ -293,11 +294,11 @@ export async function pintarTirada(t) {
   const b = r.balance;
   return pintar("tirada", {
     t, balance: b, abierta: !t.cerrada,
-    marcador: b > 0 ? `${b} ${b === 1 ? "éxito" : "éxitos"}` : b < 0 ? `${-b} ${b === -1 ? "fallo" : "fallos"}` : "Ni éxitos ni fallos",
+    marcador: b > 0 ? `${b} ${b === 1 ? tr("blacksad.UI.Exito2") : tr("blacksad.UI.Exitos")}` : b < 0 ? `${-b} ${b === -1 ? "fallo" : "fallos"}` : tr("blacksad.UI.NiExitosNiFallos"),
     dados: r.dados.map((d, i) => ({
       ...d, i, etiqueta: ETIQUETA[d.tipo], movido: !!d.mov, desde: d.valor,
       estado: d.fallo ? "falla" : d.exitos ? (d.cancelado ? "anulado" : "exito") : "nada",
-      leyenda: `${ETIQUETA[d.tipo]}, ${d.cara}${d.fallo ? ", fallo" : d.exitos ? `, ${d.exitos === 2 ? "éxito doble" : "éxito"}${d.cancelado ? " anulado" : ""}` : ""}${d.repetido ? ", repetido" : ""}`,
+      leyenda: `${ETIQUETA[d.tipo]}, ${d.cara}${d.fallo ? ", fallo" : d.exitos ? `, ${d.exitos === 2 ? tr("blacksad.UI.ExitoDoble") : tr("blacksad.UI.Exito2")}${d.cancelado ? " anulado" : ""}` : ""}${d.repetido ? ", repetido" : ""}`,
       repetible: !t.cerrada && R.puedeRepetir(d),
       sube: !t.cerrada && quedan > 0 && R.puedeMover(t.dados[i], t.sentido),
       flecha: t.sentido > 0 ? "up" : "down"
@@ -363,7 +364,7 @@ export function prepararMensaje(mensaje, html) {
     boton.disabled = true;
     const elegidos = Array.from(html.querySelectorAll("[data-bs='elegir'][aria-pressed='true']")).map(b => Number(b.dataset.i));
     try { await ACCIONES[boton.dataset.bs]?.(mensaje, boton.dataset, elegidos); }
-    catch (err) { console.error("Blacksad |", err); ui.notifications.error("Algo ha fallado. Puedes informar del error desde los ajustes del sistema."); }
+    catch (err) { console.error("Blacksad |", err); ui.notifications.error(tr("blacksad.UI.AlgoHaFalladoPuedesInformarDel")); }
     finally { boton.disabled = false; }
   });
 }
@@ -375,18 +376,18 @@ const ACCIONES = {
   async activar(mensaje, ds, elegidos) {
     const t = copia(tiradaDe(mensaje));
     const actor = actorDe(t.actor.uuid);
-    const a = await elegirAspecto(actor, { titulo: "Activar un aspecto", objetivo: actorDe(t.objetivo?.uuid), elegidos: elegidos.length, conSentido: t.modo === "instinto" });
+    const a = await elegirAspecto(actor, { titulo: tr("blacksad.UI.ActivarUnAspecto"), objetivo: actorDe(t.objetivo?.uuid), elegidos: elegidos.length, conSentido: t.modo === "instinto" });
     if (!a || !(await actor.gastarSuperacion())) return;
     sinMover(t);
     const n = await repetir(t, elegidos);
     if (a.sentido === "negativo") t.unoFalla = true;
     else t.seisDoble = true;
-    t.registro.push(`Activa «${a.nombre}»${n ? ` y repite ${n} ${n === 1 ? "dado" : "dados"}` : ""}${actor.esPrincipal ? " (−1 Superación)" : ""}`);
+    t.registro.push(tr("blacksad.UI.ActivaNombrePP2", { nombre: a.nombre, p: n ? tr("blacksad.UI.YRepiteNP", { n, p: n === 1 ? tr("blacksad.UI.Dado") : tr("blacksad.UI.Dados") }) : "", p2: actor.esPrincipal ? tr("blacksad.UI.N1Superacion") : "" }));
     await guardar(mensaje, t);
     await actor.consumirAspecto(a.id);
     // Si perjudica a un personaje principal, este gana Superación (35, 39). Lo aplica el director.
     const rival = actorDe(t.objetivo?.uuid);
-    if (rival?.esPrincipal && rival !== actor) await nota(actor, "Aspecto activado", `<p>«${a.nombre}» perjudica a <strong>${rival.name}</strong>, que gana 1 punto de Superación.</p>`, { pag: 39, flags: { compensa: { uuid: rival.uuid, mensaje: mensaje.id } } });
+    if (rival?.esPrincipal && rival !== actor) await nota(actor, tr("blacksad.UI.AspectoActivado"), `<p>${tr("blacksad.UI.NombrePerjudicaA", { nombre: a.nombre })} <strong>${rival.name}</strong>${tr("blacksad.UI.QueGana1PuntoDeSuperacion")}</p>`, { pag: 39, flags: { compensa: { uuid: rival.uuid, mensaje: mensaje.id } } });
   },
 
   /** Activar un aspecto contra la tirada de otro. Se pide con un mensaje: su autor lo verifica el servidor. */
@@ -395,43 +396,43 @@ const ACCIONES = {
     const t = tiradaDe(mensaje);
     const victima = actorDe(t.actor.uuid);
     const mio = game.user.isGM ? null : miPersonaje();
-    if (!elegidos.length) return ui.notifications.warn("Elige primero los dados que debe repetir.");
-    const a = await elegirAspecto(victima, { titulo: `Activar en contra de ${victima.name}`, extra: mio, elegidos: elegidos.length });
+    if (!elegidos.length) return ui.notifications.warn(tr("blacksad.UI.EligePrimeroLosDadosQueDebe"));
+    const a = await elegirAspecto(victima, { titulo: tr("blacksad.UI.ActivarEnContraDeName", { name: victima.name }), extra: mio, elegidos: elegidos.length });
     if (!a) return;
-    if (mio && mio.system.superacion < 1) return ui.notifications.warn(`${mio.name} no tiene puntos de Superación.`);
+    if (mio && mio.system.superacion < 1) return ui.notifications.warn(tr("blacksad.UI.NameNoTienePuntosDeSuperacion", { name: mio.name }));
     const peticion = { mensaje: mensaje.id, por: mio?.uuid ?? null, aspecto: a.nombre, aspectoId: a.id ?? null, duenoAspecto: a.uuid ?? null, dados: elegidos };
     // Su propia complicación puede rechazarse pagando (39-40).
-    if (a.tipo === "Complicación" && victima.esPrincipal && !a.esExtra) {
-      return nota(mio ?? victima, "La complicación asoma", `<p>«${a.nombre}» se activa contra <strong>${victima.name}</strong>. Puede encajarla y ganar 1 punto de Superación, o gastar uno para sobreponerse.</p>`, {
+    if (a.tipo === tr("blacksad.UI.Complicacion") && victima.esPrincipal && !a.esExtra) {
+      return nota(mio ?? victima, tr("blacksad.UI.LaComplicacionAsoma"), `<p>${tr("blacksad.UI.NombreSeActivaContra", { nombre: a.nombre })} <strong>${victima.name}</strong>${tr("blacksad.UI.PuedeEncajarlaYGanar1Punto")}</p>`, {
         pag: 39, flags: { pregunta: { uuid: victima.uuid, peticion } },
-        botones: [{ bs: "encajar", texto: "Encajarla (+1)", para: "objetivo" }, { bs: "sobreponerse", texto: "Sobreponerse (−1)", para: "objetivo" }]
+        botones: [{ bs: "encajar", texto: tr("blacksad.UI.Encajarla1"), para: "objetivo" }, { bs: "sobreponerse", texto: tr("blacksad.UI.Sobreponerse1"), para: "objetivo" }]
       });
     }
-    return nota(mio, "En contra", `<p>${mio ? `<strong>${mio.name}</strong> activa` : "Se activa"} «${a.nombre}» contra <strong>${victima.name}</strong>.</p>`, { flags: { peticion } });
+    return nota(mio, tr("blacksad.UI.EnContra"), `<p>${tr("blacksad.UI.PNombreContra", { p: mio ? `<strong>${mio.name}</strong> activa` : tr("blacksad.UI.SeActiva"), nombre: a.nombre })} <strong>${victima.name}</strong>.</p>`, { flags: { peticion } });
   },
 
   async encajar(mensaje) {
     if (!hayDirector()) return;
     const { peticion } = mensaje.getFlag(ID, "pregunta");
     if (yaRespondida(mensaje)) return;
-    return nota(actorDe(mensaje.getFlag(ID, "pregunta").uuid), "Encaja el golpe", `<p>«${peticion.aspecto}» puede con él esta vez.</p>`, { flags: { peticion: { ...peticion, pregunta: mensaje.id } } });
+    return nota(actorDe(mensaje.getFlag(ID, "pregunta").uuid), tr("blacksad.UI.EncajaElGolpe"), `<p>${tr("blacksad.UI.AspectoPuedeConElEstaVez", { aspecto: peticion.aspecto })}</p>`, { flags: { peticion: { ...peticion, pregunta: mensaje.id } } });
   },
 
   async sobreponerse(mensaje) {
     const { uuid, peticion } = mensaje.getFlag(ID, "pregunta");
     const actor = actorDe(uuid);
     if (yaRespondida(mensaje) || !(await actor.gastarSuperacion())) return;
-    return nota(actor, "Se sobrepone", `<p>${actor.name} gasta 1 punto de Superación para vivir con «${peticion.aspecto}» un día más.</p>`, { flags: { respondida: mensaje.id } });
+    return nota(actor, tr("blacksad.UI.SeSobrepone"), `<p>${tr("blacksad.UI.NameGasta1PuntoDeSuperacion3", { name: actor.name, aspecto: peticion.aspecto })}</p>`, { flags: { respondida: mensaje.id } });
   },
 
   async apoyo(mensaje, ds, elegidos) {
     const t = copia(tiradaDe(mensaje));
-    if (!elegidos.length) return ui.notifications.warn("Elige primero los dados que quieres repetir.");
-    if (elegidos.length > t.repeticiones) return ui.notifications.warn(`El apoyo permite repetir ${t.repeticiones} dados.`);
+    if (!elegidos.length) return ui.notifications.warn(tr("blacksad.UI.EligePrimeroLosDadosQueQuieres"));
+    if (elegidos.length > t.repeticiones) return ui.notifications.warn(tr("blacksad.UI.ElApoyoPermiteRepetirRepeticionesDados", { repeticiones: t.repeticiones }));
     sinMover(t);
     const n = await repetir(t, elegidos);
     t.repeticiones -= n;
-    t.registro.push(`Repite ${n} ${n === 1 ? "dado" : "dados"} gracias al apoyo`);
+    t.registro.push(tr("blacksad.UI.RepiteNPGraciasAlApoyo", { n, p: n === 1 ? tr("blacksad.UI.Dado") : tr("blacksad.UI.Dados") }));
     return guardar(mensaje, t);
   },
 
@@ -460,7 +461,7 @@ const ACCIONES = {
     const t = copia(tiradaDe(mensaje));
     const plano = { ...t, fallos: t.fallos.reduce((a, x) => a + x.n, 0), autos: t.autos.reduce((a, x) => a + x.n, 0) };
     t.dados = R.mejorReparto(plano, t.rasgo.valor, t.sentido);
-    if (!R.puntosMovidos(t.dados)) ui.notifications.info("Mover puntos no cambiaría el resultado.");
+    if (!R.puntosMovidos(t.dados)) ui.notifications.info(tr("blacksad.UI.MoverPuntosNoCambiariaElResultado"));
     return guardar(mensaje, t);
   },
 
@@ -469,9 +470,9 @@ const ACCIONES = {
   async oponerse(mensaje) {
     const t = tiradaDe(mensaje);
     if (!hayDirector()) return;
-    if (respuestaA(mensaje)) return ui.notifications.warn("Ya hay una respuesta a esta tirada.");
+    if (respuestaA(mensaje)) return ui.notifications.warn(tr("blacksad.UI.YaHayUnaRespuestaAEsta"));
     const actor = actorDe(t.objetivo?.uuid) ?? miPersonaje();
-    if (!actor) return ui.notifications.warn("Selecciona el token que se opone.");
+    if (!actor) return ui.notifications.warn(tr("blacksad.UI.SeleccionaElTokenQueSeOpone"));
     const fija = ["seduccion", "intimidacion"].includes(t.modo) ? "voluntad" : t.persecucion ? "reflejos" : undefined;
     return abrirTirada(actor, { modo: "respuesta", caracteristica: fija, contra: mensaje });
   },
@@ -480,12 +481,12 @@ const ACCIONES = {
   async resistir(mensaje) {
     const actor = actorDe(tiradaDe(mensaje).objetivo?.uuid);
     if (respuestaA(mensaje) || !actor || !(await actor.gastarSuperacion())) return;
-    return nota(actor, "Resiste la seducción", `<p>${actor.name} gasta 1 punto de Superación y no cede.</p>`, { pag: 50, flags: { respondida: mensaje.id } });
+    return nota(actor, tr("blacksad.UI.ResisteLaSeduccion"), `<p>${tr("blacksad.UI.NameGasta1PuntoDeSuperacion4", { name: actor.name })}</p>`, { pag: 50, flags: { respondida: mensaje.id } });
   },
 
   async aspecto(mensaje, ds) {
     const actor = actorDe(ds.uuid);
-    if (!actor?.isOwner) return ui.notifications.warn("Solo puede anotarlo quien controla a ese personaje o el director de juego.");
+    if (!actor?.isOwner) return ui.notifications.warn(tr("blacksad.UI.SoloPuedeAnotarloQuienControlaA"));
     return anotarAspecto(actor, { signo: ds.signo, duracion: ds.duracion });
   },
 
@@ -493,7 +494,7 @@ const ACCIONES = {
     const t = tiradaDe(mensaje);
     const uno = t.modo === "peligro" ? actorDe(t.actor.uuid) : actorDe(t.objetivo?.uuid);
     const victimas = uno ? [uno] : (canvas.tokens?.controlled ?? []).map(x => x.actor).filter(a => a?.isOwner);
-    if (!victimas.length) return ui.notifications.warn("Selecciona el token que recibe el daño.");
+    if (!victimas.length) return ui.notifications.warn(tr("blacksad.UI.SeleccionaElTokenQueRecibeEl"));
     for (const a of victimas) await dialogoDano(a, Number(ds.dano), { origen: t.arma?.nombre ?? t.peligro?.nombre ?? "", atacante: t.actor.uuid });
   },
 
@@ -510,14 +511,14 @@ const ACCIONES = {
     d.grado = grado;
     if (!grado) d.herida = null;
     d.aliviada = (d.aliviada ?? 0) + 1;
-    return mensaje.isOwner || game.user.isGM ? repintarDano(mensaje, actor, d) : nota(actor, "No es tan grave como parece", `<p>${actor.name} gasta 1 punto de Superación: la herida queda en ${BS.heridas[grado].toLowerCase()}.</p>`, { flags: { aliviada: { mensaje: mensaje.id, grado } } });
+    return mensaje.isOwner || game.user.isGM ? repintarDano(mensaje, actor, d) : nota(actor, tr("blacksad.UI.NoEsTanGraveComoParece"), `<p>${tr("blacksad.UI.NameGasta1PuntoDeSuperacion5", { name: actor.name, p: BS.heridas[grado].toLowerCase() })}</p>`, { flags: { aliviada: { mensaje: mensaje.id, grado } } });
   }
 };
 
 const respuestaA = mensaje => game.messages.some(m => m.getFlag(ID, "respondida") === mensaje.id || tiradaDe(m)?.contra === mensaje.id);
 const yaRespondida = mensaje => {
   const ya = game.messages.some(m => m.getFlag(ID, "respondida") === mensaje.id || m.getFlag(ID, "peticion")?.pregunta === mensaje.id);
-  if (ya) ui.notifications.info("Esta complicación ya está resuelta.");
+  if (ya) ui.notifications.info(tr("blacksad.UI.EstaComplicacionYaEstaResuelta"));
   return ya;
 };
 
@@ -536,7 +537,7 @@ async function cerrar(mensaje) {
   t.cerrada = true;
   t.balance = balance;
   const exito = balance >= 1;
-  let pierde = R.tensionPasaFactura(t.dados) && "los dados de tensión";
+  let pierde = R.tensionPasaFactura(t.dados) && tr("blacksad.UI.LosDadosDeTension");
   const falloBlanco = R.complementarioFalla(t.dados);
 
   switch (t.modo) {
@@ -546,33 +547,33 @@ async function cerrar(mensaje) {
       break;
     case "peligro":
       t.dano = exito ? 0 : balance === 0 ? Math.floor(t.peligro.dano / 2) : t.peligro.dano * -balance;
-      if (exito) t.efectos.push("Escapa sin más secuelas que el susto");
+      if (exito) t.efectos.push(tr("blacksad.UI.EscapaSinMasSecuelasQueEl"));
       break;
     case "tentacion":
-      if (exito) { await actor.ganarSuperacion(); t.efectos.push("Resiste la tentación y gana 1 punto de Superación"); }
-      else { t.efectos.push("Cae en la tentación"); if (falloBlanco) pierde ||= "un fallo en los dados complementarios"; }
+      if (exito) { await actor.ganarSuperacion(); t.efectos.push(tr("blacksad.UI.ResisteLaTentacionYGana1")); }
+      else { t.efectos.push(tr("blacksad.UI.CaeEnLaTentacion")); if (falloBlanco) pierde ||= tr("blacksad.UI.UnFalloEnLosDadosComplementarios"); }
       break;
     case "redencion": {
       const n = 1 + Math.max(0, balance);
       const conciencia = Math.min(10, s.conciencia + n);
       await actor.update({ "system.conciencia": conciencia, "system.superacion": s.superacion + (conciencia - s.conciencia), "system.redencionUsada": true });
-      t.efectos.push(`Recupera ${conciencia - s.conciencia} de Conciencia y otro tanto de Superación`);
+      t.efectos.push(tr("blacksad.UI.RecuperaConcienciaDeConcienciaYOtro", { conciencia: conciencia - s.conciencia }));
       break;
     }
     case "instinto":
-      if (exito) { await actor.update({ "system.instintoBloqueado": true }); t.efectos.push("Se impone la razón: no podrá usar Instinto durante el resto de la escena"); }
+      if (exito) { await actor.update({ "system.instintoBloqueado": true }); t.efectos.push(tr("blacksad.UI.SeImponeLaRazonNoPodra")); }
       else if (balance < 0) {
         await actor.update({ "system.instinto": s.instinto + 1 });
-        t.efectos.push("Se deja llevar: gana 1 punto de Instinto");
-        if (falloBlanco) pierde ||= "un fallo en los dados complementarios";
-      } else t.efectos.push("Ni la razón ni el instinto se imponen");
+        t.efectos.push(tr("blacksad.UI.SeDejaLlevarGana1Punto"));
+        if (falloBlanco) pierde ||= tr("blacksad.UI.UnFalloEnLosDadosComplementarios");
+      } else t.efectos.push(tr("blacksad.UI.NiLaRazonNiElInstinto"));
       break;
     case "recuperacion":
-      if (exito) { await actor.mejorarSalud(); t.efectos.push(`Pasa a estar ${BS.salud[actor.system.salud].toLowerCase()}`); }
-      else t.efectos.push(`Sigue ${BS.salud[s.salud].toLowerCase()}`);
+      if (exito) { await actor.mejorarSalud(); t.efectos.push(tr("blacksad.UI.PasaAEstarP", { p: BS.salud[actor.system.salud].toLowerCase() })); }
+      else t.efectos.push(tr("blacksad.UI.SigueP", { p: BS.salud[s.salud].toLowerCase() }));
       break;
     case "auxilios":
-      t.efectos.push(exito ? `La herida de ${t.objetivo.nombre} baja un grado` : `No consigue aliviar la herida de ${t.objetivo.nombre}`);
+      t.efectos.push(exito ? tr("blacksad.UI.LaHeridaDeNombreBajaUn", { nombre: t.objetivo.nombre }) : tr("blacksad.UI.NoConsigueAliviarLaHeridaDe", { nombre: t.objetivo.nombre }));
       break;
     case "intimidacion": case "seduccion":
       if (["amenazador", "embelesar"].includes(s.impulso)) await actor.update({ "system.impulso": "" });
@@ -584,14 +585,14 @@ async function cerrar(mensaje) {
     const base = R.resultadoEnfrentamiento(dif);
     const [gana, pierdeEl] = dif >= 0 ? [a, t] : [t, a];
     t.resolucion = { ...base, dif, ganaIniciador: dif > 0, iniciador: a.actor, gana: dif ? gana.actor : null, pierde: dif ? pierdeEl.actor : null };
-    if (a.modo === "seduccion" && dif > 0 && falloBlanco) pierde ||= "un fallo en los dados complementarios";
+    if (a.modo === "seduccion" && dif > 0 && falloBlanco) pierde ||= tr("blacksad.UI.UnFalloEnLosDadosComplementarios");
   }
   if (t.apoyo && exito && !MODOS[t.modo].opuesto) {
     t.repeticionesDadas = balance;
-    t.efectos.push(`El personaje apoyado podrá repetir ${balance} ${balance === 1 ? "dado" : "dados"}`);
+    t.efectos.push(tr("blacksad.UI.ElPersonajeApoyadoPodraRepetirBalance", { balance, p: balance === 1 ? tr("blacksad.UI.Dado") : tr("blacksad.UI.Dados") }));
   }
   if (pierde && actor.esPrincipal && s.conciencia > 0) {
-    t.efectos.push(`Pierde 1 punto de Conciencia por ${pierde}`);
+    t.efectos.push(tr("blacksad.UI.Pierde1PuntoDeConcienciaPor", { pierde }));
     await actor.perderConciencia();
   }
   return guardar(mensaje, t);
@@ -627,7 +628,7 @@ async function aplicarEnContra(peticionMsg, p) {
   const mensaje = game.messages.get(p.mensaje);
   const t = copia(tiradaDe(mensaje) ?? null);
   const autor = peticionMsg.author;
-  if (!t || t.cerrada) return ui.notifications.warn("La tirada ya estaba cerrada: el aspecto no llega a tiempo.");
+  if (!t || t.cerrada) return ui.notifications.warn(tr("blacksad.UI.LaTiradaYaEstabaCerradaEl"));
   const victima = actorDe(t.actor.uuid);
   const quien = actorDe(p.por);
   if (p.pregunta) {
@@ -641,7 +642,7 @@ async function aplicarEnContra(peticionMsg, p) {
   sinMover(t);
   const n = await repetir(t, p.dados);
   t.unoFalla = true;
-  t.registro.push(`En contra: «${p.aspecto}» obliga a repetir ${n} ${n === 1 ? "dado" : "dados"}${victima.esPrincipal ? " (+1 Superación)" : ""}`);
+  t.registro.push(tr("blacksad.UI.EnContraAspectoObligaARepetir", { aspecto: p.aspecto, n, p: n === 1 ? tr("blacksad.UI.Dado") : tr("blacksad.UI.Dados"), p2: victima.esPrincipal ? tr("blacksad.UI.N1Superacion2") : "" }));
   await guardar(mensaje, t);
   if (victima.esPrincipal) await victima.ganarSuperacion();
   if (p.aspectoId) await actorDe(p.duenoAspecto)?.consumirAspecto(p.aspectoId);
@@ -678,27 +679,27 @@ async function resolverEnfrentamiento(t, nueva) {
   a.resolucion = r;
   if (a.apoyo && r.ganaIniciador) {
     a.repeticionesDadas = n;
-    a.efectos.push(`El personaje apoyado podrá repetir ${n} ${n === 1 ? "dado" : "dados"}`);
+    a.efectos.push(tr("blacksad.UI.ElPersonajeApoyadoPodraRepetirN", { n, p: n === 1 ? tr("blacksad.UI.Dado") : tr("blacksad.UI.Dados") }));
   }
   if (a.prolongada) await sumarProlongada(r.ganaIniciador ? n : 0);
   if (a.modo === "intimidacion" && r.ganaIniciador) {
     // +1 a la dificultad de su siguiente acción contra el intimidador por cada éxito (53).
-    await oponente.createEmbeddedDocuments("Item", [{ name: "Intimidado", type: "aspecto", img: `systems/${ID}/assets/iconos/aspecto-negativo.svg`, system: { signo: "negativo", duracion: "escena", contra: iniciador.uuid, dificultad: n } }]);
-    nueva.efectos.push(`Queda intimidado: +${n} a la dificultad de su siguiente acción contra ${iniciador.name}`);
+    await oponente.createEmbeddedDocuments("Item", [{ name: tr("blacksad.UI.Intimidado"), type: "aspecto", img: `systems/${ID}/assets/iconos/aspecto-negativo.svg`, system: { signo: "negativo", duracion: "escena", contra: iniciador.uuid, dificultad: n } }]);
+    nueva.efectos.push(tr("blacksad.UI.QuedaIntimidadoNALaDificultad", { n, name: iniciador.name }));
   }
   if (a.modo === "seduccion") {
     const ruta = `system.seduccion.${oponente.id}`;
     const previo = iniciador.system.seduccion?.[oponente.id] ?? {};
     if (r.ganaIniciador) {
       await iniciador.update({ [ruta]: { nombre: oponente.name, exitos: (previo.exitos ?? 0) + 1, resistidas: 0 } });
-      nueva.efectos.push(`${iniciador.name} suma 1 éxito automático para seducirlo en adelante`);
+      nueva.efectos.push(tr("blacksad.UI.NameSuma1ExitoAutomaticoPara", { name: iniciador.name }));
     } else if (r.dif < 0) {
       const resistidas = (previo.resistidas ?? 0) + 1;
       const libre = resistidas >= 3 && previo.exitos;
       await iniciador.update({ [ruta]: { nombre: oponente.name, exitos: libre ? 0 : previo.exitos ?? 0, resistidas: libre ? 0 : resistidas } });
       if (libre) {
-        await oponente.createEmbeddedDocuments("Item", [{ name: "Libre del influjo", type: "aspecto", img: `systems/${ID}/assets/iconos/aspecto-positivo.svg`, system: { signo: "positivo", duracion: "permanente" } }]);
-        nueva.efectos.push("Tres victorias seguidas: rompe el influjo");
+        await oponente.createEmbeddedDocuments("Item", [{ name: tr("blacksad.UI.LibreDelInflujo"), type: "aspecto", img: `systems/${ID}/assets/iconos/aspecto-positivo.svg`, system: { signo: "positivo", duracion: "permanente" } }]);
+        nueva.efectos.push(tr("blacksad.UI.TresVictoriasSeguidasRompeElInflujo"));
       }
     }
   }
@@ -707,7 +708,7 @@ async function resolverEnfrentamiento(t, nueva) {
     if (p.activa) {
       const paso = R.avanzarPersecucion(p.distancia, r.ganaIniciador, a.persecucion.fase === "detener");
       await game.settings.set(ID, "persecucion", { ...p, ...paso });
-      nueva.efectos.push(paso.fin === "atrapado" ? "La persecución termina: lo ha detenido" : paso.fin === "huido" ? "Da esquinazo a su perseguidor" : `Distancia: ${BS.distancias[paso.distancia].toLowerCase()}`);
+      nueva.efectos.push(paso.fin === "atrapado" ? tr("blacksad.UI.LaPersecucionTerminaLoHaDetenido") : paso.fin === "huido" ? tr("blacksad.UI.DaEsquinazoASuPerseguidor") : tr("blacksad.UI.DistanciaP", { p: BS.distancias[paso.distancia].toLowerCase() }));
     }
   }
   await guardar(mensajeA, a);
@@ -726,18 +727,18 @@ async function elegirAspecto(actor, { titulo, objetivo = null, extra = null, ele
   meter(extra?.name, extra, true);
   meter(objetivo?.name, objetivo, true);
   const escena = leerEscena();
-  if (escena.descriptores.length || escena.concepto) grupos.push({ nombre: escena.nombre || "La escena", aspectos: [escena.concepto, ...escena.descriptores].filter(Boolean).map(nombre => ({ nombre, tipo: "Situación" })) });
+  if (escena.descriptores.length || escena.concepto) grupos.push({ nombre: escena.nombre || tr("blacksad.UI.LaEscena"), aspectos: [escena.concepto, ...escena.descriptores].filter(Boolean).map(nombre => ({ nombre, tipo: tr("blacksad.UI.Situacion") })) });
   const plano = grupos.flatMap(g => g.aspectos);
   plano.forEach((a, i) => { a.i = i; });
   return DialogV2.wait({
     window: { title: titulo }, classes: CLASES, position: { width: 460 }, rejectClose: false,
     content: await pintar("dialogo-aspecto", { grupos, elegidos, conSentido }),
     buttons: [{
-      action: "activar", label: "Activar", icon: "fa-solid fa-bolt", default: true,
+      action: "activar", label: tr("blacksad.UI.Activar"), icon: "fa-solid fa-bolt", default: true,
       callback: (ev, boton) => {
         const v = Object.fromEntries(new FormData(boton.form).entries());
-        const a = v.libre?.trim() ? { nombre: v.libre.trim(), tipo: "Implícito" } : plano[Number(v.aspecto)];
-        return a && v.aspecto !== "" || a?.tipo === "Implícito" ? { ...a, sentido: v.sentido ?? "positivo" } : null;
+        const a = v.libre?.trim() ? { nombre: v.libre.trim(), tipo: tr("blacksad.UI.Implicito") } : plano[Number(v.aspecto)];
+        return a && v.aspecto !== "" || a?.tipo === tr("blacksad.UI.Implicito") ? { ...a, sentido: v.sentido ?? "positivo" } : null;
       }
     }]
   }).then(r => (r && typeof r === "object" ? r : null));
@@ -745,9 +746,9 @@ async function elegirAspecto(actor, { titulo, objetivo = null, extra = null, ele
 
 /** Tercer uso de un aspecto: añadir un elemento narrativo a la escena (39). */
 export async function elementoNarrativo(actor, nombre, id) {
-  const texto = await pedirTexto({ titulo: `Activar «${nombre}»`, etiqueta: "¿Qué elemento introduces en la historia?", boton: actor.esPrincipal ? "Gastar 1 Superación" : "Añadir", area: true });
+  const texto = await pedirTexto({ titulo: tr("blacksad.UI.ActivarNombre", { nombre }), etiqueta: tr("blacksad.UI.QueElementoIntroducesEnLaHistoria"), boton: actor.esPrincipal ? tr("blacksad.UI.Gastar1Superacion") : tr("blacksad.UI.Anadir"), area: true });
   if (!texto || !(await actor.gastarSuperacion())) return;
-  await nota(actor, `Activa «${nombre}»`, `<p>${foundry.utils.escapeHTML(texto)}</p>`, { pag: 39 });
+  await nota(actor, tr("blacksad.UI.ActivaNombre", { nombre }), `<p>${foundry.utils.escapeHTML(texto)}</p>`, { pag: 39 });
   return actor.consumirAspecto(id);
 }
 
@@ -762,17 +763,19 @@ export async function pedirTexto({ titulo, etiqueta, boton = "Aceptar", valor = 
 }
 
 export async function anotarAspecto(actor, { signo = "positivo", duracion = "escena" } = {}) {
-  const nombre = await pedirTexto({ titulo: `Aspecto temporal ${BS.signos[signo].toLowerCase()}`, etiqueta: `¿Qué le ha pasado a ${actor.name}?`, boton: "Anotar" });
+  const nombre = await pedirTexto({ titulo: tr("blacksad.UI.AspectoTemporalP", { p: BS.signos[signo].toLowerCase() }), etiqueta: tr("blacksad.UI.QueLeHaPasadoAName", { name: actor.name }), boton: tr("blacksad.UI.Anotar") });
   if (nombre) return actor.createEmbeddedDocuments("Item", [{ name: nombre, type: "aspecto", img: `systems/${ID}/assets/iconos/aspecto-${signo}.svg`, system: { signo, duracion } }]);
 }
 
 /** Confirma Protección, cobertura y Dureza antes de aplicar el daño. */
 export async function dialogoDano(actor, bruto, { origen = "", atacante = null } = {}) {
   const v = await DialogV2.wait({
-    window: { title: `Daño a ${actor.name}` }, classes: CLASES, position: { width: 420 }, rejectClose: false,
+    window: { title: tr("blacksad.UI.DanoAName", { name: actor.name }) }, classes: CLASES, position: { width: 420 }, rejectClose: false,
     content: await pintar("dialogo-dano", { actor, bruto, origen, proteccion: actor.system.proteccion, aguante: actor.system.aguante, dureza: actor.system.impulso === "dureza" }),
-    buttons: [{ action: "ok", label: "Aplicar daño", icon: "fa-solid fa-burst", default: true, callback: (ev, b) => ({ bruto: Number(b.form.elements.bruto.value) || 0, proteccion: Number(b.form.elements.proteccion.value) || 0, dureza: !!b.form.elements.dureza?.checked }) }]
+    buttons: [{ action: "ok", label: tr("blacksad.UI.AplicarDano"), icon: "fa-solid fa-burst", default: true, callback: (ev, b) => ({ bruto: Number(b.form.elements.bruto.value) || 0, proteccion: Number(b.form.elements.proteccion.value) || 0, dureza: !!b.form.elements.dureza?.checked }) }]
   });
   if (!v || typeof v !== "object") return;
   return actor.recibirDano(v.bruto, { proteccion: v.proteccion, reduccion: v.dureza ? 10 : 0, origen, atacante });
 }
+
+registraDatos({ ETIQUETA, BS_IMPULSO });

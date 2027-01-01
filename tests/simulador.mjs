@@ -1,6 +1,7 @@
 // Imitación mínima de Foundry para ejecutar el sistema fuera del navegador. Solo lo que usa Blacksad.
 import fs from "node:fs";
 import Handlebars from "handlebars";
+import { i18n, localize } from "./i18n-simulado.mjs";
 
 const raiz = new URL("..", import.meta.url).pathname;
 const get = (o, r) => r.split(".").reduce((a, k) => a?.[k], o);
@@ -99,7 +100,7 @@ Object.assign(globalThis, {
   ui: { notifications: { warn: t => simulador.avisos.push(t), info: t => simulador.avisos.push(t), error: t => simulador.avisos.push(t) } },
   CONFIG: { Actor: { dataModels: {} }, Item: { dataModels: {} }, Dice: { rollModes: { publicroll: "Pública", gmroll: "Privada para el DJ", blindroll: "Oculta para el DJ", selfroll: "Solo para mí" } }, sounds: {} },
   game: {
-    user: gm, userId: "gm", actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n: { localize: x => x },
+    user: gm, userId: "gm", actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Map(), i18n,
     users: { activeGM: gm }, settings: { get: (a, k) => k === "rollMode" ? "publicroll" : clon(ajustes.get(k)), set: async (a, k, v) => { ajustes.set(k, v); }, register: (a, k, o) => ajustes.set(k, o.default) }
   },
   foundry: {
@@ -114,7 +115,7 @@ Object.assign(globalThis, {
 });
 
 const H = Handlebars.create();
-H.registerHelper({ eq: (a, b) => a === b, gt: (a, b) => a > b, or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v > 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === hash.selected ? "selected" : ""}>${v}</option>`).join("")) });
+H.registerHelper({ localize, eq: (a, b) => a === b, gt: (a, b) => a > b, or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v > 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === hash.selected ? "selected" : ""}>${v}</option>`).join("")) });
 H.registerPartial("systems/blacksad/templates/lista-items.hbs", fs.readFileSync(`${raiz}templates/lista-items.hbs`, "utf8"));
 const cache = new Map();
 export function pintar(ruta, datos) {

@@ -7,8 +7,9 @@ import { HojaEscenario, HojaObjeto, HojaPersonaje } from "./module/hojas.mjs";
 import { abrirPanel, refrescarPanel } from "./module/director.mjs";
 import { alImportarActor, buscarRetratos, importarRetratos } from "./module/retratos.mjs";
 import { registrarSoporte } from "./module/soporte.mjs";
+import { t, D } from "./module/i18n.mjs";
 
-registrarSoporte({ id: ID, tipo: "system", titulo: "Blacksad", repo: "https://github.com/elfonochasis/foundryvtt_blacksad" });
+registrarSoporte({ id: ID, tipo: "system", titulo: D("blacksad.Datos._.Blacksad", "Blacksad"), repo: "https://github.com/elfonochasis/foundryvtt_blacksad" });
 
 Hooks.once("init", () => {
   game.blacksad = { abrirPanel, abrirTirada, tirarArma, config: BS };
@@ -21,9 +22,9 @@ Hooks.once("init", () => {
 
   const { DocumentSheetConfig } = foundry.applications.apps;
   const hoja = (doc, clase, types, label) => DocumentSheetConfig.registerSheet(doc, ID, clase, { types, makeDefault: true, label });
-  hoja(Actor, HojaPersonaje, ["personaje", "secundario"], "Blacksad: personaje");
-  hoja(Actor, HojaEscenario, ["escenario"], "Blacksad: escenario");
-  hoja(Item, HojaObjeto, Object.keys(ITEMS), "Blacksad: objeto");
+  hoja(Actor, HojaPersonaje, ["personaje", "secundario"], t("blacksad.UI.BlacksadPersonaje"));
+  hoja(Actor, HojaEscenario, ["escenario"], t("blacksad.UI.BlacksadEscenario"));
+  hoja(Item, HojaObjeto, Object.keys(ITEMS), t("blacksad.UI.BlacksadObjeto"));
 
   const mundo = (clave, initial) => game.settings.register(ID, clave, { scope: "world", config: false, type: Object, default: initial, onChange: refrescarPanel });
   mundo("escena", { nombre: "", concepto: "", descriptores: [] });
@@ -31,14 +32,14 @@ Hooks.once("init", () => {
   mundo("prolongada", { activa: false });
   game.settings.register(ID, "retratos", { scope: "world", config: false, type: Array, default: [] });
   game.settings.registerMenu(ID, "importarRetratos", {
-    name: "Retratos del manual", label: "Elegir PDF", icon: "fa-solid fa-image-portrait", restricted: true,
-    hint: "Recorta de tu propio PDF los retratos de los personajes icónicos. El sistema no incluye ninguna ilustración.",
+    name: t("blacksad.UI.RetratosDelManual"), label: t("blacksad.UI.ElegirPdf"), icon: "fa-solid fa-image-portrait", restricted: true,
+    hint: t("blacksad.UI.RecortaDeTuPropioPdfLos"),
     type: class extends foundry.applications.api.ApplicationV2 { async render() { importarRetratos(); return this; } }
   });
   game.settings.register(ID, "complementariosA1", {
     scope: "world", config: true, type: Boolean, default: false,
-    name: "Los éxitos complementarios hacen 1 punto de daño",
-    hint: "El impulso Furia (pág. 36) da por hecho que los éxitos de los dados blancos hacen un solo punto de daño, pero la regla de Daño (pág. 42) no lo dice. Desactivado, todos los éxitos hacen el daño del arma."
+    name: t("blacksad.UI.LosExitosComplementariosHacen1Punto"),
+    hint: t("blacksad.UI.ElImpulsoFuriaPag36Da")
   });
 
   return foundry.applications.handlebars.loadTemplates([`${RUTA}/templates/lista-items.hbs`]);
@@ -55,21 +56,21 @@ Hooks.once("ready", buscarRetratos);
 Hooks.on("getSceneControlButtons", controles => {
   const tokens = controles.tokens;
   if (!tokens?.tools) return;
-  tokens.tools.blacksadCaso = { name: "blacksadCaso", title: "Mesa del caso", icon: "fa-solid fa-folder-open", order: 90, button: true, visible: true, onChange: () => abrirPanel() };
+  tokens.tools.blacksadCaso = { name: "blacksadCaso", title: t("blacksad.UI.MesaDelCaso"), icon: "fa-solid fa-folder-open", order: 90, button: true, visible: true, onChange: () => abrirPanel() };
 });
 
 /** Usa un arma desde la barra de macros. */
 function tirarArma(nombre) {
   const actor = miPersonaje();
   const arma = actor?.items.find(i => i.type === "arma" && i.name === nombre);
-  if (!arma) return ui.notifications.warn(`Tu personaje no lleva «${nombre}».`);
+  if (!arma) return ui.notifications.warn(t("blacksad.UI.TuPersonajeNoLlevaNombre", { nombre }));
   return abrirTirada(actor, { modo: "ataque", arma });
 }
 
 function tirarRasgo(nombre) {
   const actor = miPersonaje();
   const r = actor?.items.find(i => i.type === "rasgo" && i.name === nombre);
-  if (!r) return ui.notifications.warn(`Tu personaje no tiene el rasgo «${nombre}».`);
+  if (!r) return ui.notifications.warn(t("blacksad.UI.TuPersonajeNoTieneElRasgo", { nombre }));
   return abrirTirada(actor, { caracteristica: r.system.caracteristica, rasgo: r.id });
 }
 Hooks.once("setup", () => { game.blacksad.tirarRasgo = tirarRasgo; });

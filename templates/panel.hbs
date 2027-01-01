@@ -1,48 +1,48 @@
 <div class="bs-panel-cuerpo">
   <section class="bs-bloque">
-    <h2>El escenario</h2>
+    <h2>{{localize "blacksad.UI.ElEscenario"}}</h2>
     {{#if gm}}
-    <div class="bs-fila"><label class="bs-campo"><span>Lugar</span><input type="text" data-escena="nombre" value="{{escena.nombre}}" placeholder="Suelta aquí un escenario"></label>
-    <label class="bs-campo"><span>Concepto</span><input type="text" data-escena="concepto" value="{{escena.concepto}}"></label></div>
-    <label class="bs-campo"><span>Aspectos de situación, uno por línea</span><textarea data-escena="descriptores" rows="4">{{descriptores}}</textarea></label>
-    <div class="bs-mini"><button type="button" data-action="quitarEscena">Vaciar</button><button type="button" data-action="nuevaEscena">Nueva escena</button><button type="button" data-action="nuevoVolumen">Nuevo volumen</button></div>
+    <div class="bs-fila"><label class="bs-campo"><span>{{localize "blacksad.UI.Lugar"}}</span><input type="text" data-escena="nombre" value="{{escena.nombre}}" placeholder="{{localize "blacksad.UI.SueltaAquiUnEscenario"}}"></label>
+    <label class="bs-campo"><span>{{localize "blacksad.UI.Concepto"}}</span><input type="text" data-escena="concepto" value="{{escena.concepto}}"></label></div>
+    <label class="bs-campo"><span>{{localize "blacksad.UI.AspectosDeSituacionUnoPorLinea"}}</span><textarea data-escena="descriptores" rows="4">{{descriptores}}</textarea></label>
+    <div class="bs-mini"><button type="button" data-action="quitarEscena">{{localize "blacksad.UI.Vaciar"}}</button><button type="button" data-action="nuevaEscena">{{localize "blacksad.UI.NuevaEscena"}}</button><button type="button" data-action="nuevoVolumen">{{localize "blacksad.UI.NuevoVolumen"}}</button></div>
     {{else}}
     {{#if escena.nombre}}<p class="bs-lugar-nombre">{{escena.nombre}}</p>{{/if}}{{#if escena.concepto}}<p>{{escena.concepto}}</p>{{/if}}
-    <ul class="bs-lineas">{{#each escena.descriptores}}<li>{{this}}</li>{{else}}<li class="bs-vacio">El director aún no ha situado la escena.</li>{{/each}}</ul>
+    <ul class="bs-lineas">{{#each escena.descriptores}}<li>{{this}}</li>{{else}}<li class="bs-vacio">{{localize "blacksad.UI.ElDirectorAunNoHaSituado"}}</li>{{/each}}</ul>
     {{/if}}
   </section>
 
   {{#if (or gm persecucion)}}
   <section class="bs-bloque">
-    <h2>Persecución</h2>
+    <h2>{{localize "blacksad.UI.Persecucion"}}</h2>
     {{#if persecucion}}
-    <p class="bs-corren"><strong>{{persecucion.perseguidor}}</strong> persigue a <strong>{{persecucion.perseguido}}</strong>{{#if persecucion.vehiculo}} en coche{{/if}}</p>
+    <p class="bs-corren"><strong>{{persecucion.perseguidor}}</strong> {{localize "blacksad.UI.PersigueA"}} <strong>{{persecucion.perseguido}}</strong>{{#if persecucion.vehiculo}} {{localize "blacksad.UI.EnCoche"}}{{/if}}</p>
     <ol class="bs-tramos">{{#each persecucion.tramos}}<li class="{{#if aqui}}aqui{{/if}} {{#if hueco}}hueco{{/if}}"><button type="button" data-action="distancia" data-i="{{i}}" {{#unless ../gm}}disabled{{/unless}}>{{label}}</button></li>{{/each}}</ol>
     {{#if persecucion.final}}<p class="bs-lugar-nombre">{{persecucion.final}}</p>{{/if}}
-    <div class="bs-mini">{{#if persecucion.puede}}<button type="button" class="bs-principal" data-action="perseguir">{{#if persecucion.detener}}Intentar detenerlo{{else}}Acortar distancia{{/if}}</button>{{/if}}{{#if gm}}<button type="button" data-action="acabarPersecucion">Terminar</button>{{/if}}</div>
-    {{else}}<p class="bs-vacio">Selecciona al perseguidor y marca como objetivo al perseguido.</p><button type="button" class="bs-anadir" data-action="empezarPersecucion">Empezar persecución</button>{{/if}}
+    <div class="bs-mini">{{#if persecucion.puede}}<button type="button" class="bs-principal" data-action="perseguir">{{#if persecucion.detener}}{{localize "blacksad.UI.IntentarDetenerlo"}}{{else}}{{localize "blacksad.UI.AcortarDistancia"}}{{/if}}</button>{{/if}}{{#if gm}}<button type="button" data-action="acabarPersecucion">{{localize "blacksad.UI.Terminar"}}</button>{{/if}}</div>
+    {{else}}<p class="bs-vacio">{{localize "blacksad.UI.SeleccionaAlPerseguidorYMarcaComo"}}</p><button type="button" class="bs-anadir" data-action="empezarPersecucion">{{localize "blacksad.UI.EmpezarPersecucion"}}</button>{{/if}}
   </section>
   {{/if}}
 
   {{#if (or gm prolongada)}}
   <section class="bs-bloque">
-    <h2>Acción prolongada</h2>
+    <h2>{{localize "blacksad.UI.AccionProlongada"}}</h2>
     {{#if prolongada}}
     <p class="bs-corren"><strong>{{prolongada.nombre}}</strong></p>
-    <div class="bs-circulos grandes">{{#each prolongada.casillas}}<button type="button" class="bs-circulo {{#if this}}lleno{{/if}}" data-action="exito" data-i="{{@index}}" aria-label="Éxito" {{#unless ../gm}}disabled{{/unless}}></button>{{/each}}</div>
-    <p>{{prolongada.exitos}} de {{prolongada.meta}} éxitos en {{prolongada.intentos}} intentos{{#if prolongada.limite}} de {{prolongada.limite}}{{/if}}.{{#if prolongada.hecha}} <strong>¡Conseguido!</strong>{{/if}}{{#if prolongada.agotada}} <strong>Se acabó el tiempo.</strong>{{/if}}</p>
-    {{#if gm}}<div class="bs-mini"><button type="button" data-action="acabarProlongada">Terminar</button></div>{{/if}}
-    {{else}}<button type="button" class="bs-anadir" data-action="empezarProlongada">Empezar acción prolongada</button>{{/if}}
+    <div class="bs-circulos grandes">{{#each prolongada.casillas}}<button type="button" class="bs-circulo {{#if this}}lleno{{/if}}" data-action="exito" data-i="{{@index}}" aria-label="{{localize "blacksad.UI.Exito"}}" {{#unless ../gm}}disabled{{/unless}}></button>{{/each}}</div>
+    <p>{{localize "blacksad.UI.ExitosDeMetaExitosEnIntentos" exitos=prolongada.exitos meta=prolongada.meta intentos=prolongada.intentos}}{{#if prolongada.limite}} {{localize "blacksad.UI.DeLimite" limite=prolongada.limite}}{{/if}}.{{#if prolongada.hecha}} <strong>{{localize "blacksad.UI.Conseguido"}}</strong>{{/if}}{{#if prolongada.agotada}} <strong>{{localize "blacksad.UI.SeAcaboElTiempo"}}</strong>{{/if}}</p>
+    {{#if gm}}<div class="bs-mini"><button type="button" data-action="acabarProlongada">{{localize "blacksad.UI.Terminar"}}</button></div>{{/if}}
+    {{else}}<button type="button" class="bs-anadir" data-action="empezarProlongada">{{localize "blacksad.UI.EmpezarAccionProlongada"}}</button>{{/if}}
   </section>
   {{/if}}
 
   <section class="bs-bloque">
-    <h2>Reparto</h2>
+    <h2>{{localize "blacksad.UI.Reparto"}}</h2>
     <ul class="bs-reparto">
-      {{#each reparto}}<li><button type="button" class="bs-retrato" data-action="abrirFicha" data-uuid="{{uuid}}" aria-label="Abrir la ficha de {{nombre}}"><img src="{{img}}" alt=""></button>
-        <div><strong>{{nombre}}</strong><span class="{{#if mal}}mal{{/if}}">{{salud}}, Resistencia {{s.resistencia.value}}/{{s.resistencia.max}}</span><span>Conciencia {{s.conciencia}}, Superación {{s.superacion}}, Instinto {{s.instinto}}</span></div>
-        {{#if ../gm}}<button type="button" data-action="darPunto" data-uuid="{{uuid}}" data-tooltip="Dar 1 punto de Superación" aria-label="Dar 1 punto de Superación a {{nombre}}">+1</button>{{/if}}</li>
-      {{else}}<li class="bs-vacio">Asigna personajes a los jugadores para verlos aquí.</li>{{/each}}
+      {{#each reparto}}<li><button type="button" class="bs-retrato" data-action="abrirFicha" data-uuid="{{uuid}}" aria-label="{{localize "blacksad.UI.AbrirLaFichaDeNombre" nombre=nombre}}"><img src="{{img}}" alt=""></button>
+        <div><strong>{{nombre}}</strong><span class="{{#if mal}}mal{{/if}}">{{localize "blacksad.UI.SaludResistenciaValueMax" salud=salud value=s.resistencia.value max=s.resistencia.max}}</span><span>{{localize "blacksad.UI.ConcienciaConcienciaSuperacionSuperacion" conciencia=s.conciencia superacion=s.superacion instinto=s.instinto}}</span></div>
+        {{#if ../gm}}<button type="button" data-action="darPunto" data-uuid="{{uuid}}" data-tooltip="{{localize "blacksad.UI.Dar1PuntoDeSuperacion"}}" aria-label="{{localize "blacksad.UI.Dar1PuntoDeSuperacionA" nombre=nombre}}">+1</button>{{/if}}</li>
+      {{else}}<li class="bs-vacio">{{localize "blacksad.UI.AsignaPersonajesALosJugadoresPara"}}</li>{{/each}}
     </ul>
   </section>
 </div>

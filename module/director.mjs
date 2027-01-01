@@ -1,6 +1,7 @@
 import { BS, ID, RUTA } from "./config.mjs";
 import { abrirTirada, actorDe } from "./tirada.mjs";
 import { nota } from "./tarjetas.mjs";
+import { t as tr } from "./i18n.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin, DialogV2 } = foundry.applications.api;
 
@@ -18,7 +19,7 @@ export async function ponerEnEscena(actor) {
 export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {
     id: "blacksad-caso", classes: ["blacksad", "bs-hoja", "bs-panel"], tag: "div",
-    window: { title: "Mesa del caso", icon: "fa-solid fa-folder-open", resizable: true },
+    window: { title: "blacksad.UI.MesaDelCaso", icon: "fa-solid fa-folder-open", resizable: true },
     position: { width: 520, height: 680 },
     actions: {
       quitarEscena: () => game.settings.set(ID, "escena", { nombre: "", concepto: "", descriptores: [] }),
@@ -48,7 +49,7 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
       persecucion: p.activa ? {
         ...p, perseguidor: perseguidor?.name ?? "—", perseguido: actorDe(p.perseguido)?.name ?? "—",
         tramos: BS.distancias.map((label, i) => ({ i, label, aqui: i === p.distancia, hueco: i < p.distancia })),
-        final: { atrapado: "Lo ha detenido", huido: "Le ha dado esquinazo" }[p.fin] ?? null,
+        final: { atrapado: tr("blacksad.UI.LoHaDetenido"), huido: tr("blacksad.UI.LeHaDadoEsquinazo") }[p.fin] ?? null,
         detener: p.distancia === 0, puede: !p.fin && perseguidor?.isOwner
       } : null,
       prolongada: x.activa ? { ...x, casillas: Array.from({ length: x.meta }, (_, i) => i < x.exitos), hecha: x.exitos >= x.meta, agotada: x.limite && x.intentos >= x.limite && x.exitos < x.meta } : null,
@@ -73,13 +74,13 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
       const datos = foundry.applications.ux.TextEditor.implementation.getDragEventData(ev);
       const doc = datos?.type === "Actor" ? await fromUuid(datos.uuid) : null;
       if (doc?.type === "escenario") return ponerEnEscena(doc);
-      if (doc) ui.notifications.info("Suelta aquí un escenario del compendio.");
+      if (doc) ui.notifications.info(tr("blacksad.UI.SueltaAquiUnEscenarioDelCompendio"));
     });
   }
 
   /** Entre escenas: descanso, fuera aspectos de la escena y de nuevo Instinto (36, 44). */
   static async #nuevaEscena() {
-    if (!(await confirmar("Nueva escena", "Los personajes recuperan la Resistencia, se borran los aspectos temporales de la escena y quien no podía usar Instinto vuelve a poder."))) return;
+    if (!(await confirmar(tr("blacksad.UI.NuevaEscena"), tr("blacksad.UI.LosPersonajesRecuperanLaResistenciaSe")))) return;
     const actores = new Set([...game.actors.filter(a => a.type === "personaje"), ...(canvas.scene?.tokens.map(t => t.actor) ?? [])]);
     for (const a of actores) {
       if (!a || a.type === "escenario") continue;
@@ -88,28 +89,28 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
       await a.update({ "system.impulso": "", ...(a.esPrincipal ? { "system.instintoBloqueado": false } : {}) });
       await a.descansar();
     }
-    return nota(null, "Nueva escena", "<p>Tras un respiro, los personajes recuperan la Resistencia.</p>");
+    return nota(null, tr("blacksad.UI.NuevaEscena"), `<p>${tr("blacksad.UI.TrasUnRespiroLosPersonajesRecuperan")}</p>`);
   }
 
   /** Cada volumen empieza con tanta Superación como Conciencia (35). */
   static async #nuevoVolumen() {
     const pj = game.actors.filter(a => a.type === "personaje" && a.hasPlayerOwner);
     const perdidos = pj.filter(a => a.system.conciencia === 0 && !a.system.creacion).map(a => a.name);
-    const aviso = perdidos.length ? ` <strong>${perdidos.join(", ")}</strong> ${perdidos.length > 1 ? "terminan" : "termina"} el volumen con Conciencia 0 y deja de ser personaje jugador (pág. 33).` : "";
-    if (!(await confirmar("Nuevo volumen", `La Superación de todos vuelve a ser igual a su Conciencia y podrán redimirse de nuevo.${aviso}`))) return;
+    const aviso = perdidos.length ? ` <strong>${perdidos.join(", ")}</strong> ${tr("blacksad.UI.PElVolumenConConciencia0", { p: perdidos.length > 1 ? "terminan" : "termina" })}` : "";
+    if (!(await confirmar(tr("blacksad.UI.NuevoVolumen"), tr("blacksad.UI.LaSuperacionDeTodosVuelveA", { aviso })))) return;
     for (const a of pj) await a.update({ "system.superacion": a.system.conciencia, "system.redencionUsada": false });
-    return nota(null, "Nuevo volumen", "<p>La Superación de los personajes vuelve a ser igual a su Conciencia.</p>", { pag: 35 });
+    return nota(null, tr("blacksad.UI.NuevoVolumen"), `<p>${tr("blacksad.UI.LaSuperacionDeLosPersonajesVuelve")}</p>`, { pag: 35 });
   }
 
   static async #empezarPersecucion() {
     const a = canvas.tokens?.controlled[0]?.actor;
     const b = Array.from(game.user.targets)[0]?.actor;
-    if (!a || !b || a === b) return ui.notifications.warn("Selecciona el token del perseguidor y marca como objetivo (tecla T) al perseguido.");
+    if (!a || !b || a === b) return ui.notifications.warn(tr("blacksad.UI.SeleccionaElTokenDelPerseguidorY"));
     const v = await DialogV2.wait({
-      window: { title: "Persecución" }, classes: ["blacksad", "bs-dialogo"], rejectClose: false,
-      content: `<label class="bs-campo"><span>Distancia inicial</span><select name="d">${BS.distancias.map((d, i) => `<option value="${i}" ${i === 2 ? "selected" : ""}>${d}</option>`).join("")}</select></label>
-        <label class="bs-check"><input type="checkbox" name="vehiculo"> En vehículo</label>`,
-      buttons: [{ action: "ok", label: "Empezar", default: true, callback: (ev, x) => ({ distancia: Number(x.form.elements.d.value), vehiculo: x.form.elements.vehiculo.checked }) }]
+      window: { title: tr("blacksad.UI.Persecucion") }, classes: ["blacksad", "bs-dialogo"], rejectClose: false,
+      content: `<label class="bs-campo"><span>${tr("blacksad.UI.DistanciaInicial")}</span><select name="d">${BS.distancias.map((d, i) => `<option value="${i}" ${i === 2 ? "selected" : ""}>${d}</option>`).join("")}</select></label>
+        <label class="bs-check"><input type="checkbox" name="vehiculo"> ${tr("blacksad.UI.EnVehiculo")}</label>`,
+      buttons: [{ action: "ok", label: tr("blacksad.UI.Empezar"), default: true, callback: (ev, x) => ({ distancia: Number(x.form.elements.d.value), vehiculo: x.form.elements.vehiculo.checked }) }]
     });
     if (v && typeof v === "object") return game.settings.set(ID, "persecucion", { activa: true, perseguidor: a.uuid, perseguido: b.uuid, fin: null, ...v });
   }
@@ -131,11 +132,11 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
 
   static async #empezarProlongada() {
     const v = await DialogV2.wait({
-      window: { title: "Acción prolongada" }, classes: ["blacksad", "bs-dialogo"], rejectClose: false,
-      content: `<label class="bs-campo"><span>¿Qué intentan?</span><input type="text" name="nombre" required autofocus></label>
-        <div class="bs-fila"><label class="bs-campo"><span>Éxitos necesarios</span><input type="number" name="meta" value="5" min="1" max="30"></label>
-        <label class="bs-campo"><span>Límite de intentos</span><input type="number" name="limite" min="0" placeholder="sin límite"></label></div>`,
-      buttons: [{ action: "ok", label: "Empezar", default: true, callback: (ev, x) => ({ nombre: x.form.elements.nombre.value.trim() || "Acción prolongada", meta: Math.clamp(Number(x.form.elements.meta.value) || 1, 1, 30), limite: Number(x.form.elements.limite.value) || 0 }) }]
+      window: { title: tr("blacksad.UI.AccionProlongada") }, classes: ["blacksad", "bs-dialogo"], rejectClose: false,
+      content: `<label class="bs-campo"><span>${tr("blacksad.UI.QueIntentan")}</span><input type="text" name="nombre" required autofocus></label>
+        <div class="bs-fila"><label class="bs-campo"><span>${tr("blacksad.UI.ExitosNecesarios")}</span><input type="number" name="meta" value="5" min="1" max="30"></label>
+        <label class="bs-campo"><span>${tr("blacksad.UI.LimiteDeIntentos")}</span><input type="number" name="limite" min="0" placeholder="${tr("blacksad.UI.SinLimite")}"></label></div>`,
+      buttons: [{ action: "ok", label: tr("blacksad.UI.Empezar"), default: true, callback: (ev, x) => ({ nombre: x.form.elements.nombre.value.trim() || tr("blacksad.UI.AccionProlongada"), meta: Math.clamp(Number(x.form.elements.meta.value) || 1, 1, 30), limite: Number(x.form.elements.limite.value) || 0 }) }]
     });
     if (v && typeof v === "object") return game.settings.set(ID, "prolongada", { activa: true, exitos: 0, intentos: 0, ...v });
   }
