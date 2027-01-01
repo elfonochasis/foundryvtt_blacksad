@@ -1,4 +1,8 @@
 <div class="bs-panel-cuerpo">
+  <header class="bs-cabecera bs-puente">
+    <p class="bs-nombre">{{#if escena.nombre}}{{escena.nombre}}{{else}}{{localize "blacksad.UI.MesaDelCaso"}}{{/if}}</p>
+    {{#if escena.concepto}}<p class="bs-sub">{{escena.concepto}}</p>{{/if}}
+  </header>
   <section class="bs-bloque">
     <h2>{{localize "blacksad.UI.ElEscenario"}}</h2>
     {{#if gm}}
@@ -7,7 +11,6 @@
     <label class="bs-campo"><span>{{localize "blacksad.UI.AspectosDeSituacionUnoPorLinea"}}</span><textarea data-escena="descriptores" rows="4">{{descriptores}}</textarea></label>
     <div class="bs-mini"><button type="button" data-action="quitarEscena">{{localize "blacksad.UI.Vaciar"}}</button><button type="button" data-action="nuevaEscena">{{localize "blacksad.UI.NuevaEscena"}}</button><button type="button" data-action="nuevoVolumen">{{localize "blacksad.UI.NuevoVolumen"}}</button></div>
     {{else}}
-    {{#if escena.nombre}}<p class="bs-lugar-nombre">{{escena.nombre}}</p>{{/if}}{{#if escena.concepto}}<p>{{escena.concepto}}</p>{{/if}}
     <ul class="bs-lineas">{{#each escena.descriptores}}<li>{{this}}</li>{{else}}<li class="bs-vacio">{{localize "blacksad.UI.ElDirectorAunNoHaSituado"}}</li>{{/each}}</ul>
     {{/if}}
   </section>
@@ -44,5 +47,6 @@
         {{#if ../gm}}<button type="button" data-action="darPunto" data-uuid="{{uuid}}" data-tooltip="{{localize "blacksad.UI.Dar1PuntoDeSuperacion"}}" aria-label="{{localize "blacksad.UI.Dar1PuntoDeSuperacionA" nombre=nombre}}">+1</button>{{/if}}</li>
       {{else}}<li class="bs-vacio">{{localize "blacksad.UI.AsignaPersonajesALosJugadoresPara"}}</li>{{/each}}
     </ul>
+    {{#if gm}}<div class="bs-mini"><button type="button" data-action="pedirTirada" data-tooltip="{{localize "blacksad.UI.PedirTiradaPista"}}">{{localize "blacksad.UI.PedirUnaTirada"}}</button><button type="button" data-action="descansoGeneral" data-tooltip="{{localize "blacksad.UI.DescansoGeneralPista"}}">{{localize "blacksad.UI.DescansoGeneral"}}</button></div>{{/if}}
   </section>
 </div>

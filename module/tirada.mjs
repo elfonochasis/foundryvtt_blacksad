@@ -61,7 +61,7 @@ function medirAlcance(actor, objetivo) {
  * @param {{fase: string}} [o.persecucion]  Tirada del perseguidor en una persecución.
  * @param {boolean} [o.rapido]       Tira sin diálogo, a dificultad fácil.
  */
-export async function abrirTirada(actor, { modo = "desafio", caracteristica, rasgo = "", arma = null, contra = null, rapido = false, persecucion = null } = {}) {
+export async function abrirTirada(actor, { modo = "desafio", caracteristica, rasgo = "", arma = null, contra = null, rapido = false, persecucion = null, dificultad = null, asunto = "" } = {}) {
   const s = actor.system;
   if (s.incapacitado && modo !== "redencion") return ui.notifications.warn(tr("blacksad.UI.NameEstaIncapacitadoYNoPuede", { name: actor.name, incapacitado: s.incapacitado }));
   if (modo === "instinto" && s.conciencia > 6 && !game.user.isGM) return ui.notifications.warn(tr("blacksad.UI.ConConciencia7OMasNo"));
@@ -99,7 +99,7 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
       label: v.label, rasgos: actor.items.filter(i => i.type === "rasgo" && i.system.caracteristica === k).map(i => ({ id: i.id, nombre: i.name, valor: i.system.valor, sel: i.id === rasgo }))
     })).filter(g => g.rasgos.length),
     dificultades: listaDificultades(modo),
-    dificultad: herida ? herida.grado - 1 : recuperacion?.dificultad ?? (modo === "redencion" ? 2 : modo === "peligro" ? 1 : 0),
+    dificultad: dificultad ?? (herida ? herida.grado - 1 : recuperacion?.dificultad ?? (modo === "redencion" ? 2 : modo === "peligro" ? 1 : 0)),
     dificultadLibre: !["ataque", "respuesta", "intimidacion"].includes(modo),
     conTension: !["redencion", "recuperacion", "instinto", "tentacion"].includes(modo),
     encrucijadas: BS.encrucijadas.map((label, i) => ({ i, label })),
@@ -130,7 +130,13 @@ export async function abrirTirada(actor, { modo = "desafio", caracteristica, ras
       window: { title: `${contra ? "Oponerse" : def.titulo}: ${actor.name}` },
       classes: CLASES, position: { width: 460 },
       content: await pintar("dialogo-tirada", datos), buttons: botones, rejectClose: false,
-      render: (ev, dialogo) => activarDialogo(dialogo?.element ?? dialogo, actor, datos)
+      render: (ev, dialogo) => {
+        const raiz = dialogo?.element ?? dialogo;
+        if (asunto && raiz.querySelector("[name='asunto']")) raiz.querySelector("[name='asunto']").value = asunto;
+        // Al abrir «Más opciones» la ventana crece: se recoloca para que el botón de tirar no quede fuera.
+        raiz.querySelector("details")?.addEventListener("toggle", () => dialogo?.setPosition?.({ height: "auto" }));
+        activarDialogo(raiz, actor, datos);
+      }
     });
   }
   if (!v || typeof v !== "object") return null;
@@ -346,12 +352,14 @@ export function prepararMensaje(mensaje, html) {
   const t = f.tirada;
   const dueno = game.user.isGM || (t ? mensaje.isAuthor && !!actorDe(t.actor.uuid)?.isOwner : false);
   const objetivo = actorDe(t?.objetivo?.uuid ?? f.dano?.uuid ?? f.pregunta?.uuid);
-  const permisos = { dueno, gm: game.user.isGM, objetivo: game.user.isGM || !!objetivo?.isOwner, rival: !dueno && !!miPersonaje(), oponente: game.user.isGM || (objetivo ? objetivo.isOwner : !mensaje.isAuthor && !!miPersonaje()) };
+  const permisos = { todos: true, dueno, gm: game.user.isGM, objetivo: game.user.isGM || !!objetivo?.isOwner, rival: !dueno && !!miPersonaje(), oponente: game.user.isGM || (objetivo ? objetivo.isOwner : !mensaje.isAuthor && !!miPersonaje()) };
   // El director activa en contra desde la misma tarjeta que controla.
   if (game.user.isGM && t && !t.cerrada) permisos.rival = true;
   for (const el of html.querySelectorAll("[data-para]")) if (!permisos[el.dataset.para]) el.remove();
   if (t && !t.cerrada && !dueno && !permisos.rival) html.querySelectorAll("button.bs-dado").forEach(b => { b.disabled = true; });
   html.querySelectorAll(".bs-botones").forEach(d => { if (!d.children.length) d.remove(); });
+  // El daño que ya se aplicó se ve en el propio botón: así no se aplica dos veces sin querer.
+  if (t && danoAplicado(mensaje)) html.querySelectorAll("[data-bs='danar']").forEach(b => { b.classList.add("bs-hecho"); b.classList.remove("bs-principal", "bs-peligro-boton"); b.textContent = `✓ ${tr("blacksad.UI.DanoAplicado")}`; });
 
   html.addEventListener("click", async ev => {
     const boton = ev.target.closest("[data-bs]");
@@ -370,6 +378,9 @@ export function prepararMensaje(mensaje, html) {
 }
 
 /** Personaje con el que actúa el usuario: su token seleccionado o su personaje asignado. */
+/** ¿Ya hay una tarjeta de daño, sin deshacer, que salió de esta tirada (para ese personaje)? */
+export const danoAplicado = (mensaje, uuid = null) => game.messages.some(m => { const d = m.getFlag(ID, "dano"); return d && d.tirada === mensaje.id && !d.deshecho && (!uuid || d.uuid === uuid); });
+
 export const miPersonaje = () => canvas.tokens?.controlled.find(t => t.actor?.isOwner && t.actor.type !== "escenario")?.actor ?? game.user.character ?? null;
 
 const ACCIONES = {
@@ -495,7 +506,28 @@ const ACCIONES = {
     const uno = t.modo === "peligro" ? actorDe(t.actor.uuid) : actorDe(t.objetivo?.uuid);
     const victimas = uno ? [uno] : (canvas.tokens?.controlled ?? []).map(x => x.actor).filter(a => a?.isOwner);
     if (!victimas.length) return ui.notifications.warn(tr("blacksad.UI.SeleccionaElTokenQueRecibeEl"));
-    for (const a of victimas) await dialogoDano(a, Number(ds.dano), { origen: t.arma?.nombre ?? t.peligro?.nombre ?? "", atacante: t.actor.uuid });
+    for (const a of victimas) {
+      if (danoAplicado(mensaje, a.uuid) && !(await DialogV2.confirm({ window: { title: tr("blacksad.UI.YaAplicadoTitulo") }, classes: CLASES, rejectClose: false, content: `<p>${tr("blacksad.UI.YaAplicado", { name: foundry.utils.escapeHTML(a.name) })}</p>` }))) continue;
+      await dialogoDano(a, Number(ds.dano), { origen: t.arma?.nombre ?? t.peligro?.nombre ?? "", atacante: t.actor.uuid, tirada: mensaje.id });
+    }
+  },
+
+  /** Vuelta atrás de un daño aplicado por error. */
+  async deshacer(mensaje) {
+    const d = copia(mensaje.getFlag(ID, "dano"));
+    const actor = actorDe(d.uuid);
+    if (!actor?.isOwner || d.deshecho) return;
+    await actor.deshacerDano(d);
+    if (mensaje.isOwner || game.user.isGM) return repintarDano(mensaje, actor, { ...d, deshecho: true });
+    return nota(actor, tr("blacksad.UI.DeshaceElDano"), `<p>${tr("blacksad.UI.NameVuelveAComoEstaba", { name: foundry.utils.escapeHTML(actor.name) })}</p>`, { flags: { deshecha: { mensaje: mensaje.id } } });
+  },
+
+  /** Tirada que pide el director desde la mesa del caso: cada jugador la hace con su personaje. */
+  async pedida(mensaje, ds) {
+    const p = mensaje.getFlag(ID, "pedida");
+    const actor = miPersonaje();
+    if (!actor) return ui.notifications.warn(tr("blacksad.UI.NecesitasUnPersonaje"));
+    return abrirTirada(actor, { caracteristica: p.caracteristica, dificultad: p.dificultad, asunto: p.asunto });
   },
 
   /** «No es tan grave como parece» (34, 46). */
@@ -620,6 +652,12 @@ export async function alCrearMensaje(mensaje) {
       const real = actor.system.heridas.find(h => h.id === d.herida)?.grado ?? 0;
       await repintarDano(m, actor, { ...d, grado: real, herida: real ? d.herida : null, aliviada: (d.aliviada ?? 0) + 1 });
     }
+  }
+  if (f.deshecha) {
+    const m = game.messages.get(f.deshecha.mensaje);
+    const d = copia(m?.getFlag(ID, "dano") ?? null);
+    const actor = actorDe(d?.uuid);
+    if (d && !d.deshecho && actor?.testUserPermission(mensaje.author, "OWNER")) await repintarDano(m, actor, { ...d, deshecho: true });
   }
   if (f.peticion) await aplicarEnContra(mensaje, f.peticion);
 }
@@ -768,14 +806,14 @@ export async function anotarAspecto(actor, { signo = "positivo", duracion = "esc
 }
 
 /** Confirma Protección, cobertura y Dureza antes de aplicar el daño. */
-export async function dialogoDano(actor, bruto, { origen = "", atacante = null } = {}) {
+export async function dialogoDano(actor, bruto, { origen = "", atacante = null, tirada = null } = {}) {
   const v = await DialogV2.wait({
     window: { title: tr("blacksad.UI.DanoAName", { name: actor.name }) }, classes: CLASES, position: { width: 420 }, rejectClose: false,
     content: await pintar("dialogo-dano", { actor, bruto, origen, proteccion: actor.system.proteccion, aguante: actor.system.aguante, dureza: actor.system.impulso === "dureza" }),
     buttons: [{ action: "ok", label: tr("blacksad.UI.AplicarDano"), icon: "fa-solid fa-burst", default: true, callback: (ev, b) => ({ bruto: Number(b.form.elements.bruto.value) || 0, proteccion: Number(b.form.elements.proteccion.value) || 0, dureza: !!b.form.elements.dureza?.checked }) }]
   });
   if (!v || typeof v !== "object") return;
-  return actor.recibirDano(v.bruto, { proteccion: v.proteccion, reduccion: v.dureza ? 10 : 0, origen, atacante });
+  return actor.recibirDano(v.bruto, { proteccion: v.proteccion, reduccion: v.dureza ? 10 : 0, origen, atacante, tirada });
 }
 
 registraDatos({ ETIQUETA, BS_IMPULSO });

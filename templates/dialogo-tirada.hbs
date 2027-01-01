@@ -23,10 +23,10 @@
   {{#if (eq modo "seduccion")}}<label class="bs-check"><input type="checkbox" name="sinAtractivo"> {{localize "blacksad.UI.NoLoEncuentraAtractivo2Fallos"}}</label>{{#if influjo}}<p class="bs-objetivo">{{localize "blacksad.UI.SeduccionesPrevias"}} <strong>{{influjo}}</strong> {{localize "blacksad.UI.ExitosAutomaticos"}}</p>{{/if}}{{/if}}
   {{#if amedrentado}}<label class="bs-check"><input type="checkbox" name="amedrentado" checked> {{localize "blacksad.UI.NombreNALaDificultadDe" nombre=amedrentado.nombre n=amedrentado.n}}</label>{{/if}}
   {{#if conTension}}
-  <fieldset class="bs-tension"><legend>{{localize "blacksad.UI.EncrucijadaMoral"}}</legend>{{#each encrucijadas}}<label><input type="radio" name="tension" value="{{i}}" {{#unless i}}checked{{/unless}}><span>{{label}}{{#if i}} <b>{{i}}</b>{{/if}}</span></label>{{/each}}</fieldset>
+  <fieldset class="bs-tension"><legend>{{localize "blacksad.UI.EncrucijadaMoral"}}</legend><div class="bs-segmentos">{{#each encrucijadas}}<label><input type="radio" name="tension" value="{{i}}" {{#unless i}}checked{{/unless}}><span>{{label}}{{#if i}} <b>{{i}}</b>{{/if}}</span></label>{{/each}}</div></fieldset>
   {{/if}}
 
-  <details class="bs-mas"><summary>{{localize "blacksad.UI.MasOpciones"}}</summary>
+  <details class="bs-mas" data-sync="mas"><summary>{{localize "blacksad.UI.MasOpciones"}}</summary>
     <label class="bs-campo"><span>{{localize "blacksad.UI.QueIntenta"}}</span><input type="text" name="asunto" placeholder="{{def.titulo}}"></label>
     <div class="bs-fila tres">
       <label class="bs-campo"><span>{{localize "blacksad.UI.FallosExtra"}}</span><input type="number" name="extra" value="{{fallosHeridas}}" min="0" max="9"></label>

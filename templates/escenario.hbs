@@ -1,9 +1,9 @@
 <div class="bs-pagina">
-  <header class="bs-cabecera">
-    <input class="bs-nombre" type="text" name="name" value="{{actor.name}}" aria-label="{{localize "blacksad.UI.Nombre"}}" {{#unless editable}}disabled{{/unless}}>
+  <header class="bs-cabecera bs-azoteas">
+    <textarea class="bs-nombre" name="name" rows="1" spellcheck="false" aria-label="{{localize "blacksad.UI.Nombre"}}" {{#unless editable}}disabled{{/unless}}>{{actor.name}}</textarea>
     <div class="bs-concepto dos">
-      <label><span>{{localize "blacksad.UI.Concepto"}}</span><input type="text" name="system.concepto" value="{{s.concepto}}" {{#unless editable}}disabled{{/unless}}></label>
-      <label><span>{{localize "blacksad.UI.Volumen"}}</span><input type="text" name="system.volumen" value="{{s.volumen}}" {{#unless editable}}disabled{{/unless}}></label>
+      <label><span>{{localize "blacksad.UI.Concepto"}}</span><textarea name="system.concepto" rows="1" {{#unless editable}}disabled{{/unless}}>{{s.concepto}}</textarea></label>
+      <label><span>{{localize "blacksad.UI.Volumen"}}</span><textarea name="system.volumen" rows="1" {{#unless editable}}disabled{{/unless}}>{{s.volumen}}</textarea></label>
     </div>
   </header>
   <div class="bs-cuerpo">

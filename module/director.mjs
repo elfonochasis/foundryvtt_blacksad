@@ -33,7 +33,9 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
       perseguir: PanelCaso.#perseguir,
       empezarProlongada: PanelCaso.#empezarProlongada,
       acabarProlongada: () => game.settings.set(ID, "prolongada", { activa: false }),
-      exito: PanelCaso.#exito
+      exito: PanelCaso.#exito,
+      pedirTirada: PanelCaso.#pedirTirada,
+      descansoGeneral: PanelCaso.#descansoGeneral
     }
   };
 
@@ -139,6 +141,29 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
       buttons: [{ action: "ok", label: tr("blacksad.UI.Empezar"), default: true, callback: (ev, x) => ({ nombre: x.form.elements.nombre.value.trim() || tr("blacksad.UI.AccionProlongada"), meta: Math.clamp(Number(x.form.elements.meta.value) || 1, 1, 30), limite: Number(x.form.elements.limite.value) || 0 }) }]
     });
     if (v && typeof v === "object") return game.settings.set(ID, "prolongada", { activa: true, exitos: 0, intentos: 0, ...v });
+  }
+
+  /** Pide la misma tirada a toda la mesa: cada jugador la hace desde el chat con su personaje. */
+  static async #pedirTirada() {
+    const op = (o, sel) => Object.entries(o).map(([k, v]) => `<option value="${k}" ${k === sel ? "selected" : ""}>${v}</option>`).join("");
+    const v = await DialogV2.wait({
+      window: { title: tr("blacksad.UI.PedirTiradaTitulo") }, classes: ["blacksad", "bs-dialogo"], position: { width: 420 }, rejectClose: false,
+      content: `<div class="bs-fila"><label class="bs-campo"><span>${tr("blacksad.UI.Caracteristica")}</span><select name="caracteristica">${op(Object.fromEntries(Object.entries(BS.caracteristicas).map(([k, c]) => [k, c.label])), "intelecto")}</select></label>
+        <label class="bs-campo"><span>${tr("blacksad.UI.Dificultad")}</span><select name="dificultad">${op(Object.fromEntries(BS.dificultades.map((d, i) => [i, `${i} · ${d}`])), "1")}</select></label></div>
+        <label class="bs-campo"><span>${tr("blacksad.UI.PedidaMotivo")}</span><input type="text" name="asunto"></label>`,
+      buttons: [{ action: "ok", label: tr("blacksad.UI.Pedir"), icon: "fa-solid fa-bullhorn", default: true, callback: (ev, b) => ({ caracteristica: b.form.elements.caracteristica.value, dificultad: Number(b.form.elements.dificultad.value), asunto: b.form.elements.asunto.value.trim() }) }]
+    });
+    if (!v || typeof v !== "object") return;
+    const car = BS.caracteristicas[v.caracteristica].label;
+    return nota(null, v.asunto || tr("blacksad.UI.PedidaTitulo"), `<p>${tr("blacksad.UI.PedidaCuerpo", { car, n: v.dificultad, dif: BS.dificultades[v.dificultad].toLowerCase() })}</p>`, { flags: { pedida: v }, botones: [{ bs: "pedida", texto: tr("blacksad.UI.TirarCar", { car }), para: "todos" }] });
+  }
+
+  /** Tras una escena de descanso, todo el reparto recupera Resistencia (46). */
+  static async #descansoGeneral() {
+    const cansados = game.users.filter(u => !u.isGM && u.character).map(u => u.character).filter(a => a.system.resistencia.value < a.system.resistencia.max);
+    if (!cansados.length) return ui.notifications.info(tr("blacksad.UI.NadieQueDescansar"));
+    for (const a of cansados) await a.descansar({ silencio: true });
+    return nota(null, tr("blacksad.UI.DescansoGeneralHecho"), `<p>${tr("blacksad.UI.DescansoGeneralCuerpo", { nombres: cansados.map(a => foundry.utils.escapeHTML(a.name)).join(", ") })}</p>`, { pag: 46 });
   }
 
   static #exito(ev, el) {

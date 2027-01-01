@@ -39,4 +39,7 @@ export function registraDatos(tablas) {
   if (globalThis.game?.i18n?.translations && Object.keys(game.i18n.translations).length) for (const [n, o] of Object.entries(tablas)) traduce(o, `${ID}.Datos.${n}`);
 }
 
-globalThis.Hooks?.once?.("i18nInit", () => { for (const [n, o] of Object.entries(registrados)) traduce(o, `${ID}.Datos.${n}`); });
+globalThis.Hooks?.once?.("i18nInit", () => {
+  // Páginas y viñetas en el rastreador: el idioma del núcleo carga después y pisaría COMBAT.* si viniera en el fichero.
+  const propio = game.i18n.translations?.[ID]?.Combate ?? game.i18n._fallback?.[ID]?.Combate;
+  if (propio) Object.assign(game.i18n.translations.COMBAT ??= {}, propio); for (const [n, o] of Object.entries(registrados)) traduce(o, `${ID}.Datos.${n}`); });

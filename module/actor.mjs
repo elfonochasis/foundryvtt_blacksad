@@ -132,7 +132,7 @@ export class BSActor extends Actor {
    * Aplica daño: resta la Protección, baja la Resistencia y calcula la herida.
    * @param {number} bruto  Daño antes de protecciones.
    */
-  async recibirDano(bruto, { proteccion = this.system.proteccion, reduccion = 0, origen = "", atacante = null } = {}) {
+  async recibirDano(bruto, { proteccion = this.system.proteccion, reduccion = 0, origen = "", atacante = null, tirada = null } = {}) {
     const s = this.system;
     const dano = Math.max(0, bruto - proteccion - reduccion);
     const grado = R.gravedad(dano, s.aguante);
@@ -148,7 +148,19 @@ export class BSActor extends Actor {
     }
     if (reduccion && s.impulso === "dureza") cambios["system.impulso"] = "";
     await this.update(cambios);
-    return tarjetaDano(this, { bruto, proteccion, reduccion, dano, grado, herida: herida?.id ?? null, restante, origen, atacante });
+    return tarjetaDano(this, { bruto, proteccion, reduccion, dano, grado, herida: herida?.id ?? null, restante, origen, atacante, tirada, antes: { resistencia: antes } });
+  }
+
+  /** Vuelta atrás de un daño aplicado por error: devuelve la Resistencia y quita la herida que causó, con el grado que tenga ahora. */
+  async deshacerDano(d) {
+    const s = this.system;
+    const heridas = s.toObject().heridas;
+    const h = heridas.find(x => x.id === d.herida);
+    const salud = Math.max(0, s.salud - (h?.grado ?? 0));
+    return this.update({
+      "system.heridas": heridas.filter(x => x !== h), "system.salud": salud,
+      "system.resistencia.value": Math.min(Math.max(s.resistencia.value, d.antes?.resistencia ?? s.resistencia.value), R.maxResistencia(s.aguante, salud))
+    });
   }
 
   /** «No es tan grave como parece»: un nivel menos de herida por punto de Superación (34, 46). */

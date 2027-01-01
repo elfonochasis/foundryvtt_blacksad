@@ -2,6 +2,7 @@ import { BS, ID, RUTA, icono } from "./config.mjs";
 import { abrirEncrucijada, abrirTirada, anotarAspecto, elementoNarrativo } from "./tirada.mjs";
 import { ponerEnEscena } from "./director.mjs";
 import { t as tr, registraDatos } from "./i18n.mjs";
+import { unaVezCada } from "./uno-a-uno.mjs";
 
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -25,13 +26,29 @@ class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
   };
 
   get actor() { return this.document; }
+
+  async _onRender(ctx, opciones) {
+    await super._onRender(ctx, opciones);
+    unaLinea(this.element);
+  }
+}
+
+/** Nombres y conceptos largos: el campo crece hacia abajo en vez de cortarse. Intro confirma, no parte la línea. */
+function unaLinea(raiz) {
+  const crece = typeof CSS !== "undefined" && CSS.supports?.("field-sizing", "content");
+  for (const el of raiz.querySelectorAll("textarea[rows='1']")) {
+    const ajusta = () => { if (!crece) { el.style.height = "auto"; el.style.height = `${el.scrollHeight}px`; } };
+    el.addEventListener("keydown", ev => { if (ev.key === "Enter") { ev.preventDefault(); el.blur(); } });
+    el.addEventListener("input", () => { if (/[\r\n]/.test(el.value)) el.value = el.value.replace(/\s*[\r\n]+\s*/g, " "); ajusta(); });
+    ajusta();
+  }
 }
 
 export class HojaPersonaje extends HojaBase {
   static DEFAULT_OPTIONS = {
     classes: ["bs-personaje"],
     position: { width: 800, height: 860 },
-    actions: {
+    actions: unaVezCada({
       editar: HojaPersonaje.#editar,
       caracteristica: HojaPersonaje.#caracteristica,
       rasgo: HojaPersonaje.#rasgo,
@@ -52,7 +69,7 @@ export class HojaPersonaje extends HojaBase {
       quitarImpulso() { return this.actor.update({ "system.impulso": "" }); },
       compendio: (ev, el) => game.packs.get(`${ID}.${el.dataset.pack}`)?.render({ force: true }),
       terminar: HojaPersonaje.#terminar
-    }
+    })
   };
 
   static PARTS = { hoja: { template: `${RUTA}/templates/personaje.hbs`, scrollable: [""] } };
@@ -70,7 +87,7 @@ export class HojaPersonaje extends HojaBase {
     const circulos = (valor, max) => Array.from({ length: Math.max(max, valor) }, (_, i) => ({ n: i + 1, lleno: i < valor }));
     const impulsos = await this.#impulsos();
     return Object.assign(ctx, {
-      actor, s, fuente: actor._source.system, edicion, editable: this.isEditable, principal: actor.esPrincipal,
+      actor, s, fuente: actor._source.system, nombreClase: actor.name.length > 34 ? "nombre-largo" : actor.name.length > 18 ? "nombre-medio" : "", edicion, editable: this.isEditable, principal: actor.esPrincipal,
       tinta: actor.esPrincipal ? s.moralidad : 1,
       caracteristicas: Object.entries(BS.caracteristicas).map(([k, c]) => ({
         k, ...c, valor: s.caracteristicas[k].value,
@@ -82,7 +99,7 @@ export class HojaPersonaje extends HojaBase {
       armas: de("arma").map(i => ({ id: i.id, name: i.name, img: i.img, alcance: BS.alcances[i.system.alcance].label, dano: i.system.base === "fortaleza" ? s.caracteristicas.fortaleza.value + i.system.valor : i.system.valor })),
       protecciones: de("proteccion"), posesiones: de("posesion"),
       punos: s.caracteristicas.fortaleza.value,
-      resistencia: { ...s.resistencia, pct: s.resistencia.max ? Math.round(s.resistencia.value / s.resistencia.max * 100) : 0 },
+      resistencia: { ...s.resistencia, pct: s.resistencia.max ? Math.round(s.resistencia.value / s.resistencia.max * 100) : 0, bajo: s.resistencia.value * 4 <= s.resistencia.max },
       superacion: actor.esPrincipal ? circulos(s.superacion, 10) : null,
       instinto: actor.esPrincipal ? circulos(s.instinto, 5) : null,
       moral: actor.esPrincipal ? BS.moralidad[s.moralidad]?.[1] : null,
@@ -196,11 +213,15 @@ export class HojaPersonaje extends HojaBase {
   static async #impulso(ev, el) { return this.actor.activarImpulso(await fromUuid(el.dataset.uuid)); }
 
   static async #terminar() {
+    const estado = this.actor.estadoCreacion;
+    const falta = estado && !estado.completo ? `<p>${tr("blacksad.UI.FaltaParaEmpezar")}</p><ul class="bs-falta">${estado.pasos.filter(p => !p.hecho).map(p => `<li><strong>${p.texto}</strong>: ${foundry.utils.escapeHTML(p.detalle)}</li>`).join("")}</ul>` : "";
+    // Un personaje a medias solo entra en juego con el visto bueno del director.
+    if (falta && !game.user.isGM) return DialogV2.prompt({ window: { title: tr("blacksad.UI.EmpezarAJugar") }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false, content: `<p>${tr("blacksad.UI.SoloElDirectorIncompleto")}</p>${falta}` });
     const c = this.actor.system.caracteristicas;
     const base = c.voluntad.value + c.intelecto.value;
     const v = await DialogV2.wait({
       window: { title: tr("blacksad.UI.EmpezarAJugar") }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false,
-      content: `<p>${tr("blacksad.UI.LaConcienciaInicialEsVoluntadIntelecto")}</p>
+      content: `${falta}<p>${tr("blacksad.UI.LaConcienciaInicialEsVoluntadIntelecto")}</p>
         ${[-1, 0, 1, 2].filter(x => base - x >= 0 && base - x <= 10).map(x => `<label class="bs-check"><input type="radio" name="cambio" value="${x}" ${x === 0 ? "checked" : ""}> ${tr("blacksad.UI.ConcienciaXInstintoX2", { x: base - x, x2: 2 + x })}</label>`).join("")}`,
       buttons: [{ action: "ok", label: tr("blacksad.UI.Empezar"), default: true, callback: (ev, b) => ({ cambio: Number(b.form.elements.cambio.value) }) }]
     });

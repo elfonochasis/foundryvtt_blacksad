@@ -48,6 +48,10 @@ Hooks.once("init", () => {
 Hooks.on("renderChatMessageHTML", prepararMensaje);
 Hooks.on("createChatMessage", alCrearMensaje);
 Hooks.on("updateChatMessage", alActualizarMensaje);
+// Al aplicar o deshacer un daño, la tirada de la que salió vuelve a pintarse para marcar su botón.
+const repintaTirada = m => { const origen = game.messages.get(m.flags?.blacksad?.dano?.tirada); if (origen) ui.chat?.updateMessage?.(origen); };
+Hooks.on("createChatMessage", repintaTirada);
+Hooks.on("updateChatMessage", repintaTirada);
 Hooks.on("renderCombatTracker", vestirRastreador);
 Hooks.on("updateActor", refrescarPanel);
 Hooks.on("preCreateActor", alImportarActor);

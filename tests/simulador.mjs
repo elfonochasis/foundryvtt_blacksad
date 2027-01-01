@@ -134,7 +134,7 @@ export async function cargar() {
   for (const [k, v] of Object.entries({ escena: { nombre: "", concepto: "", descriptores: [] }, persecucion: { activa: false }, prolongada: { activa: false }, complementariosA1: false })) ajustes.set(k, v);
   simulador.alCrear = tirada.alCrearMensaje;
   simulador.alActualizar = tirada.alActualizarMensaje;
-  return { BSActor, BSItem, ...tirada, ...hojas };
+  return { BSActor, BSItem, ...tirada, ...hojas, ...(await import("../module/tarjetas.mjs")) };
 }
 
 export const leerPack = pack => fs.readdirSync(`${raiz}packs-src/${pack}`).map(f => JSON.parse(fs.readFileSync(`${raiz}packs-src/${pack}/${f}`, "utf8")));

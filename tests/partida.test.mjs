@@ -228,3 +228,41 @@ test("creación: faltan pasos y las puntuaciones iniciales salen solas (11-18)",
   await a.terminarCreacion(1);
   assert.deepEqual([a.system.conciencia, a.system.superacion, a.system.instinto, a.system.resistencia.value], [6, 6, 3, 15]);
 });
+
+test("un daño aplicado no se repite sin avisar, y deshacerlo deja al herido como estaba", async () => {
+  con(director);
+  const a = crear("John Blacksad"); const ribs = crear("Ribs");
+  director.targets.clear();
+  director.targets.add({ actor: ribs, name: "Ribs", document: { uuid: ribs.uuid } });
+  const m = await tirar(a, { modo: "ataque" }, v({ defensa: "2", alcance: "inmediato" }), [4, 5, 6, 2, 3, 3]);
+  await pulsar(m, "cerrar");
+  const antes = [ribs.system.resistencia.value, ribs.system.salud, ribs.system.heridas.length];
+  assert.equal(B.danoAplicado(m), false);
+  sim.respuestas.push({ bruto: 12, proteccion: 1, dureza: false });
+  await pulsar(m, "danar", { dano: "12" });
+  const tarjeta = ultimo();
+  assert.equal(B.danoAplicado(m, ribs.uuid), true);
+  assert.equal(ribs.system.heridas.length, 1);
+  // Segundo clic: pregunta, y al decir que no, no hace nada.
+  const r = ribs.system.resistencia.value;
+  sim.respuestas.push(false);
+  await pulsar(m, "danar", { dano: "12" });
+  assert.equal(ribs.system.resistencia.value, r);
+  await pulsar(tarjeta, "deshacer");
+  assert.deepEqual([ribs.system.resistencia.value, ribs.system.salud, ribs.system.heridas.length], antes);
+  assert.equal(tarjeta.getFlag("blacksad", "dano").deshecho, true);
+  assert.equal(B.danoAplicado(m), false);
+});
+
+test("la tirada que pide el director se abre con su característica y su dificultad", async () => {
+  con(director);
+  const a = crear("John Blacksad", iconicos, jugador);
+  const m = await B.nota(null, "Aguantar", "<p>…</p>", { flags: { pedida: { caracteristica: "voluntad", dificultad: 2, asunto: "Aguantar" } }, botones: [{ bs: "pedida", texto: "Tirar", para: "todos" }] });
+  con(jugador); jugador.character = a;
+  sim.respuestas.push(v({ caracteristica: "voluntad", dificultad: 2 }));
+  await pulsar(m, "pedida");
+  const t = T(ultimo());
+  assert.equal(t.caracteristica, "voluntad");
+  assert.equal(t.fallos.find(f => f.n === 2)?.n, 2);
+  con(director);
+});

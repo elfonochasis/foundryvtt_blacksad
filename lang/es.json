@@ -16,17 +16,6 @@
       "impulso": "Impulso"
     }
   },
-  "COMBAT": {
-    "Round": "Página {round}",
-    "RoundNext": "Página siguiente",
-    "RoundPrev": "Página anterior",
-    "TurnNext": "Viñeta siguiente",
-    "TurnPrev": "Viñeta anterior",
-    "Rounds": "Páginas",
-    "Turn": "Viñeta",
-    "Turns": "Viñetas",
-    "TurnEnd": "Terminar viñeta"
-  },
   "blacksad": {
     "UI": {
       "DanoDeDano": "{dano} de daño",
@@ -436,7 +425,34 @@
       "DanoAName": "Daño a {name}",
       "AplicarDano": "Aplicar daño",
       "Situacion": "Situación",
-      "Implicito": "Implícito"
+      "Implicito": "Implícito",
+      "HaceFaltaConciencia6": "Hace falta Conciencia 6 o menos",
+      "VacioHitos": "Vivencias que lo han marcado. Al crearlo se eligen cuatro.",
+      "VacioComplicacion": "El enemigo interior que lo limita.",
+      "PedirUnaTirada": "Pedir una tirada",
+      "PedirTiradaPista": "Publica en el chat un botón para que cada jugador tire con su personaje.",
+      "DescansoGeneral": "Descanso para todos",
+      "DescansoGeneralPista": "Tras una escena de descanso, todo el reparto recupera la Resistencia que le permite su salud.",
+      "PedirTiradaTitulo": "Pedir una tirada a la mesa",
+      "PedidaTitulo": "El director pide una tirada",
+      "PedidaCuerpo": "<strong>{car}</strong>, dificultad {n} ({dif}).",
+      "PedidaMotivo": "Para qué (opcional)",
+      "TirarCar": "Tirar {car}",
+      "Pedir": "Pedir",
+      "NecesitasUnPersonaje": "Selecciona tu ficha o pide al director que te asigne un personaje.",
+      "DescansoGeneralHecho": "El reparto descansa",
+      "DescansoGeneralCuerpo": "Recuperan Resistencia: {nombres}.",
+      "NadieQueDescansar": "Nadie del reparto necesita descansar.",
+      "Deshacer": "Deshacer",
+      "DeshacerPista": "Devuelve la Resistencia, la salud y la herida a como estaban antes de este daño.",
+      "DanoDeshecho": "Daño deshecho",
+      "DanoAplicado": "Daño aplicado",
+      "YaAplicadoTitulo": "Este daño ya se aplicó",
+      "YaAplicado": "Ya se aplicó este daño a {name}. ¿Aplicarlo otra vez?",
+      "DeshaceElDano": "Deshace el daño",
+      "NameVuelveAComoEstaba": "{name} vuelve a como estaba antes del golpe.",
+      "FaltaParaEmpezar": "Aún falta por completar:",
+      "SoloElDirectorIncompleto": "La creación está incompleta. Termínala o pide al director que dé el visto bueno."
     },
     "Datos": {
       "_": {
@@ -699,6 +715,17 @@
         "amenazador": "Impulso: Amenazador",
         "embelesar": "Impulso: Embelesar"
       }
+    },
+    "Combate": {
+      "Round": "Página {round}",
+      "RoundNext": "Página siguiente",
+      "RoundPrev": "Página anterior",
+      "TurnNext": "Viñeta siguiente",
+      "TurnPrev": "Viñeta anterior",
+      "Rounds": "Páginas",
+      "Turn": "Viñeta",
+      "Turns": "Viñetas",
+      "TurnEnd": "Terminar viñeta"
     }
   }
 }
