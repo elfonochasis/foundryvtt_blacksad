@@ -88,7 +88,7 @@ export class HojaPersonaje extends HojaBase {
     const edicion = this.isEditable && (this._edicion ?? s.creacion);
     const de = tipo => actor.itemTypes[tipo].slice().sort((a, b) => a.sort - b.sort);
     const rasgos = de("rasgo");
-    const circulos = (valor, max) => Array.from({ length: Math.max(max, valor) }, (_, i) => ({ n: i + 1, lleno: i < valor }));
+    const circulos = (valor, max) => Array.from({ length: Math.min(200, Math.max(max, valor)) }, (_, i) => ({ n: i + 1, lleno: i < valor }));
     const impulsos = await this.#impulsos();
     return Object.assign(ctx, {
       actor, s, fuente: actor._source.system, nombreClase: actor.name.length > 34 ? "nombre-largo" : actor.name.length > 18 ? "nombre-medio" : "", edicion, editable: this.isEditable, principal: actor.esPrincipal,

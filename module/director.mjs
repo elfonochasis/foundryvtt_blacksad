@@ -54,7 +54,7 @@ export class PanelCaso extends HandlebarsApplicationMixin(ApplicationV2) {
         final: { atrapado: tr("blacksad.UI.LoHaDetenido"), huido: tr("blacksad.UI.LeHaDadoEsquinazo") }[p.fin] ?? null,
         detener: p.distancia === 0, puede: !p.fin && perseguidor?.isOwner
       } : null,
-      prolongada: x.activa ? { ...x, casillas: Array.from({ length: x.meta }, (_, i) => i < x.exitos), hecha: x.exitos >= x.meta, agotada: x.limite && x.intentos >= x.limite && x.exitos < x.meta } : null,
+      prolongada: x.activa ? { ...x, casillas: Array.from({ length: Math.min(200, x.meta) }, (_, i) => i < x.exitos), hecha: x.exitos >= x.meta, agotada: x.limite && x.intentos >= x.limite && x.exitos < x.meta } : null,
       reparto: game.actors.filter(a => a.type === "personaje" && a.hasPlayerOwner && (gm || a.isOwner)).map(a => ({
         uuid: a.uuid, nombre: a.name, img: a.img, s: a.system, salud: BS.salud[a.system.salud], mal: a.system.salud > 1 || a.system.incapacitado
       }))
