@@ -5,6 +5,7 @@ import { t as tr, registraDatos } from "./i18n.mjs";
 import { cigarro } from "./cigarro.mjs";
 import { unaVezCada } from "./uno-a-uno.mjs";
 
+import { delFormulario } from "./guardado.mjs";
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
 const TextEditor = foundry.applications.ux.TextEditor.implementation;
@@ -19,6 +20,8 @@ async function elegirImagen() {
 const NUEVO = { rasgo: "Rasgo nuevo", hito: "Hito nuevo", complicacion: "Complicación nueva", arma: "Arma nueva", proteccion: "Protección nueva", posesion: "Posesión nueva", impulso: "Impulso nuevo" };
 
 class HojaBase extends HandlebarsApplicationMixin(ActorSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: ["blacksad", "bs-hoja"],
     window: { resizable: true },
@@ -255,6 +258,8 @@ export class HojaEscenario extends HojaBase {
 }
 
 export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
+  /** Lo que el esquema rechazaría se ajusta o se queda como estaba: un solo valor malo no puede dejar la hoja sin guardar. */
+  _processFormData(ev, form, fd) { return delFormulario(this, super._processFormData(ev, form, fd)); }
   static DEFAULT_OPTIONS = {
     classes: ["blacksad", "bs-hoja", "bs-objeto"], position: { width: 460, height: 480 },
     window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
