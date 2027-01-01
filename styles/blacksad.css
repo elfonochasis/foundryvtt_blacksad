@@ -161,16 +161,25 @@
 /* Resistencia y salud */
 .bs-resistencia { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; font: 400 20px/1 var(--mano); }
 .blacksad .bs-resistencia input[type="text"][data-resistencia] { width: 58px; font-size: 32px; line-height: 1; text-align: center; font-variant-numeric: tabular-nums; }
-/* La Resistencia es un cigarrillo que se consume */
-.bs-cigarro { flex-basis: 100%; display: flex; align-items: stretch; height: 16px; margin: 10px 0 4px; position: relative; }
-.bs-cigarro::after { content: ""; flex: 1; align-self: flex-end; border-bottom: 2px dotted rgb(28 28 29 / .4); margin: 0 0 6px 4px; }
-.bs-filtro { flex: 0 0 34px; border: 2px solid var(--tinta); background: repeating-linear-gradient(90deg, rgb(28 28 29 / .55) 0 1px, var(--lavado) 1px 4px); }
-.bs-papel { flex: 0 0 calc((100% - 52px) * var(--v) / 100); border: solid var(--tinta); border-width: 2px 0; background: var(--blanco); transition: flex-basis .35s ease-out; }
-.bs-ceniza { flex: 0 0 14px; position: relative; border: 2px solid var(--tinta); border-left-width: 1px; border-radius: 0 7px 7px 0; background: radial-gradient(circle at 3px 4px, var(--tinta) 0 1.2px, transparent 1.6px) 0 0 / 5px 5px, #a9a8a4; }
-.bs-cigarro.bajo .bs-ceniza { background-color: var(--rojo); border-color: var(--rojo); }
-.bs-cigarro.apagado .bs-ceniza { background: var(--tinta); }
-.bs-humo { position: absolute; left: -4px; bottom: calc(100% + 1px); width: 28px; height: 44px; fill: none; stroke: var(--gris); stroke-width: 2; stroke-linecap: round; opacity: .5; pointer-events: none; overflow: visible; }
-.bs-cigarro.apagado .bs-humo { display: none; }
+/* La Resistencia es un cigarrillo en escorzo que se consume (module/cigarro.mjs) */
+.bs-cigarro { flex: 0 0 100%; width: 100%; max-width: 290px; height: auto; margin: -8px 0 0; overflow: visible; pointer-events: none; stroke-linejoin: round; stroke-linecap: round; }
+.bs-cigarro .sombra { fill: rgb(28 28 29 / .2); }
+.bs-cigarro .papel { fill: var(--blanco); }
+.bs-cigarro .corcho { fill: #b9b5a8; }
+.bs-cigarro .ceniza { fill: #a9a8a4; }
+.bs-cigarro :is(.negro, .motas, .boca) { fill: var(--tinta); }
+.bs-cigarro .mota { fill: var(--gris); }
+.bs-cigarro .faja { fill: var(--blanco); }
+.bs-cigarro :is(.trama, .grieta) { fill: none; stroke: var(--tinta); stroke-width: .8; }
+.bs-cigarro .contorno { fill: none; stroke: var(--tinta); stroke-width: 2.2; }
+.bs-cigarro .boca { stroke: var(--tinta); stroke-width: 2.2; }
+.bs-cigarro .ascua { fill: #a9a8a4; }
+.bs-cigarro .nucleo { fill: var(--blanco); }
+.bs-cigarro .hueco { fill: none; stroke: rgb(28 28 29 / .45); stroke-width: 1.8; stroke-dasharray: .1 5; }
+.bs-cigarro .humo { fill: rgb(87 86 90 / .5); }
+.bs-cigarro .humo.fino { fill: rgb(87 86 90 / .32); }
+.bs-cigarro.bajo .ascua { fill: var(--rojo); }
+.bs-cigarro.apagado :is(.ascua, .nucleo) { fill: var(--tinta); }
 .bs-mini { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .blacksad .window-content .bs-mini button, .blacksad .window-content .bs-creacion button, .blacksad .window-content .bs-acciones button, .blacksad .window-content .bs-principal {
   border: 2px solid var(--tinta); padding: 3px 9px 4px; font: 400 17px/1.1 var(--rotulo); background: var(--blanco); white-space: nowrap;

@@ -2,6 +2,7 @@ import { BS, ID, RUTA, icono } from "./config.mjs";
 import { abrirEncrucijada, abrirTirada, anotarAspecto, elementoNarrativo } from "./tirada.mjs";
 import { ponerEnEscena } from "./director.mjs";
 import { t as tr, registraDatos } from "./i18n.mjs";
+import { cigarro } from "./cigarro.mjs";
 import { unaVezCada } from "./uno-a-uno.mjs";
 
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -99,7 +100,7 @@ export class HojaPersonaje extends HojaBase {
       armas: de("arma").map(i => ({ id: i.id, name: i.name, img: i.img, alcance: BS.alcances[i.system.alcance].label, dano: i.system.base === "fortaleza" ? s.caracteristicas.fortaleza.value + i.system.valor : i.system.valor })),
       protecciones: de("proteccion"), posesiones: de("posesion"),
       punos: s.caracteristicas.fortaleza.value,
-      resistencia: { ...s.resistencia, pct: s.resistencia.max ? Math.round(s.resistencia.value / s.resistencia.max * 100) : 0, bajo: s.resistencia.value * 4 <= s.resistencia.max },
+      resistencia: { ...s.resistencia, dibujo: cigarro(s.resistencia.max ? s.resistencia.value / s.resistencia.max * 100 : 0) },
       superacion: actor.esPrincipal ? circulos(s.superacion, 10) : null,
       instinto: actor.esPrincipal ? circulos(s.instinto, 5) : null,
       moral: actor.esPrincipal ? BS.moralidad[s.moralidad]?.[1] : null,

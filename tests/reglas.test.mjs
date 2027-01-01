@@ -101,3 +101,10 @@ test("intimidar entre 0 y 4 (53)", () => {
   assert.equal(R.dificultadIntimidar([-1, -1]), 0);
   assert.equal(R.dificultadIntimidar([1, 1, 1, 1]), 4);
 });
+
+test("el cigarrillo de la Resistencia se dibuja con cualquier valor", async () => {
+  const { cigarro } = await import("../module/cigarro.mjs");
+  for (const v of [0, 1, 25, 50, 100, 140, NaN]) assert.doesNotMatch(cigarro(v), /NaN|undefined|Infinity/);
+  assert.match(cigarro(0), /apagado/); assert.doesNotMatch(cigarro(0), /class="humo/);
+  assert.match(cigarro(25), /bajo/); assert.doesNotMatch(cigarro(26), /bajo/);
+});

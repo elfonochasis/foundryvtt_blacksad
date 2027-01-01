@@ -24,7 +24,7 @@
         <h2>{{localize "blacksad.UI.Resistencia"}}</h2>
         <div class="bs-resistencia">
           <input type="text" data-resistencia value="{{resistencia.value}}" aria-label="{{localize "blacksad.UI.ResistenciaActual"}}" data-tooltip="{{localize "blacksad.UI.Escribe5ParaRestarO5"}}" inputmode="numeric" {{#unless editable}}disabled{{/unless}}><span>/ {{resistencia.max}}</span>
-          <div class="bs-cigarro {{#unless resistencia.value}}apagado{{/unless}} {{#if resistencia.bajo}}bajo{{/if}}" style="--v: {{resistencia.pct}}" role="presentation"><i class="bs-filtro"></i><i class="bs-papel"></i><i class="bs-ceniza"><svg class="bs-humo" viewBox="0 0 44 70" aria-hidden="true"><path d="M10 68c-9-12 12-16 5-30S30 18 17 2"/><path d="M20 68c8-10-8-18 2-30s-6-16 6-26"/></svg></i></div>
+          {{{resistencia.dibujo}}}
           {{#if editable}}<div class="bs-mini"><button type="button" data-action="descansar" data-tooltip="{{localize "blacksad.UI.TrasUnaEscenaDeDescansoAl"}}">{{localize "blacksad.UI.Descansar"}}</button><button type="button" data-action="flaqueza" data-tooltip="{{localize "blacksad.UI.N1SuperacionRecuperaLaMitadDe"}}">{{localize "blacksad.UI.SacarFuerzas"}}</button></div>{{/if}}
         </div>
       </section>
