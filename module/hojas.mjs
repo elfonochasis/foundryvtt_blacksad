@@ -1,6 +1,7 @@
 import { BS, ID, RUTA, icono } from "./config.mjs";
 import { abrirEncrucijada, abrirTirada, anotarAspecto, elementoNarrativo } from "./tirada.mjs";
 import { ponerEnEscena } from "./director.mjs";
+import { t as tr, registraDatos } from "./i18n.mjs";
 
 const { DialogV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2, ItemSheetV2 } = foundry.applications.sheets;
@@ -172,7 +173,7 @@ export class HojaPersonaje extends HojaBase {
   static async #borrar(ev, el) {
     const item = this.#item(el);
     if (!item) return;
-    const ok = ev.shiftKey || item.type === "aspecto" || await DialogV2.confirm({ window: { title: `Eliminar ${BS.tiposItem[item.type].toLowerCase()}` }, classes: ["blacksad", "bs-dialogo"], rejectClose: false, content: `<p>¿Eliminar «${foundry.utils.escapeHTML(item.name)}» de ${foundry.utils.escapeHTML(this.actor.name)}?</p>` });
+    const ok = ev.shiftKey || item.type === "aspecto" || await DialogV2.confirm({ window: { title: tr("blacksad.UI.EliminarP", { p: BS.tiposItem[item.type].toLowerCase() }) }, classes: ["blacksad", "bs-dialogo"], rejectClose: false, content: `<p>${tr("blacksad.UI.EliminarNameDeName2", { name: foundry.utils.escapeHTML(item.name), name2: foundry.utils.escapeHTML(this.actor.name) })}</p>` });
     if (ok) return item.delete();
   }
 
@@ -198,10 +199,10 @@ export class HojaPersonaje extends HojaBase {
     const c = this.actor.system.caracteristicas;
     const base = c.voluntad.value + c.intelecto.value;
     const v = await DialogV2.wait({
-      window: { title: "Empezar a jugar" }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false,
-      content: `<p>La Conciencia inicial es Voluntad + Intelecto, y la Superación es igual a la Conciencia. Con el visto bueno del director de juego puedes cambiar puntos entre Conciencia e Instinto.</p>
-        ${[-1, 0, 1, 2].filter(x => base - x >= 0 && base - x <= 10).map(x => `<label class="bs-check"><input type="radio" name="cambio" value="${x}" ${x === 0 ? "checked" : ""}> Conciencia ${base - x}, Instinto ${2 + x}</label>`).join("")}`,
-      buttons: [{ action: "ok", label: "Empezar", default: true, callback: (ev, b) => ({ cambio: Number(b.form.elements.cambio.value) }) }]
+      window: { title: tr("blacksad.UI.EmpezarAJugar") }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false,
+      content: `<p>${tr("blacksad.UI.LaConcienciaInicialEsVoluntadIntelecto")}</p>
+        ${[-1, 0, 1, 2].filter(x => base - x >= 0 && base - x <= 10).map(x => `<label class="bs-check"><input type="radio" name="cambio" value="${x}" ${x === 0 ? "checked" : ""}> ${tr("blacksad.UI.ConcienciaXInstintoX2", { x: base - x, x2: 2 + x })}</label>`).join("")}`,
+      buttons: [{ action: "ok", label: tr("blacksad.UI.Empezar"), default: true, callback: (ev, b) => ({ cambio: Number(b.form.elements.cambio.value) }) }]
     });
     if (!v || typeof v !== "object") return;
     this._edicion = null;
@@ -247,8 +248,10 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
       item: i, s: i.system, editable: this.isEditable, tipo: BS.tiposItem[i.type], es: { [i.type]: true },
       caracteristicas: Object.fromEntries(Object.entries(BS.caracteristicas).map(([k, v]) => [k, v.label])),
       alcances: Object.fromEntries(Object.entries(BS.alcances).map(([k, v]) => [k, `${v.label} (${v.distancia})`])),
-      bases: { fortaleza: "Fortaleza más", fijo: "Fijo" }, signos: BS.signos, duraciones: BS.duraciones,
+      bases: { fortaleza: tr("blacksad.UI.FortalezaMas"), fijo: tr("blacksad.UI.Fijo") }, signos: BS.signos, duraciones: BS.duraciones,
       descripcionHTML: await enriquecer(i, i.system.descripcion)
     });
   }
 }
+
+registraDatos({ NUEVO });

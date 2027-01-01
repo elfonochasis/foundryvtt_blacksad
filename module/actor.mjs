@@ -1,6 +1,7 @@
 import { BS, ID, icono } from "./config.mjs";
 import * as R from "./reglas.mjs";
 import { nota, tarjetaDano } from "./tarjetas.mjs";
+import { t } from "./i18n.mjs";
 
 const ICONOS_ITEM = { arma: "arma-revolver", proteccion: "prot-chaqueta", posesion: "posesion", hito: "hito", complicacion: "complicacion", impulso: "impulso", aspecto: "aspecto-positivo", rasgo: "rasgo-fortaleza" };
 
@@ -56,9 +57,9 @@ export class BSActor extends Actor {
   /** Aspectos propios que pueden activarse. */
   get aspectos() {
     const s = this.system;
-    const lista = [["Especie", s.especie], ["Ocupación", s.ocupacion], ["Condición", s.condicion]]
+    const lista = [[t("blacksad.UI.Especie"), s.especie], [t("blacksad.UI.Ocupacion"), s.ocupacion], [t("blacksad.UI.Condicion"), s.condicion]]
       .filter(([, v]) => v).map(([tipo, nombre]) => ({ tipo, nombre }));
-    const tipos = { rasgo: "Rasgo", hito: "Hito", complicacion: "Complicación", aspecto: "Temporal" };
+    const tipos = { rasgo: t("blacksad.UI.Rasgo"), hito: t("blacksad.UI.Hito"), complicacion: t("blacksad.UI.Complicacion"), aspecto: t("blacksad.UI.Temporal") };
     for (const i of this.items) if (tipos[i.type]) lista.push({ tipo: tipos[i.type], nombre: i.name, id: i.id, signo: i.system.signo });
     return lista;
   }
@@ -67,7 +68,7 @@ export class BSActor extends Actor {
   async gastarSuperacion(cantidad = 1) {
     if (!this.esPrincipal) return true;
     if (this.system.superacion < cantidad) {
-      ui.notifications.warn(`${this.name} no tiene suficientes puntos de Superación.`);
+      ui.notifications.warn(t("blacksad.UI.NameNoTieneSuficientesPuntosDe", { name: this.name }));
       return false;
     }
     await this.update({ "system.superacion": this.system.superacion - cantidad });
@@ -90,7 +91,7 @@ export class BSActor extends Actor {
     const { conciencia, superacion } = this.system;
     if (conciencia <= 0) return;
     await this.update({ "system.conciencia": conciencia - 1, "system.superacion": Math.max(0, superacion - 1) });
-    if (conciencia === 1) await nota(this, "Toca fondo", `<p>La Conciencia de ${this.name} ha llegado a 0. Si no se redime antes de que termine el volumen, dejará de ser un personaje jugador.</p>`, { pag: 33 });
+    if (conciencia === 1) await nota(this, t("blacksad.UI.TocaFondo"), `<p>${t("blacksad.UI.LaConcienciaDeNameHaLlegado", { name: this.name })}</p>`, { pag: 33 });
   }
 
   /* -------- Creación (11-18) -------- */
@@ -101,20 +102,20 @@ export class BSActor extends Actor {
     const c = this.system.caracteristicas;
     const total = Object.values(c).reduce((a, v) => a + v.value, 0);
     const pasos = [
-      { texto: "Concepto", hecho: !!(this.system.especie && this.system.ocupacion && this.system.condicion), detalle: "especie, ocupación y condición" },
-      { texto: "Características", hecho: total === R.LIMITE_CARACTERISTICAS, detalle: `${total} de ${R.LIMITE_CARACTERISTICAS} puntos` }
+      { texto: t("blacksad.UI.Concepto"), hecho: !!(this.system.especie && this.system.ocupacion && this.system.condicion), detalle: t("blacksad.UI.EspecieOcupacionYCondicion") },
+      { texto: t("blacksad.UI.Caracteristicas"), hecho: total === R.LIMITE_CARACTERISTICAS, detalle: t("blacksad.UI.TotalDeLimiteCaracteristicasPuntos", { total, LIMITE_CARACTERISTICAS: R.LIMITE_CARACTERISTICAS }) }
     ];
     const pend = [];
     for (const [k, v] of Object.entries(c)) {
       const rasgos = this.items.filter(i => i.type === "rasgo" && i.system.caracteristica === k);
       const gasto = rasgos.reduce((a, i) => a + i.system.valor, 0) + (k === "fortaleza" ? this.system.proteccionNatural : 0);
       if (gasto !== v.value) pend.push(`${BS.caracteristicas[k].label} ${gasto}/${v.value}`);
-      else if (rasgos.length > R.LIMITE_RASGO) pend.push(`${BS.caracteristicas[k].label}: máximo ${R.LIMITE_RASGO} rasgos`);
+      else if (rasgos.length > R.LIMITE_RASGO) pend.push(t("blacksad.UI.LabelMaximoLimiteRasgoRasgos", { label: BS.caracteristicas[k].label, LIMITE_RASGO: R.LIMITE_RASGO }));
     }
-    pasos.push({ texto: "Rasgos", hecho: !pend.length, detalle: pend.join(", ") || "repartidos" });
+    pasos.push({ texto: t("blacksad.UI.Rasgos"), hecho: !pend.length, detalle: pend.join(", ") || "repartidos" });
     const hitos = this.items.filter(i => i.type === "hito").length;
-    pasos.push({ texto: "Hitos", hecho: hitos === 4, detalle: `${hitos} de 4` });
-    pasos.push({ texto: "Complicación", hecho: this.items.some(i => i.type === "complicacion"), detalle: "una" });
+    pasos.push({ texto: t("blacksad.UI.Hitos"), hecho: hitos === 4, detalle: t("blacksad.UI.HitosDe4", { hitos }) });
+    pasos.push({ texto: t("blacksad.UI.Complicacion"), hecho: this.items.some(i => i.type === "complicacion"), detalle: "una" });
     return { pasos, completo: pasos.every(p => p.hecho) };
   }
 
@@ -176,7 +177,7 @@ export class BSActor extends Actor {
     h.atendida = true;
     if (exito) await this.#bajarHerida(heridas, h);
     else await this.update({ "system.heridas": heridas });
-    if (exito && eraMoribundo) await nota(this, "Secuelas", `<p>${this.name} vuelve del filo de la muerte, pero no del todo: gana una nueva complicación relacionada con el daño que recibió.</p>`, { pag: 46 });
+    if (exito && eraMoribundo) await nota(this, "Secuelas", `<p>${t("blacksad.UI.NameVuelveDelFiloDeLa", { name: this.name })}</p>`, { pag: 46 });
   }
 
   async mejorarSalud() {
@@ -191,11 +192,11 @@ export class BSActor extends Actor {
   /** «Fuerzas de flaqueza»: recupera la mitad de lo perdido (34, 44). */
   async sacarFuerzas() {
     const { value, max } = this.system.resistencia;
-    if (value >= max) return ui.notifications.info("La Resistencia ya está al máximo.");
+    if (value >= max) return ui.notifications.info(t("blacksad.UI.LaResistenciaYaEstaAlMaximo"));
     if (!(await this.gastarSuperacion())) return;
     const gana = Math.ceil((max - value) / 2);
     await this.update({ "system.resistencia.value": value + gana });
-    return nota(this, "Fuerzas de flaqueza", `<p>Gasta 1 punto de Superación y recupera <strong>${gana}</strong> de Resistencia (${value + gana}/${max}).</p>`);
+    return nota(this, t("blacksad.UI.FuerzasDeFlaqueza"), `<p>${t("blacksad.UI.Gasta1PuntoDeSuperacionY")} <strong>${gana}</strong> ${t("blacksad.UI.DeResistenciaGanaMax", { gana: value + gana, max })}</p>`);
   }
 
   /* -------- Instinto (35-37) -------- */
@@ -203,11 +204,11 @@ export class BSActor extends Actor {
   async activarImpulso(item) {
     const s = this.system;
     if (this.esPrincipal) {
-      if (s.instintoBloqueado) return ui.notifications.warn("Su lado racional se ha impuesto: no puede usar Instinto durante el resto de la escena.");
-      if (s.impulso) return ui.notifications.warn("Solo puede activarse un impulso por acción.");
-      if (s.instinto < 1) return ui.notifications.warn(`${this.name} no tiene puntos de Instinto.`);
+      if (s.instintoBloqueado) return ui.notifications.warn(t("blacksad.UI.SuLadoRacionalSeHaImpuesto2"));
+      if (s.impulso) return ui.notifications.warn(t("blacksad.UI.SoloPuedeActivarseUnImpulsoPor"));
+      if (s.instinto < 1) return ui.notifications.warn(t("blacksad.UI.NameNoTienePuntosDeInstinto", { name: this.name }));
     }
     await this.update({ "system.impulso": item.system.clave || item.name, ...(this.esPrincipal ? { "system.instinto": s.instinto - 1 } : {}) });
-    return nota(this, `Impulso: ${item.name}`, item.system.descripcion, { clase: "impulso" });
+    return nota(this, t("blacksad.UI.ImpulsoName", { name: item.name }), item.system.descripcion, { clase: "impulso" });
   }
 }

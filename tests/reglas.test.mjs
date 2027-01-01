@@ -1,3 +1,4 @@
+import "./i18n-simulado.mjs";
 // Los ejemplos resueltos del manual, como pruebas. n = acción (negro), b = complementario, r = tensión.
 import test from "node:test";
 import assert from "node:assert/strict";

@@ -26,5 +26,679 @@
     "Turn": "Viñeta",
     "Turns": "Viñetas",
     "TurnEnd": "Terminar viñeta"
+  },
+  "blacksad": {
+    "UI": {
+      "DanoDeDano": "{dano} de daño",
+      "NiUnRasguno": "Ni un rasguño",
+      "MenosProteccionDeProteccion": "menos {proteccion} de Protección",
+      "MenosReduccionPorDureza": "menos {reduccion} por Dureza",
+      "AguanteAguante": ". Aguante {aguante}.",
+      "HeridaNombreherida": "Herida {nombreHerida}",
+      "NombreEstaSalud": "{nombre} está {salud}",
+      "ResistenciaResistenciaDeMax": "Resistencia {resistencia} de {max}",
+      "QuedaInconsciente": "Queda inconsciente",
+      "NoEraTanGraveAliviada": "No era tan grave: −{aliviada}",
+      "BajaUnNivelLaHeridaLa": "Baja un nivel la herida. La Resistencia perdida es la misma",
+      "NoEsTanGrave1Superacion": "No es tan grave (1 Superación)",
+      "SeRepitenElegidosDados": "Se repiten {elegidos} dados.",
+      "NoHasElegidoDadosParaRepetir": "No has elegido dados para repetir en la tarjeta.",
+      "TieneQueHaberUnaJustificacionNarrativa": "Tiene que haber una justificación narrativa.",
+      "OUnAspectoImplicito": "O un aspecto implícito",
+      "EstaOscuroElSueloResbala": "Está oscuro, el suelo resbala…",
+      "EfectoEnLaTirada": "Efecto en la tirada",
+      "QuiereFallarLos1DeAccion": "Quiere fallar: los 1 de acción cuentan como fallos",
+      "QuiereAcertarLos6CuentanDoble": "Quiere acertar: los 6 cuentan doble",
+      "Dano": "Daño",
+      "SoloCuentaLaMasAltaUn": "Solo cuenta la más alta. Un muro de ladrillo da 4 y una plancha de metal, 5",
+      "ProteccionOCobertura": "Protección o cobertura",
+      "ImpulsoDureza10PuntosMenos": "Impulso Dureza: 10 puntos menos",
+      "ConAguanteOMasPuntosTras": "Con {aguante} o más puntos tras la Protección, sufre una herida.",
+      "Contra": "Contra",
+      "ConName": "con {name}",
+      "Con": "Con",
+      "Herida": "Herida",
+      "SoloPuedeAtenderseUnaVez": ". Solo puede atenderse una vez.",
+      "Tras": "Tras",
+      "DeDescanso": "de descanso.",
+      "AQueSeEnfrenta": "¿A qué se enfrenta?",
+      "GDanoDeDano": "{g} ({dano} de daño)",
+      "Puntuacion": "Puntuación",
+      "Caracteristica": "Característica",
+      "Rasgo": "Rasgo",
+      "Ninguno": "Ninguno",
+      "DefensaDelBlanco": "Defensa del blanco",
+      "Alcance": "Alcance",
+      "ElBlancoNoSeDefiendeO": "El blanco no se defiende o no sabe que lo atacan",
+      "Dificultad1MasOMenos": "Dificultad 1, más o menos:",
+      "QueQuiereConseguir": "¿Qué quiere conseguir?",
+      "Dificultad": "Dificultad",
+      "NoLoEncuentraAtractivo2Fallos": "No lo encuentra atractivo (2 fallos)",
+      "SeduccionesPrevias": "Seducciones previas:",
+      "ExitosAutomaticos": "éxitos automáticos.",
+      "NombreNALaDificultadDe": "{nombre}: +{n} a la dificultad de esta acción",
+      "EncrucijadaMoral": "Encrucijada moral",
+      "MasOpciones": "Más opciones",
+      "QueIntenta": "Qué intenta",
+      "FallosExtra": "Fallos extra",
+      "ExitosExtra": "Éxitos extra",
+      "AccionConjunta1AlRasgoPor": "Acción conjunta: +1 al rasgo por cada compañero con al menos la mitad de la puntuación. Se cuentan los tokens seleccionados.",
+      "Companeros": "Compañeros",
+      "ApoyoRecibido": "Apoyo recibido",
+      "NombreRepetirN": "{nombre}: repetir {n}",
+      "EsUnApoyoAOtroPersonaje": "Es un apoyo a otro personaje",
+      "SumaANombre": "Suma a «{nombre}»",
+      "QuienVeLaTirada": "Quién ve la tirada",
+      "Nombre": "Nombre",
+      "Concepto": "Concepto",
+      "Volumen": "Volumen",
+      "CambiarLaImagen": "Cambiar la imagen",
+      "Descriptores": "Descriptores",
+      "UnoPorLinea": "Uno por línea",
+      "DescriptoresUnoPorLinea": "Descriptores, uno por línea",
+      "SituarAquiLaEscena": "Situar aquí la escena",
+      "Notas": "Notas",
+      "Texto": "Texto",
+      "EliminarName": "Eliminar {name}",
+      "ActivarParaAnadirUnElementoNarrativo": "Activar para añadir un elemento narrativo",
+      "Secuela": "secuela",
+      "ManualPagPag": "Manual, pág. {pag}",
+      "Valor1A3": "Valor (1 a 3)",
+      "EsUnaSecuelaDeHaberEstado": "Es una secuela de haber estado moribundo",
+      "Signo": "Signo",
+      "Duracion": "Duración",
+      "DanoPorExito": "Daño por éxito",
+      "Puntos": "Puntos",
+      "Proteccion": "Protección",
+      "EnUso": "En uso",
+      "EsUnaCoberturaDelEscenario": "Es una cobertura del escenario",
+      "Cantidad": "Cantidad",
+      "Efecto": "Efecto",
+      "Descripcion": "Descripción",
+      "ElEscenario": "El escenario",
+      "Lugar": "Lugar",
+      "SueltaAquiUnEscenario": "Suelta aquí un escenario",
+      "AspectosDeSituacionUnoPorLinea": "Aspectos de situación, uno por línea",
+      "Vaciar": "Vaciar",
+      "NuevaEscena": "Nueva escena",
+      "NuevoVolumen": "Nuevo volumen",
+      "ElDirectorAunNoHaSituado": "El director aún no ha situado la escena.",
+      "Persecucion": "Persecución",
+      "PersigueA": "persigue a",
+      "EnCoche": "en coche",
+      "IntentarDetenerlo": "Intentar detenerlo",
+      "AcortarDistancia": "Acortar distancia",
+      "Terminar": "Terminar",
+      "SeleccionaAlPerseguidorYMarcaComo": "Selecciona al perseguidor y marca como objetivo al perseguido.",
+      "EmpezarPersecucion": "Empezar persecución",
+      "AccionProlongada": "Acción prolongada",
+      "Exito": "Éxito",
+      "ExitosDeMetaExitosEnIntentos": "{exitos} de {meta} éxitos en {intentos} intentos",
+      "DeLimite": "de {limite}",
+      "Conseguido": "¡Conseguido!",
+      "SeAcaboElTiempo": "Se acabó el tiempo.",
+      "EmpezarAccionProlongada": "Empezar acción prolongada",
+      "Reparto": "Reparto",
+      "AbrirLaFichaDeNombre": "Abrir la ficha de {nombre}",
+      "SaludResistenciaValueMax": "{salud}, Resistencia {value}/{max}",
+      "ConcienciaConcienciaSuperacionSuperacion": "Conciencia {conciencia}, Superación {superacion}, Instinto {instinto}",
+      "Dar1PuntoDeSuperacion": "Dar 1 punto de Superación",
+      "Dar1PuntoDeSuperacionA": "Dar 1 punto de Superación a {nombre}",
+      "AsignaPersonajesALosJugadoresPara": "Asigna personajes a los jugadores para verlos aquí.",
+      "TerminarDeEditar": "Terminar de editar",
+      "EditarLaFicha": "Editar la ficha",
+      "Especie": "Especie",
+      "GatoPerroLoro": "Gato, perro, loro…",
+      "Ocupacion": "Ocupación",
+      "PoliciaPeriodista": "Policía, periodista…",
+      "Condicion": "Condición",
+      "HonradoCorrupto": "Honrado, corrupto…",
+      "CreacionDelPersonaje": "Creación del personaje",
+      "EmpezarAJugar": "Empezar a jugar",
+      "EmpezarAsi": "Empezar así",
+      "CambiarElRetrato": "Cambiar el retrato",
+      "Resistencia": "Resistencia",
+      "ResistenciaActual": "Resistencia actual",
+      "Escribe5ParaRestarO5": "Escribe -5 para restar o +5 para sumar",
+      "TrasUnaEscenaDeDescansoAl": "Tras una escena de descanso, al máximo",
+      "Descansar": "Descansar",
+      "N1SuperacionRecuperaLaMitadDe": "1 Superación: recupera la mitad de lo perdido",
+      "SacarFuerzas": "Sacar fuerzas",
+      "Salud": "Salud",
+      "HeridaLabel": "Herida {label}",
+      "Atendida": "(atendida)",
+      "TirarRecuperacionTrasTiempo": "Tirar recuperación tras {tiempo}",
+      "Moral": "Moral",
+      "Conciencia": "Conciencia",
+      "Superacion": "Superación",
+      "SuperacionN": "Superación {n}",
+      "Instinto": "Instinto",
+      "InstintoN": "Instinto {n}",
+      "Iniciativa": "Iniciativa",
+      "Defensa": "Defensa",
+      "Aguante": "Aguante",
+      "ProteccionNatural": "Protección natural",
+      "PielGruesaOEscamasCadaPunto": "Piel gruesa o escamas: cada punto sustituye a un +1 de rasgos de Fortaleza, si el director de juego lo ve bien",
+      "Caracteristicas": "Características",
+      "PistaMayusParaTirarSinDialogo": "{pista}. Mayús para tirar sin diálogo",
+      "Valor": "Valor",
+      "ActivarName": "Activar {name}",
+      "Hitos": "Hitos",
+      "Hito": "Hito",
+      "Complicacion": "Complicación",
+      "AspectosTemporales": "Aspectos temporales",
+      "DificultadALaDificultad": ", +{dificultad} a la dificultad",
+      "NingunoPorAhora": "Ninguno por ahora.",
+      "AnotarPositivo": "Anotar positivo",
+      "AnotarNegativo": "Anotar negativo",
+      "ArmasYProtecciones": "Armas y protecciones",
+      "ArmaOAtaque": "Arma o ataque",
+      "SinArmas": "Sin armas",
+      "Inmediato": "Inmediato",
+      "AbrirName": "Abrir {name}",
+      "NameEnUso": "{name} en uso",
+      "SinUsar": "Sin usar",
+      "ProteccionValor": "Protección {valor}",
+      "Cobertura": ", cobertura",
+      "AbrirLaArmeria": "Abrir la armería",
+      "ArmaNueva": "Arma nueva",
+      "ProteccionNueva": "Protección nueva",
+      "Acciones": "Acciones",
+      "Intimidar": "Intimidar",
+      "Seducir": "Seducir",
+      "PrimerosAuxilios": "Primeros auxilios",
+      "FuegoCaidaOVeneno": "Fuego, caída o veneno",
+      "ResistirUnaTentacion": "Resistir una tentación",
+      "DejarseLlevarPorElInstinto": "Dejarse llevar por el instinto",
+      "YaSeHaRedimidoEnEste": "Ya se ha redimido en este volumen",
+      "EscenaDeRedencion": "Escena de redención",
+      "SeduccionSobreNombreExitos": "Seducción sobre {nombre}: +{exitos}",
+      "Impulsos": "Impulsos",
+      "ImpulsoActivo": "Impulso activo:",
+      "SuLadoRacionalSeHaImpuesto": "Su lado racional se ha impuesto en esta escena.",
+      "Posesiones": "Posesiones",
+      "Posesion": "Posesión",
+      "BolsillosVacios": "Bolsillos vacíos.",
+      "Historia": "Historia",
+      "NombreDanoPorExito": ". {nombre} ({dano} por éxito)",
+      "ContraNombre": ". Contra {nombre}",
+      "MoverUnPuntoEnEsteDado": "Mover un punto en este dado",
+      "DeDesde": "de {desde}",
+      "GanaNombre": "Gana {nombre}",
+      "ALaEsperaDeRespuesta": ", a la espera de respuesta",
+      "ReparteLosPuntosDelRasgoDe": "Reparte los puntos del rasgo de la mejor forma",
+      "AplicarRasgoQuedanQuedan": "Aplicar rasgo (quedan {quedan})",
+      "QuitarRasgo": "Quitar rasgo",
+      "MoverHaciaOtrosentido": "Mover hacia {otroSentido}",
+      "RepetirPorApoyoRepeticiones": "Repetir por apoyo ({repeticiones})",
+      "RepiteLosDadosElegidosYCuenta": "Repite los dados elegidos y cuenta dobles los 6",
+      "ActivarAspecto": "Activar aspecto",
+      "DarPorBuena": "Dar por buena",
+      "ObligaARepetirLosDadosElegidos": "Obliga a repetir los dados elegidos, y los 1 de acción pasan a ser fallos",
+      "ActivarEnContra": "Activar en contra",
+      "Oponerse": "Oponerse",
+      "Resistir1Superacion": "Resistir (1 Superación)",
+      "AplicarDanoDeDano": "Aplicar {dano} de daño",
+      "RasgunoRasgunoDeDano": "Rasguño: {rasguno} de daño",
+      "AnotarAspectoTexto": "Anotar aspecto {texto}",
+      "NombreAspectoGanador": "{nombre}: aspecto {ganador}",
+      "NombreAspectoPerdedor": "{nombre}: aspecto {perdedor}",
+      "BlacksadPersonaje": "Blacksad: personaje",
+      "BlacksadEscenario": "Blacksad: escenario",
+      "BlacksadObjeto": "Blacksad: objeto",
+      "RetratosDelManual": "Retratos del manual",
+      "ElegirPdf": "Elegir PDF",
+      "RecortaDeTuPropioPdfLos": "Recorta de tu propio PDF los retratos de los personajes icónicos. El sistema no incluye ninguna ilustración.",
+      "LosExitosComplementariosHacen1Punto": "Los éxitos complementarios hacen 1 punto de daño",
+      "ElImpulsoFuriaPag36Da": "El impulso Furia (pág. 36) da por hecho que los éxitos de los dados blancos hacen un solo punto de daño, pero la regla de Daño (pág. 42) no lo dice. Desactivado, todos los éxitos hacen el daño del arma.",
+      "MesaDelCaso": "Mesa del caso",
+      "TuPersonajeNoLlevaNombre": "Tu personaje no lleva «{nombre}».",
+      "TuPersonajeNoTieneElRasgo": "Tu personaje no tiene el rasgo «{nombre}».",
+      "Temporal": "Temporal",
+      "NameNoTieneSuficientesPuntosDe": "{name} no tiene suficientes puntos de Superación.",
+      "TocaFondo": "Toca fondo",
+      "LaConcienciaDeNameHaLlegado": "La Conciencia de {name} ha llegado a 0. Si no se redime antes de que termine el volumen, dejará de ser un personaje jugador.",
+      "EspecieOcupacionYCondicion": "especie, ocupación y condición",
+      "TotalDeLimiteCaracteristicasPuntos": "{total} de {LIMITE_CARACTERISTICAS} puntos",
+      "LabelMaximoLimiteRasgoRasgos": "{label}: máximo {LIMITE_RASGO} rasgos",
+      "Rasgos": "Rasgos",
+      "HitosDe4": "{hitos} de 4",
+      "NameVuelveDelFiloDeLa": "{name} vuelve del filo de la muerte, pero no del todo: gana una nueva complicación relacionada con el daño que recibió.",
+      "LaResistenciaYaEstaAlMaximo": "La Resistencia ya está al máximo.",
+      "FuerzasDeFlaqueza": "Fuerzas de flaqueza",
+      "Gasta1PuntoDeSuperacionY": "Gasta 1 punto de Superación y recupera",
+      "DeResistenciaGanaMax": "de Resistencia ({gana}/{max}).",
+      "SuLadoRacionalSeHaImpuesto2": "Su lado racional se ha impuesto: no puede usar Instinto durante el resto de la escena.",
+      "SoloPuedeActivarseUnImpulsoPor": "Solo puede activarse un impulso por acción.",
+      "NameNoTienePuntosDeInstinto": "{name} no tiene puntos de Instinto.",
+      "ImpulsoName": "Impulso: {name}",
+      "SoloPuedeAdelantarseQuienAunNo": "Solo puede adelantarse quien aún no ha actuado en esta página.",
+      "SeAdelanta": "Se adelanta",
+      "NameGasta1PuntoDeSuperacion": "{name} gasta 1 punto de Superación para actuar antes de su viñeta.",
+      "SoloPuedesRetrasarteDuranteTuVineta": "Solo puedes retrasarte durante tu viñeta.",
+      "YaEsLaUltimaVinetaDe": "Ya es la última viñeta de la página.",
+      "Adelantarse1Superacion": "Adelantarse (1 Superación)",
+      "SorprendidoSinVinetaEnLaPrimera": "Sorprendido: sin viñeta en la primera página",
+      "MarcarComoSorprendido": "Marcar como sorprendido",
+      "LoHaDetenido": "Lo ha detenido",
+      "LeHaDadoEsquinazo": "Le ha dado esquinazo",
+      "SueltaAquiUnEscenarioDelCompendio": "Suelta aquí un escenario del compendio.",
+      "LosPersonajesRecuperanLaResistenciaSe": "Los personajes recuperan la Resistencia, se borran los aspectos temporales de la escena y quien no podía usar Instinto vuelve a poder.",
+      "TrasUnRespiroLosPersonajesRecuperan": "Tras un respiro, los personajes recuperan la Resistencia.",
+      "PElVolumenConConciencia0": "{p} el volumen con Conciencia 0 y deja de ser personaje jugador (pág. 33).",
+      "LaSuperacionDeTodosVuelveA": "La Superación de todos vuelve a ser igual a su Conciencia y podrán redimirse de nuevo.{aviso}",
+      "LaSuperacionDeLosPersonajesVuelve": "La Superación de los personajes vuelve a ser igual a su Conciencia.",
+      "SeleccionaElTokenDelPerseguidorY": "Selecciona el token del perseguidor y marca como objetivo (tecla T) al perseguido.",
+      "DistanciaInicial": "Distancia inicial",
+      "EnVehiculo": "En vehículo",
+      "Empezar": "Empezar",
+      "QueIntentan": "¿Qué intentan?",
+      "ExitosNecesarios": "Éxitos necesarios",
+      "LimiteDeIntentos": "Límite de intentos",
+      "SinLimite": "sin límite",
+      "EliminarP": "Eliminar {p}",
+      "EliminarNameDeName2": "¿Eliminar «{name}» de {name2}?",
+      "ConcienciaXInstintoX2": "Conciencia {x}, Instinto {x2}",
+      "LaConcienciaInicialEsVoluntadIntelecto": "La Conciencia inicial es Voluntad + Intelecto, y la Superación es igual a la Conciencia. Con el visto bueno del director de juego puedes cambiar puntos entre Conciencia e Instinto.",
+      "FortalezaMas": "Fortaleza más",
+      "Fijo": "Fijo",
+      "NoYAdemas": "No, y además…",
+      "No": "No",
+      "NoPero": "No, pero…",
+      "SiPero": "Sí, pero…",
+      "Si": "Sí",
+      "SiYAdemas": "Sí, y además…",
+      "Empate": "Empate",
+      "VictoriaPero": "Victoria, pero…",
+      "Victoria": "Victoria",
+      "VictoriaYAdemas": "Victoria, y además…",
+      "EligeTuPdfDeBlacksadJuego": "Elige tu PDF de Blacksad: Juego de Rol. Los retratos de los personajes icónicos se recortan en este ordenador y se guardan en tu carpeta de datos, para todos tus mundos.",
+      "ArchivoPdf": "Archivo PDF",
+      "Importar": "Importar",
+      "AbriendoElManual": "Abriendo el manual",
+      "NoSePudoGuardarNameComprueba": "No se pudo guardar {name}. Comprueba que tu usuario puede subir archivos.",
+      "NameNoPareceElManualSe": "{name} no parece el manual: se esperaban {PAGINAS} páginas.",
+      "NRetratosListosLosPersonajesIconicos": "{n} retratos listos. Los personajes icónicos del compendio ya los llevan al importarlos.",
+      "HaceFaltaQueElDirectorDe": "Hace falta que el director de juego esté conectado.",
+      "ElBlancoEstaAMasDe": "El blanco está a más de 200 m, fuera del alcance de cualquier arma del manual.",
+      "NameEstaIncapacitadoYNoPuede": "{name} está {incapacitado} y no puede actuar.",
+      "ConConciencia7OMasNo": "Con Conciencia 7 o más no puede escuchar a su instinto, salvo que el director de juego decida lo contrario.",
+      "SoloPuedeRedimirseUnaVezPor": "Solo puede redimirse una vez por volumen.",
+      "SoloLosPrimerosAuxiliosSacanA": "Solo los primeros auxilios sacan a alguien del estado moribundo.",
+      "NameEstaSano": "{name} está sano.",
+      "MarcaComoObjetivoTeclaTA": "Marca como objetivo (tecla T) a alguien con una herida sin atender.",
+      "NameSeDejaLlevarPorSu": "{name} se deja llevar por su instinto y se impone a {name2} sin tirar los dados.",
+      "Atacar": "Atacar",
+      "TirarLosDados": "Tirar los dados",
+      "Superarla1Superacion": "Superarla (1 Superación)",
+      "TentacionSuperada": "Tentación superada",
+      "NameGasta1PuntoDeSuperacion2": "{name} gasta 1 punto de Superación y no cae en la tentación.",
+      "PeligrosidadP": "Peligrosidad {p}",
+      "FueraDelAlcanceDeEstaArma": "Fuera del alcance de esta arma",
+      "Fallo": "fallo",
+      "Fallos": "fallos",
+      "FallosPEnContra": "{fallos} {p} en contra",
+      "SinFallosEnContra": "Sin fallos en contra",
+      "AccionDeAccionTensionDeTension": "{accion} de acción, {tension} de tensión y {complementario} complementarios",
+      "DefensaNoSeDefiende": "Defensa (no se defiende)",
+      "AlcanceP": "Alcance {p}",
+      "NoLoEncuentraAtractivo": "No lo encuentra atractivo",
+      "Heridas": "Heridas",
+      "OtrosFallos": "Otros fallos",
+      "Intimidado": "Intimidado",
+      "SeduccionesPrevias2": "Seducciones previas",
+      "ExitosAutomaticos2": "Éxitos automáticos",
+      "TrabajandoEnEquipo": "Trabajando en equipo",
+      "EncrucijadaMoralName": "Encrucijada moral: {name}",
+      "ParaCuandoNameHaceLoIncorrecto": "Para cuando {name} hace lo incorrecto y no hace falta una prueba. Si sale un 1 o un 6, pierde un punto de Conciencia. ¿Cómo de grave es?",
+      "SuConcienciaNoSeResiente": "Su conciencia no se resiente.",
+      "Pierde1PuntoDeConcienciaY": "Pierde 1 punto de Conciencia y, con él, 1 de Superación.",
+      "HaCruzadoLaLinea": "Ha cruzado la línea.",
+      "EncrucijadaMoralP": "Encrucijada moral {p}",
+      "Exito2": "éxito",
+      "Exitos": "éxitos",
+      "NiExitosNiFallos": "Ni éxitos ni fallos",
+      "ExitoDoble": "éxito doble",
+      "AlgoHaFalladoPuedesInformarDel": "Algo ha fallado. Puedes informar del error desde los ajustes del sistema.",
+      "ActivarUnAspecto": "Activar un aspecto",
+      "Dado": "dado",
+      "Dados": "dados",
+      "YRepiteNP": " y repite {n} {p}",
+      "N1Superacion": " (−1 Superación)",
+      "ActivaNombrePP2": "Activa «{nombre}»{p}{p2}",
+      "AspectoActivado": "Aspecto activado",
+      "NombrePerjudicaA": "«{nombre}» perjudica a",
+      "QueGana1PuntoDeSuperacion": ", que gana 1 punto de Superación.",
+      "EligePrimeroLosDadosQueDebe": "Elige primero los dados que debe repetir.",
+      "ActivarEnContraDeName": "Activar en contra de {name}",
+      "NameNoTienePuntosDeSuperacion": "{name} no tiene puntos de Superación.",
+      "LaComplicacionAsoma": "La complicación asoma",
+      "NombreSeActivaContra": "«{nombre}» se activa contra",
+      "PuedeEncajarlaYGanar1Punto": ". Puede encajarla y ganar 1 punto de Superación, o gastar uno para sobreponerse.",
+      "Encajarla1": "Encajarla (+1)",
+      "Sobreponerse1": "Sobreponerse (−1)",
+      "EnContra": "En contra",
+      "SeActiva": "Se activa",
+      "PNombreContra": "{p} «{nombre}» contra",
+      "EncajaElGolpe": "Encaja el golpe",
+      "AspectoPuedeConElEstaVez": "«{aspecto}» puede con él esta vez.",
+      "SeSobrepone": "Se sobrepone",
+      "NameGasta1PuntoDeSuperacion3": "{name} gasta 1 punto de Superación para vivir con «{aspecto}» un día más.",
+      "EligePrimeroLosDadosQueQuieres": "Elige primero los dados que quieres repetir.",
+      "ElApoyoPermiteRepetirRepeticionesDados": "El apoyo permite repetir {repeticiones} dados.",
+      "RepiteNPGraciasAlApoyo": "Repite {n} {p} gracias al apoyo",
+      "MoverPuntosNoCambiariaElResultado": "Mover puntos no cambiaría el resultado.",
+      "YaHayUnaRespuestaAEsta": "Ya hay una respuesta a esta tirada.",
+      "SeleccionaElTokenQueSeOpone": "Selecciona el token que se opone.",
+      "ResisteLaSeduccion": "Resiste la seducción",
+      "NameGasta1PuntoDeSuperacion4": "{name} gasta 1 punto de Superación y no cede.",
+      "SoloPuedeAnotarloQuienControlaA": "Solo puede anotarlo quien controla a ese personaje o el director de juego.",
+      "SeleccionaElTokenQueRecibeEl": "Selecciona el token que recibe el daño.",
+      "NoEsTanGraveComoParece": "No es tan grave como parece",
+      "NameGasta1PuntoDeSuperacion5": "{name} gasta 1 punto de Superación: la herida queda en {p}.",
+      "EstaComplicacionYaEstaResuelta": "Esta complicación ya está resuelta.",
+      "LosDadosDeTension": "los dados de tensión",
+      "EscapaSinMasSecuelasQueEl": "Escapa sin más secuelas que el susto",
+      "ResisteLaTentacionYGana1": "Resiste la tentación y gana 1 punto de Superación",
+      "CaeEnLaTentacion": "Cae en la tentación",
+      "UnFalloEnLosDadosComplementarios": "un fallo en los dados complementarios",
+      "RecuperaConcienciaDeConcienciaYOtro": "Recupera {conciencia} de Conciencia y otro tanto de Superación",
+      "SeImponeLaRazonNoPodra": "Se impone la razón: no podrá usar Instinto durante el resto de la escena",
+      "SeDejaLlevarGana1Punto": "Se deja llevar: gana 1 punto de Instinto",
+      "NiLaRazonNiElInstinto": "Ni la razón ni el instinto se imponen",
+      "PasaAEstarP": "Pasa a estar {p}",
+      "SigueP": "Sigue {p}",
+      "LaHeridaDeNombreBajaUn": "La herida de {nombre} baja un grado",
+      "NoConsigueAliviarLaHeridaDe": "No consigue aliviar la herida de {nombre}",
+      "ElPersonajeApoyadoPodraRepetirBalance": "El personaje apoyado podrá repetir {balance} {p}",
+      "Pierde1PuntoDeConcienciaPor": "Pierde 1 punto de Conciencia por {pierde}",
+      "LaTiradaYaEstabaCerradaEl": "La tirada ya estaba cerrada: el aspecto no llega a tiempo.",
+      "N1Superacion2": " (+1 Superación)",
+      "EnContraAspectoObligaARepetir": "En contra: «{aspecto}» obliga a repetir {n} {p}{p2}",
+      "ElPersonajeApoyadoPodraRepetirN": "El personaje apoyado podrá repetir {n} {p}",
+      "QuedaIntimidadoNALaDificultad": "Queda intimidado: +{n} a la dificultad de su siguiente acción contra {name}",
+      "NameSuma1ExitoAutomaticoPara": "{name} suma 1 éxito automático para seducirlo en adelante",
+      "LibreDelInflujo": "Libre del influjo",
+      "TresVictoriasSeguidasRompeElInflujo": "Tres victorias seguidas: rompe el influjo",
+      "LaPersecucionTerminaLoHaDetenido": "La persecución termina: lo ha detenido",
+      "DaEsquinazoASuPerseguidor": "Da esquinazo a su perseguidor",
+      "DistanciaP": "Distancia: {p}",
+      "LaEscena": "La escena",
+      "Activar": "Activar",
+      "ActivarNombre": "Activar «{nombre}»",
+      "QueElementoIntroducesEnLaHistoria": "¿Qué elemento introduces en la historia?",
+      "Gastar1Superacion": "Gastar 1 Superación",
+      "Anadir": "Añadir",
+      "ActivaNombre": "Activa «{nombre}»",
+      "AspectoTemporalP": "Aspecto temporal {p}",
+      "QueLeHaPasadoAName": "¿Qué le ha pasado a {name}?",
+      "Anotar": "Anotar",
+      "DanoAName": "Daño a {name}",
+      "AplicarDano": "Aplicar daño",
+      "Situacion": "Situación",
+      "Implicito": "Implícito"
+    },
+    "Datos": {
+      "_": {
+        "Blacksad": "Blacksad"
+      },
+      "BS": {
+        "caracteristicas": {
+          "fortaleza": {
+            "label": "Fortaleza",
+            "pista": "Aguante, fuerza bruta y resistencia"
+          },
+          "reflejos": {
+            "label": "Reflejos",
+            "pista": "Coordinación, reacción y gracilidad"
+          },
+          "voluntad": {
+            "label": "Voluntad",
+            "pista": "Presencia, confianza y aplomo"
+          },
+          "intelecto": {
+            "label": "Intelecto",
+            "pista": "Inteligencia, razonamiento y astucia"
+          }
+        },
+        "dificultades": {
+          "0": "Fácil",
+          "1": "Media",
+          "2": "Difícil",
+          "3": "Muy difícil",
+          "4": "Extremadamente difícil"
+        },
+        "encrucijadas": {
+          "0": "Ninguna",
+          "1": "Seria",
+          "2": "Grave",
+          "3": "Muy grave"
+        },
+        "moralidad": {
+          "0": {
+            "1": "Actúa por el bien universal, aunque tenga que sacrificarse por cualquiera"
+          },
+          "1": {
+            "1": "Resiste las tentaciones y somete sus deseos a su código moral"
+          },
+          "2": {
+            "1": "Hace el bien casi siempre, con alguna transgresión menor"
+          },
+          "3": {
+            "1": "Distingue el bien del mal, pero actúa según la situación"
+          },
+          "4": {
+            "1": "Se salta su propio código para sacar beneficio"
+          },
+          "5": {
+            "1": "Ha tocado fondo: solo le importa su propio beneficio"
+          }
+        },
+        "tentaciones": {
+          "0": "Retozar con un ligue",
+          "1": "Aceptar el festín de un mafioso",
+          "2": "Un negocio demasiado bueno",
+          "3": "Acostarse con una celebridad",
+          "4": "Mucho dinero sin dueño"
+        },
+        "instinto": {
+          "0": "Consecuencias negativas a largo plazo",
+          "1": "Consecuencias a corto o medio plazo",
+          "2": "Una paliza o una humillación social grave",
+          "3": "Peligro grave e inminente, propio o de seres queridos"
+        },
+        "seduccion": {
+          "0": "Pasar el rato juntos",
+          "1": "Engañar a su pareja actual",
+          "2": "Un delito menor o dejar a su pareja",
+          "3": "Robar a alguien peligroso",
+          "4": "Asesinar"
+        },
+        "alcances": {
+          "inmediato": {
+            "label": "Inmediato",
+            "distancia": "menos de 3 m"
+          },
+          "corto": {
+            "label": "Corto"
+          },
+          "medio": {
+            "label": "Medio"
+          },
+          "largo": {
+            "label": "Largo"
+          }
+        },
+        "peligrosidad": {
+          "1": "Baja",
+          "2": "Media",
+          "3": "Alta",
+          "4": "Muy alta"
+        },
+        "peligros": {
+          "fuego": {
+            "label": "Fuego",
+            "grados": {
+              "0": "Exposición menor",
+              "1": "Exposición media",
+              "2": "Exposición grande",
+              "3": "Exposición total"
+            }
+          },
+          "explosion": {
+            "label": "Explosión",
+            "grados": {
+              "0": "Bomba pequeña",
+              "1": "Cartucho de dinamita",
+              "2": "Coche bomba",
+              "3": "Explosión de una gasolinera"
+            }
+          },
+          "caida": {
+            "label": "Caída"
+          },
+          "veneno": {
+            "label": "Veneno",
+            "grados": {
+              "0": "Víbora",
+              "1": "Cicuta",
+              "2": "Cianuro",
+              "3": "Toxina botulínica"
+            }
+          }
+        },
+        "salud": {
+          "0": "Sano",
+          "1": "Magullado",
+          "2": "Herido",
+          "3": "Malherido",
+          "4": "Moribundo"
+        },
+        "notaSalud": {
+          "4": "Sin actuar"
+        },
+        "heridas": {
+          "0": "Ninguna",
+          "1": "Leve",
+          "2": "Seria",
+          "3": "Grave",
+          "4": "Mortal"
+        },
+        "recuperacion": {
+          "1": {
+            "tiempo": "un día"
+          },
+          "2": {
+            "tiempo": "una semana"
+          },
+          "3": {
+            "tiempo": "un mes"
+          }
+        },
+        "intimidar": {
+          "0": {
+            "label": "Físicamente superior (2 o más de Fortaleza)"
+          },
+          "1": {
+            "label": "Físicamente inferior (2 o más de Fortaleza)"
+          },
+          "2": {
+            "label": "Reputación a su favor"
+          },
+          "3": {
+            "label": "Reputación en su contra"
+          },
+          "4": {
+            "label": "Lo superan en número"
+          },
+          "5": {
+            "label": "Lo superan en armamento"
+          },
+          "6": {
+            "label": "Supera en armamento"
+          }
+        },
+        "distancias": {
+          "0": "Corta",
+          "1": "Media",
+          "2": "Larga",
+          "3": "Muy larga"
+        },
+        "signos": {
+          "positivo": "Positivo",
+          "negativo": "Negativo"
+        },
+        "duraciones": {
+          "siguiente": "Siguiente acción relacionada",
+          "escena": "Resto de la escena",
+          "permanente": "Hasta que se quite"
+        },
+        "tiposItem": {
+          "rasgo": "Rasgo",
+          "hito": "Hito",
+          "complicacion": "Complicación",
+          "aspecto": "Aspecto temporal",
+          "arma": "Arma",
+          "proteccion": "Protección",
+          "posesion": "Posesión",
+          "impulso": "Impulso"
+        }
+      },
+      "MODOS": {
+        "desafio": {
+          "titulo": "Desafío"
+        },
+        "enfrentamiento": {
+          "titulo": "Enfrentamiento"
+        },
+        "respuesta": {
+          "titulo": "Enfrentamiento"
+        },
+        "ataque": {
+          "titulo": "Ataque"
+        },
+        "tentacion": {
+          "titulo": "Tentación"
+        },
+        "redencion": {
+          "titulo": "Redención"
+        },
+        "instinto": {
+          "titulo": "Instinto"
+        },
+        "intimidacion": {
+          "titulo": "Intimidación"
+        },
+        "seduccion": {
+          "titulo": "Seducción"
+        },
+        "peligro": {
+          "titulo": "Fuente de daño"
+        },
+        "auxilios": {
+          "titulo": "Primeros auxilios"
+        },
+        "recuperacion": {
+          "titulo": "Prueba de recuperación"
+        }
+      },
+      "NUEVO": {
+        "rasgo": "Rasgo nuevo",
+        "hito": "Hito nuevo",
+        "complicacion": "Complicación nueva",
+        "arma": "Arma nueva",
+        "proteccion": "Protección nueva",
+        "posesion": "Posesión nueva",
+        "impulso": "Impulso nuevo"
+      },
+      "ETIQUETA": {
+        "tension": "Tensión",
+        "complementario": "Complementario"
+      },
+      "BS_IMPULSO": {
+        "amenazador": "Impulso: Amenazador",
+        "embelesar": "Impulso: Embelesar"
+      }
+    }
   }
 }

@@ -22,6 +22,8 @@ https://github.com/elfonochasis/foundryvtt_blacksad/releases/latest/download/sys
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
+La [wiki](https://github.com/elfonochasis/foundryvtt_blacksad/wiki) explica cómo se usa el sistema en Foundry: la hoja, las tiradas, las herramientas del director y los ajustes.
+
 ## La hoja
 
 Una sola página con desplazamiento vertical. Retrato, Resistencia, Salud y Moral se quedan a la vista mientras bajas. Los márgenes se llenan de tinta según cae la Conciencia. Las decisiones están en [`DESIGN.md`](DESIGN.md).
@@ -83,6 +85,10 @@ El sistema no reparte ilustraciones. Si tienes el PDF, en **Configurar ajustes �
 - **Fuerzas de flaqueza:** la mitad de la Resistencia perdida se redondea hacia arriba.
 - **Moribundo:** el manual no da un máximo de Resistencia; se usa el de malherido.
 - **Fallos por heridas:** se añaden a todas las tiradas menos a la de redención. Puedes cambiarlos en «Más opciones».
+
+## Traducir
+
+Todo el texto del sistema está en `lang/es.json`. Para traducirlo, copia ese archivo como `lang/xx.json` (con el código del idioma), traduce los textos sin tocar las claves ni lo que va entre llaves, como `{nombre}`, y añádelo a `languages` en `system.json`. Los pasos y detalles están en la [wiki](https://github.com/elfonochasis/foundryvtt_blacksad/wiki/Traducir). Las traducciones son bienvenidas como *pull request*.
 
 ## Soporte y otros sistemas
 

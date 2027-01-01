@@ -1,3 +1,4 @@
+import { registraDatos } from "./i18n.mjs";
 export const ID = "blacksad";
 export const RUTA = `systems/${ID}`;
 export const icono = n => `${RUTA}/assets/iconos/${n}.svg`;
@@ -87,3 +88,5 @@ export const MODOS = {
   auxilios: { titulo: "Primeros auxilios", fija: "intelecto" },
   recuperacion: { titulo: "Prueba de recuperación", fija: "fortaleza" }
 };
+
+registraDatos({ BS, MODOS });

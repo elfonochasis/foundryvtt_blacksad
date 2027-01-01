@@ -1,3 +1,4 @@
+import { t } from "./i18n.mjs";
 /**
  * Reglas de Blacksad sin dependencias de Foundry (se prueban con `npm test`).
  * Entre paréntesis, la página del manual.
@@ -92,21 +93,21 @@ export function mejorReparto(tirada, puntos, sentido = 1) {
 
 /** Resultado de un desafío según el balance (23). */
 export function resultadoDesafio(b) {
-  if (b <= -2) return { clave: "noAdemas", texto: "No, y además…", aspecto: "negativo", duracion: "escena" };
-  if (b === -1) return { clave: "no", texto: "No" };
-  if (b === 0) return { clave: "noPero", texto: "No, pero…", aspecto: "positivo", duracion: "siguiente" };
-  if (b === 1) return { clave: "siPero", texto: "Sí, pero…", aspecto: "negativo", duracion: "siguiente" };
-  if (b === 2) return { clave: "si", texto: "Sí" };
-  return { clave: "siAdemas", texto: "Sí, y además…", aspecto: "positivo", duracion: "escena" };
+  if (b <= -2) return { clave: "noAdemas", texto: t("blacksad.UI.NoYAdemas"), aspecto: "negativo", duracion: "escena" };
+  if (b === -1) return { clave: "no", texto: t("blacksad.UI.No") };
+  if (b === 0) return { clave: "noPero", texto: t("blacksad.UI.NoPero"), aspecto: "positivo", duracion: "siguiente" };
+  if (b === 1) return { clave: "siPero", texto: t("blacksad.UI.SiPero"), aspecto: "negativo", duracion: "siguiente" };
+  if (b === 2) return { clave: "si", texto: t("blacksad.UI.Si") };
+  return { clave: "siAdemas", texto: t("blacksad.UI.SiYAdemas"), aspecto: "positivo", duracion: "escena" };
 }
 
 /** Resultado de un enfrentamiento según la diferencia de éxitos (25). */
 export function resultadoEnfrentamiento(diferencia) {
   const n = Math.abs(diferencia);
-  if (n === 0) return { clave: "empate", texto: "Empate" };
-  if (n === 1) return { clave: "victoriaPero", texto: "Victoria, pero…", ganador: "negativo", perdedor: "positivo", duracion: "siguiente" };
-  if (n === 2) return { clave: "victoria", texto: "Victoria" };
-  return { clave: "victoriaAdemas", texto: "Victoria, y además…", ganador: "positivo", perdedor: "negativo", duracion: "escena" };
+  if (n === 0) return { clave: "empate", texto: t("blacksad.UI.Empate") };
+  if (n === 1) return { clave: "victoriaPero", texto: t("blacksad.UI.VictoriaPero"), ganador: "negativo", perdedor: "positivo", duracion: "siguiente" };
+  if (n === 2) return { clave: "victoria", texto: t("blacksad.UI.Victoria") };
+  return { clave: "victoriaAdemas", texto: t("blacksad.UI.VictoriaYAdemas"), ganador: "positivo", perdedor: "negativo", duracion: "escena" };
 }
 
 /** Algún 1 o 6 en los dados de tensión cuesta un punto de Conciencia, y solo uno (31). */

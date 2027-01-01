@@ -3,6 +3,7 @@
  * en su navegador a una carpeta de datos que comparten todos sus mundos.
  */
 import { ID, RUTA } from "./config.mjs";
+import { t } from "./i18n.mjs";
 
 const CARPETA = "blacksad-retratos";
 const PAGINAS = 172;
@@ -75,26 +76,26 @@ export function vestirIndice() {
 
 export async function importarRetratos() {
   const archivo = await foundry.applications.api.DialogV2.wait({
-    window: { title: "Retratos del manual" }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false,
-    content: `<p>Elige tu PDF de Blacksad: Juego de Rol. Los retratos de los personajes icónicos se recortan en este ordenador y se guardan en tu carpeta de datos, para todos tus mundos.</p>
-      <label class="bs-campo"><span>Archivo PDF</span><input type="file" name="pdf" accept="application/pdf"></label>`,
-    buttons: [{ action: "ok", label: "Importar", default: true, callback: (ev, b) => b.form.elements.pdf.files[0] ?? null }]
+    window: { title: t("blacksad.UI.RetratosDelManual") }, classes: ["blacksad", "bs-dialogo"], position: { width: 440 }, rejectClose: false,
+    content: `<p>${t("blacksad.UI.EligeTuPdfDeBlacksadJuego")}</p>
+      <label class="bs-campo"><span>${t("blacksad.UI.ArchivoPdf")}</span><input type="file" name="pdf" accept="application/pdf"></label>`,
+    buttons: [{ action: "ok", label: t("blacksad.UI.Importar"), default: true, callback: (ev, b) => b.form.elements.pdf.files[0] ?? null }]
   });
   if (!(archivo instanceof File)) return;
   await Archivos().createDirectory("data", CARPETA).catch(() => { /* ya existe */ });
   const hechos = new Set(game.settings.get(ID, "retratos"));
-  const aviso = ui.notifications.info("Abriendo el manual", { progress: true });
+  const aviso = ui.notifications.info(t("blacksad.UI.AbriendoElManual"), { progress: true });
   try {
     const n = await extraer(archivo, async (nombre, ficheros, pct) => {
-      for (const f of ficheros) if (!(await Archivos().upload("data", CARPETA, f, {}, { notify: false }))?.path) throw new Error(`No se pudo guardar ${f.name}. Comprueba que tu usuario puede subir archivos.`);
+      for (const f of ficheros) if (!(await Archivos().upload("data", CARPETA, f, {}, { notify: false }))?.path) throw new Error(t("blacksad.UI.NoSePudoGuardarNameComprueba", { name: f.name }));
       hechos.add(slug(nombre));
       aviso.update({ pct, message: nombre });
     });
-    if (n === null) return ui.notifications.warn(`${archivo.name} no parece el manual: se esperaban ${PAGINAS} páginas.`);
+    if (n === null) return ui.notifications.warn(t("blacksad.UI.NameNoPareceElManualSe", { name: archivo.name, PAGINAS }));
     await game.settings.set(ID, "retratos", [...hechos]);
     for (const a of game.actors) { const c = cambiosDe(a.name, a._source.img); if (c) await a.update(c); }
     vestirIndice();
-    ui.notifications.info(`${n} retratos listos. Los personajes icónicos del compendio ya los llevan al importarlos.`);
+    ui.notifications.info(t("blacksad.UI.NRetratosListosLosPersonajesIconicos", { n }));
   } catch (err) {
     console.error("Blacksad |", err);
     ui.notifications.error(err.message);
